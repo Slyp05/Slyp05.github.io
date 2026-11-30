@@ -6,7 +6,7 @@ image: /assets/images/scry-social.jpg
 description: "An Inspector that reads your C# code: every field, property and method, live, with the right control, buttons you can undo, and no attributes or custom editors to write."
 software:
   name: "Scry - The Inspector That Understands Your Code"
-  store_url: ""
+  store_url: https://assetstore.unity.com/packages/slug/424744
 ---
 
 {% include media-gallery.html %}
@@ -126,7 +126,6 @@ Asset uses Roslyn under MIT License; see Third-Party Notices.txt file in package
 
 ## Get It
 
-<!-- In review: on release set store_url in the front matter above (the button below switches to the store link). -->
 {% include store-button.html %}
 
 ## Support
@@ -137,7 +136,7 @@ Asset uses Roslyn under MIT License; see Third-Party Notices.txt file in package
 ## Patch Notes
 
 <details class="patch-note" open>
-<summary><strong>v1.0.0</strong> <span class="patch-date">Initial release</span></summary>
+<summary><strong>v1.0.0</strong> <span class="patch-date">November 30, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 
 Initial release.

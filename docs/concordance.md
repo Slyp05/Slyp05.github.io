@@ -6,7 +6,7 @@ image: /assets/images/concordance-social.jpg
 description: "Coordinate every script that writes the same value: changes combine instead of overwriting, any field or property becomes a change event, and every write is tracked."
 software:
   name: "Concordance - Coordinate Scripts Sharing Values"
-  store_url: ""
+  store_url: https://assetstore.unity.com/packages/slug/421870
 ---
 
 {% include media-gallery.html %}
@@ -126,7 +126,6 @@ Asset uses Mono.Cecil under MIT License; see Third-Party Notices.txt file in pac
 
 ## Get It
 
-<!-- In review: on release set store_url in the front matter above (the button below switches to the store link). -->
 {% include store-button.html %}
 <a href="https://justetools.itch.io/concordance" class="asset-store-btn new-tab" target="_blank" rel="noopener">Play Demo<span class="visually-hidden"> (opens in a new tab)</span></a>
 
@@ -138,7 +137,7 @@ Asset uses Mono.Cecil under MIT License; see Third-Party Notices.txt file in pac
 ## Patch Notes
 
 <details class="patch-note" open>
-<summary><strong>v1.0.0</strong> <span class="patch-date">Initial release</span></summary>
+<summary><strong>v1.0.0</strong> <span class="patch-date">November 30, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 
 Initial release.
