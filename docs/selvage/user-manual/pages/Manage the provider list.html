@@ -46,9 +46,9 @@
 <div class="img-block">
   <img src="../img/provider_list.png" alt="The provider list in Project Settings, with the Asset Provider expanded to show the folders it provides" />
 </div>
-<p>The <strong>+</strong> menu disables, with the reason, a provider class the list can't hold: a class that isn't
-  <code>[Serializable]</code>, or a one-per-list class already in the list. The Attribute Provider, the Asset
-  Provider, each registry class and the Zenject and VContainer providers are one per list. The Scene Provider can be
+<p>The <strong>+</strong> menu lists every <code>[Serializable]</code> provider class. It disables, with the reason, a
+  class the list can't hold, such as one that has no constructor without parameters, or a one-per-list class already
+  in the list. The Attribute Provider, the Asset Provider, each registry class and the Zenject and VContainer providers are one per list. The Scene Provider can be
   listed several times, each with its own settings.</p>
 <p>A provider shown as an error is one whose class no longer exists in the project, such as after a rename. It gives
   nothing, and keeps its place and settings until the class is back.</p>
@@ -90,6 +90,10 @@ provider.Enabled = <span class="kw">false</span>;      <span class="cm">// skipp
   one.</p>
 <p><code>Injector.Providers</code> returns every provider in the order Selvage tries them, the ones added from code
   included.</p>
+<p>The Validation tab of the Dependencies window checks members against the providers present while editing, so a
+  member only a provider added in Play mode supplies shows as <strong>Will Fail</strong> (<strong>Missing</strong> when it's <code>Optional</code>). To have it count as
+  <strong>Guaranteed</strong>, promise its type: refer to <a href="Validate%20members.html#strict">Require every
+  member to be guaranteed</a>.</p>
 <p><code>Enabled</code> isn't saved: every listed provider is enabled when the settings load, and exiting Play mode
   restores what Play mode changed. The provider list dims a provider that code turned off. To keep a provider out for
   good, remove it from the list.</p>
@@ -139,7 +143,7 @@ provider.Enabled = <span class="kw">false</span>;      <span class="cm">// skipp
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

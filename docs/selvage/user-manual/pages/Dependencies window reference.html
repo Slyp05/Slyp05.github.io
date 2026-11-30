@@ -38,10 +38,10 @@
 <div class="table-scroll">
   <table class="cmp keycol">
     <tr><th scope="col">Control</th><th scope="col">Description</th></tr>
-    <tr><td><strong>State</strong></td><td>Lists only the members in the checked states. With nothing checked, every state is listed. Outside Play mode, the states are the Validation results, and <strong>Failed</strong> lists the required members that are <strong>Missing</strong>. In Play mode, they're the <a href="#live">Live states</a>.</td></tr>
+    <tr><td><strong>State</strong></td><td>Lists only the members in the checked states. With nothing checked, every state is listed. Outside Play mode, the states are the Validation results: <strong>Missing</strong> lists the <code>Optional</code> members no provider gives a dependency, and <strong>Will Fail</strong> the required ones. In Play mode, they're the <a href="#live">Live states</a>.</td></tr>
     <tr><td><strong>Options</strong></td><td>Lists only the members with a checked option, or the members that only the Inject by Default setting injects. With nothing checked, every member is listed.</td></tr>
     <tr><td><strong>Assembly</strong></td><td>Lists only the members of contexts in one assembly.</td></tr>
-    <tr><td><strong>Strict</strong></td><td>Validation tab only. Displays a required member that isn't <strong>Guaranteed</strong> as <strong>Missing</strong>.</td></tr>
+    <tr><td><strong>Strict</strong></td><td>Validation tab only. Displays a required member that isn't <strong>Guaranteed</strong> as <strong>Will Fail</strong>.</td></tr>
     <tr><td><strong>Auto</strong></td><td>Live tab only. Reads the contexts again about every second, less often in a large scene. Enabled by default.</td></tr>
     <tr><td><strong>Refresh</strong></td><td>Reads everything again: the results, and on the Live tab, the contexts and what each member holds.</td></tr>
     <tr><td><strong>Providers</strong></td><td>Opens the provider list.</td></tr>
@@ -63,7 +63,7 @@
     <tr><th scope="col">Selection</th><th scope="col">Lists</th></tr>
     <tr><td>A script, or a GameObject</td><td>The members of that script, or of each script on the GameObject.</td></tr>
     <tr><td>A folder</td><td>The classes declared in the scripts of that folder.</td></tr>
-    <tr><td>Nothing, or <strong>Whole Project</strong></td><td>Every class of the project that has injected members, with the classes that have a <strong>Missing</strong> member first.</td></tr>
+    <tr><td>Nothing, or <strong>Whole Project</strong></td><td>Every class of the project that has injected members, with the classes that have a member that will fail first.</td></tr>
   </table>
 </div>
 <p>Each member has one of the following results:</p>
@@ -71,14 +71,15 @@
   <table class="cmp keycol">
     <tr><th scope="col">Result</th><th scope="col">Description</th></tr>
     <tr><td><strong>Guaranteed</strong></td><td>A provider always gives the member a dependency.</td></tr>
+    <tr><td><strong>Missing</strong></td><td>The member is <code>Optional</code>, and no provider gives it a dependency. It keeps its default and passes <a href="Validate%20members.html#strict">strict validation</a>. Its mark is violet.</td></tr>
     <tr><td><strong>May Be Supplied</strong></td><td>A provider can give one, but whether it does is only known when the member is injected.</td></tr>
-    <tr><td><strong>Missing</strong></td><td>No provider gives the member a dependency. A required member fails.</td></tr>
+    <tr><td><strong>Will Fail</strong></td><td>The member is required, and no provider gives it a dependency. Its mark is red.</td></tr>
   </table>
 </div>
 <p>The whole-project list has a search field, which matches class, namespace and member names, <strong>Expand
-  Missing</strong>, which opens every class with a <strong>Missing</strong> member, and <strong>Collapse All</strong>.
-  Each closed class displays its number of members, and how many are <strong>May Be Supplied</strong> and
-  <strong>Missing</strong>. To move through the list with the keyboard, use the arrow keys: Right or Enter opens a
+  Will Fail</strong>, which opens every class with a member that <strong>will fail</strong>, and <strong>Collapse All</strong>.
+  Each closed class displays its number of members, and how many are <strong>missing</strong>,
+  <strong>may be supplied</strong> and <strong>will fail</strong>. To move through the list with the keyboard, use the arrow keys: Right or Enter opens a
   class or a member's explanation, and Left closes it.</p>
 <p>In Play mode, a banner offers <strong>Show Live</strong>, which opens the Live tab.</p>
 
@@ -99,14 +100,15 @@
   <table class="cmp keycol">
     <tr><th scope="col">State</th><th scope="col">Description</th></tr>
     <tr><td><strong>Injected</strong></td><td>The member holds its dependency.</td></tr>
-    <tr><td><strong>Waiting</strong></td><td>The member waits for an <code>Async</code> dependency. For more information, refer to <a href="Inspect%20injected%20members.html#waiting">Find out what a member waits for</a>.</td></tr>
     <tr><td><strong>Missing</strong></td><td>The member is <code>Optional</code>, and no provider gave it a dependency.</td></tr>
+    <tr><td><strong>Waiting</strong></td><td>The member waits for an <code>Async</code> dependency. For more information, refer to <a href="Inspect%20injected%20members.html#waiting">Find out what a member waits for</a>.</td></tr>
     <tr><td><strong>Failed</strong></td><td>The member is required, and no provider gave it a dependency.</td></tr>
   </table>
 </div>
-<p>Each context in the list displays a dot for its worst member: red for <strong>Failed</strong>, amber for
-  <strong>Missing</strong>, blue for <strong>Waiting</strong>, and green when every member is
-  <strong>Injected</strong>. Its tooltip gives the counts. When you select several contexts, with Ctrl (macOS: Cmd) or Shift, each
+<p>Each context in the list displays a dot for its worst member: red for <strong>Failed</strong>, blue for
+  <strong>Waiting</strong>, and green when the others are <strong>Injected</strong>. An <code>Optional</code> member
+  that is <strong>Missing</strong> keeps its default, so it doesn't change the dot, unless all the context's members are:
+  the dot is then violet. Its tooltip gives the counts. When you select several contexts, with Ctrl (macOS: Cmd) or Shift, each
   displays these counts, which you can select to list only that state.</p>
 
 </section>
@@ -139,7 +141,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

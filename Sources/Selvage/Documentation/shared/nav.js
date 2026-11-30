@@ -63,7 +63,8 @@
       ["requirements", "Requirements"],
       ["install", "Install the package"],
       ["tools", "Selvage menus"],
-      ["folders", "Package contents"]
+      ["folders", "Package contents"],
+      ["ai-skills", "Use Selvage with an AI assistant"]
     ] },
     { file: "pages/Introduction to Selvage.html", title: "Introduction to Selvage", sections: [
       ["overview", "Overview"],

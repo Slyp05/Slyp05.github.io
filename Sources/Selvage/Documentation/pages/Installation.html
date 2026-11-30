@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Import Selvage into your project, and find its menus." />
+  <meta name="description" content="Import Selvage into your project, find its menus, and give its skills to your AI assistant." />
   <title>Selvage - Install Selvage</title>
   <link rel="stylesheet" href="../shared/styles.css" />
 </head>
@@ -17,7 +17,7 @@
   <main id="content">
     <div class="page-header">
       <h1>Install Selvage</h1>
-      <div class="sub">Import Selvage into your project, and find its menus.</div>
+      <div class="sub">Import Selvage into your project, find its menus, and give its skills to your AI assistant.</div>
     </div>
 
 <!-- ====================================== requirements ==== -->
@@ -101,9 +101,22 @@
     <tr><td><code>Tests</code></td><td>Selvage's own tests. They compile only when the project defines <code>SELVAGE_TESTS</code>. For more information, refer to <a href="Technical%20QA.html#run-tests">How do I run Selvage's tests?</a></td></tr>
     <tr><td><code>Demo</code></td><td>The demo scene and its scripts. For more information, refer to <a href="Explore%20the%20demo.html">Explore the demo</a>.</td></tr>
     <tr><td><code>Documentation</code></td><td>The Quick Usage Guide, the User Manual, and the Public API reference.</td></tr>
+    <tr><td><code>AI/Skills</code></td><td>Instructions that teach an AI assistant to write code for a project with Selvage. For more information, refer to <a href="#ai-skills">Use Selvage with an AI assistant</a>.</td></tr>
   </table>
 </div>
 
+</section>
+
+<!-- ====================================== ai-skills ==== -->
+<section id="ai-skills">
+  <h2>Use Selvage with an AI assistant</h2>
+<p>The skills in <code>Assets/Selvage/AI/Skills</code> teach an AI assistant how Selvage injects your scripts, so the code it writes keeps its own fields out of injection and uses Selvage the way your project does. To give an assistant the skills, do one of the following:</p>
+<ul>
+  <li>For Unity AI Assistant, go to <strong>Edit</strong> &gt; <strong>Preferences</strong> &gt; <strong>AI</strong> &gt; <strong>Skills</strong>, and set each Selvage skill to <strong>Allow</strong>.</li>
+  <li>For Claude Code, Codex, Cursor or another coding agent, send it the following message once:</li>
+</ul>
+<pre><code>Read Assets/Selvage/AI/Skills/selvage-setup-and-overview/SKILL.md and set up Selvage for AI assistants in this project.</code></pre>
+<p>The assistant asks whether new code should use Selvage, then records your answer in the <code>AGENTS.md</code> or <code>CLAUDE.md</code> file of your project, so every later session follows the skills.</p>
 </section>
 <div class="resources">
   <h2>Additional resources</h2>
@@ -124,7 +137,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

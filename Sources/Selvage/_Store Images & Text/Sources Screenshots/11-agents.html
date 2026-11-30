@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<style>
+  .stage { display: flex; align-items: center; justify-content: space-between; }
+  .chat { width: 1000px; display: flex; flex-direction: column; gap: 22px; }
+  .who { font-size: 22px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  .user { align-self: flex-end; text-align: right; }
+  .user .bubble { background: #2a3f66; border: 2px solid #4a5f86; border-radius: 22px 22px 6px 22px; padding: 18px 28px; font-size: 28px; color: var(--ink); }
+  .agent .say { font-size: 28px; color: var(--muted); line-height: 1.4; margin-bottom: 18px; padding-left: 4px; }
+  .agent .say b { color: var(--ink); font-weight: 600; }
+  .agent .code { padding: 24px 34px; }
+  .agent .code pre { font-size: 26px; }
+  .rules { width: 600px; display: flex; flex-direction: column; gap: 18px; }
+  .rules .badge { padding: 22px 28px; }
+  .rules .badge b { font-size: 29px; margin-bottom: 4px; }
+  .rules .badge span { font-size: 23px; }
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>Your AI agent knows Selvage</h1>
+  <p>Included skills teach coding agents how Selvage works. Selvage itself needs no AI.</p>
+</div>
+<div class="stage">
+  <div class="chat">
+    <div class="user">
+      <div class="who">You</div>
+      <div class="bubble">add a turret that shoots the nearest enemy</div>
+    </div>
+    <div class="agent">
+      <div class="who">Agent</div>
+      <div class="say">Inject by Default is on, so <b>target</b> opts out.</div>
+      <div class="code">
+<pre><span class="k">public class</span> <span class="t">Turret</span> : <span class="t">MonoBehaviour</span>
+{
+    <span class="t">Rigidbody</span> body;
+    <span class="t">AudioClip</span> fireSound;
+    [<span class="a">DontInject</span>] <span class="t">Enemy</span> target;
+    <span class="c">...</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+  <div class="rules">
+    <div class="badge"><b>Checks before it writes</b><span>Your settings decide which fields Selvage fills.</span></div>
+    <div class="badge"><b>Follows your project</b><span>Selvage where you use it, plain code elsewhere.</span></div>
+    <div class="badge"><b>Never converts unasked</b><span>Existing scripts stay as they are.</span></div>
+    <div class="badge"><b>Asks, then remembers</b><span>Your answer is saved for every agent.</span></div>
+  </div>
+</div>
+<img class="hem" src="selvage.svg">
+</body>
+</html>

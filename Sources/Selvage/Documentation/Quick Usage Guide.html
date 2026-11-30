@@ -127,8 +127,9 @@
   <table class="cmp keycol">
     <tr><th scope="col">Result</th><th scope="col">Meaning</th></tr>
     <tr><td><strong>Guaranteed</strong></td><td>A provider always gives the member a dependency.</td></tr>
+    <tr><td><strong>Missing</strong></td><td>The member is <code>Optional</code>, and no provider can give it a dependency, so it keeps its default.</td></tr>
     <tr><td><strong>May Be Supplied</strong></td><td>A provider can give one, but whether it does is only known when the member is injected, such as for a component in a scene.</td></tr>
-    <tr><td><strong>Missing</strong></td><td>No provider can give the member a dependency.</td></tr>
+    <tr><td><strong>Will Fail</strong></td><td>The member is required, and no provider can give it a dependency.</td></tr>
   </table>
 </div>
 <p>In Play mode, the section displays the state of each member and the provider that gave its dependency:</p>
@@ -288,7 +289,7 @@
 
 </section>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </body>

@@ -35,7 +35,7 @@
     <tr id="issue-tie"><td>The Console window, or a member's row in the Validation tab, displays <code>could be injected and nothing tells them apart</code>.</td><td>Several candidates fit the member equally. Add a <a href="Choose%20between%20several%20candidates.html">preference</a> to one of them.</td></tr>
     <tr id="issue-il2cpp"><td>An IL2CPP build fails with <code>Selvage: IL2CPP may strip</code>, followed by a list of members and types.</td><td>Selvage reaches these members through reflection, because their classes come from a precompiled DLL, so IL2CPP can strip them. Add the <code>[Preserve]</code> attribute to each one, or add a <code>link.xml</code> entry. For more information, refer to <a href="Technical%20QA.html#aot">IL2CPP and AOT</a>.</td></tr>
     <tr id="issue-dll"><td>A type from a precompiled DLL isn't injected.</td><td>Selvage doesn't process precompiled DLLs. Call <code>Manual.Inject(obj)</code> after you create the object, and <code>Manual.Release(obj)</code> when you no longer need it.</td></tr>
-    <tr id="issue-cycle"><td>Two classes that inject each other are <strong>Missing</strong>.</td><td>Both classes have the Separate lifetime, so each new instance needs another new instance, and the loop never ends. Make one of them Shared, or make one of the members <a href="Options.html#manual"><code>Manual</code></a>.</td></tr>
+    <tr id="issue-cycle"><td>Two classes that inject each other show <strong>Will Fail</strong>.</td><td>Both classes have the Separate lifetime, so each new instance needs another new instance, and the loop never ends. Make one of them Shared, or make one of the members <a href="Options.html#manual"><code>Manual</code></a>.</td></tr>
     <tr id="issue-leak"><td>Two dependencies that hold each other never end.</td><td>Each keeps the other alive. Make one of the members <a href="Options.html#weak"><code>Weak</code></a>.</td></tr>
     <tr id="issue-weaver"><td>No member is ever injected, and the Console window displays <code>Selvage: automatic injection is off</code>.</td><td>Selvage couldn't add injection to your scripts when Unity compiled them. If the message names the Mono Cecil package, install <code>com.unity.nuget.mono-cecil</code>. For more information, refer to <a href="Installation.html#install">Install the package</a>. If the message names one assembly or class, only that one is affected: it's injected only by <code>Manual.Inject</code> until you fix the cause the message gives. Otherwise, fix the compile error the Console window displays.</td></tr>
     <tr id="issue-no-attribute"><td>The Console window displays <code>classes are marked [Provide] ... but the provider list ... has no Attribute Provider that is on</code>.</td><td>The Attribute Provider is missing from the provider list, or code turned it off. Add it in the provider list. For more information, refer to <a href="Manage%20the%20provider%20list.html">Manage the provider list</a>.</td></tr>
@@ -88,7 +88,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

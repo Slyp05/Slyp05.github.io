@@ -106,6 +106,17 @@ Pass data to what you Instantiate, reuse objects from pools, and let what Selvag
 • Fast iteration: works with Enter Play Mode without Domain Reload.
 • Tested: on every Unity version from 6.0 to 6.6, with over 1,800 automated tests.
 
+🤖 Ready for AI Agents
+
+Selvage needs no AI: it's a plain Unity package. If you code with an agent, the included skills teach it how Selvage works, so it never has to guess.
+
+• It checks your settings before writing a script, so it knows which fields Selvage fills.
+• It follows your project: Selvage where you use it, plain Unity code where you don't. It never converts a script unless you ask.
+• It asks before bringing Selvage into new code, and saves your answer for every agent.
+• It reads Selvage's messages and fixes what caused them.
+
+Tested like the code: every skill runs through real scenarios with an agent that knows nothing about Selvage, on a small fast model, and passes only when the code it writes works.
+
 🌱 For Beginners...
 
 Easy to learn and well documented, with a Quick Usage Guide, a step-by-step tutorial and a playable demo.
@@ -137,6 +148,7 @@ Don't let the ease of use fool you: everything you expect from a DI framework is
 
 • Full documentation: Quick Usage Guide, User Manual and API reference.
 • A playable demo game, built with Unity UI.
+• AI skills for coding agents.
 • Source code.
 
 🔧 Requirements

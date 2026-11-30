@@ -203,8 +203,11 @@
 </ul>
 <p>The two combine: a member that's both <code>Async</code> and <code>Warm</code> waits like an <code>Async</code>
   member, and holds the dependency that's ready below while it waits.</p>
-<p>For example, the demo's <code>CloudSave</code> provider, first in the provider list, gives a save from a simulated
-  cloud after a second, and the Registry Provider below it holds the save on this device, ready at once. The following
+<p>One provider can give both dependencies. When it has one ready at once and a better one that takes time, such as
+  the <a href="Provide%20assets.html#loading">Asset Provider</a> with a plain and an addressable asset of one type, a
+  <code>Warm</code> member receives the first at once and the second once it's prepared.</p>
+<p>For example, the demo's <code>CloudSave</code> provider, added first from code with <code>Injector.AddFirst</code>, gives a save
+  from a simulated cloud after a second, and the Registry Provider tried after it holds the save on this device, ready at once. The following
   diagram shows what a <code>SaveData</code> member holds over time, depending on its options:</p>
 <div class="img-block">
   <svg class="diagram" viewBox="0 0 760 290" role="img"
@@ -305,7 +308,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

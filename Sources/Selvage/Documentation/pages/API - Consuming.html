@@ -50,7 +50,7 @@
     <!-- InjectAttribute -->
     <div class="type-section" id="InjectAttribute">
       <div class="type-header"><h3>InjectAttribute</h3><span class="badge badge-class">attr</span><span class="badge badge-class">sealed</span></div>
-      <p class="type-desc">Marks a field or property to be injected with a dependency of its type. On a class, it marks every settable reference-type member of that class; on an assembly, every such member of every class in it. A member takes each option from its own attribute, else from its class's, else from its assembly's, else from the Inject by Default setting while it's enabled. An option nobody sets is off, and setting one to <code>false</code> turns off an inherited one. A subclass does not inherit the attribute from its base class.</p>
+      <p class="type-desc">Marks a field or property to be injected with a dependency of its type. On a class, it marks every settable reference-type field and property the class declares, private, static and serialized ones included; on an assembly, those of every class in it. A marked member that still holds <code>null</code> when its context is injected receives a dependency whenever a provider has one, so a field your code assigns later needs an initializer or <code>[DontInject]</code>. A member takes each option from its own attribute, else from its class's, else from its assembly's, else from the Inject by Default setting while it's enabled. An option nobody sets is off, and setting one to <code>false</code> turns off an inherited one. A subclass does not inherit the attribute from its base class.</p>
       <div class="member-group">
         <div class="member-group-title">Options</div>
         <table class="mt">
@@ -69,7 +69,7 @@
     <!-- DontInjectAttribute -->
     <div class="type-section" id="DontInjectAttribute">
       <div class="type-header"><h3>DontInjectAttribute</h3><span class="badge badge-class">attr</span><span class="badge badge-class">sealed</span></div>
-      <p class="type-desc">Excludes a field, property, class or assembly from injection. On a class or an assembly, it also excludes every member it covers. An <code>[Inject]</code> on the same scope or an inner one wins, and options set outside an excluded class or assembly do not apply inside it.</p>
+      <p class="type-desc">Excludes a field, property, class or assembly from injection. On a class or an assembly, it also excludes every member it covers. Use it on a field your code assigns after injection, such as a target it picks at runtime. An <code>[Inject]</code> on the same scope or an inner one wins, and options set outside an excluded class or assembly do not apply inside it.</p>
     </div>
 
     <!-- Manual -->
@@ -184,7 +184,7 @@
       </table></div>
     </div>
 
-    <div class="doc-footer">Selvage v1.0.0 &nbsp;&middot;&nbsp; For full signatures and remarks, refer to the XML doc comments in the source.</div>
+    <div class="doc-footer">Selvage v1.1.0 &nbsp;&middot;&nbsp; For full signatures and remarks, refer to the XML doc comments in the source.</div>
 
   </main>
 </div>

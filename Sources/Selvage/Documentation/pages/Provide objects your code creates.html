@@ -57,9 +57,10 @@
 <p>Entries you add in Play mode are removed when you exit Play mode. Entries you add in Edit mode stay until you
   remove them, and serve <a href="Options.html#editmode"><code>EditMode</code></a> members.</p>
 <p>The Validation tab of the Dependencies window shows a member as <strong>Guaranteed</strong> when the registry holds
-  an object for it, and as <strong>May Be Supplied</strong> when it holds a function, or nothing yet, because code can
-  add to a registry at any time. To have such members count as <strong>Guaranteed</strong>, promise their type: refer
-  to <a href="Validate%20members.html#strict">Require every member to be guaranteed</a>. When two entries could both
+  an object for it, and as <strong>May Be Supplied</strong> when it holds a function, or nothing yet while some code in
+  your project adds one, because that code may run later. When no code adds an object of the member's type to the
+  registry, the member shows as <strong>Will Fail</strong> (<strong>Missing</strong> when it's <code>Optional</code>). To have such members count as <strong>Guaranteed</strong>, promise
+  their type: refer to <a href="Validate%20members.html#strict">Require every member to be guaranteed</a>. When two entries could both
   be injected into a member and nothing tells them apart, Selvage displays an error that names both.</p>
 <p><code>RegistryProvider.Listed</code> is readable from
   <code>RuntimeInitializeLoadType.BeforeSceneLoad</code> on, and stays the same object until scripts reload, so you
@@ -190,7 +191,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

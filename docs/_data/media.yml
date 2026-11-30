@@ -37,6 +37,7 @@ selvage:
     - alt: "Every result comes with its reason"
     - alt: "Not even an attribute"
     - alt: "Mistakes caught as you compile"
+    - alt: "Your AI agent knows Selvage"
     - alt: "Every object, injected the same way"
     - alt: "Injection in Edit mode too"
     - alt: "Compiled in, no reflection"

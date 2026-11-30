@@ -54,8 +54,8 @@
         =&gt; (<span class="ty">Camera</span>.main != <span class="kw">null</span>) ? <span class="ty">Supply</span>.Borrowed(<span class="ty">Camera</span>.main) : <span class="ty">Supply</span>.Decline();
 }</code></pre>
 <p>To use the provider, add it to the provider list with <strong>+</strong>. The class must have the
-  <code>[Serializable]</code> attribute and a constructor without parameters. Without <code>[Serializable]</code>, the
-  <strong>+</strong> menu shows the class disabled, with the reason.</p>
+  <code>[Serializable]</code> attribute, which puts it in the <strong>+</strong> menu, and a constructor without
+  parameters. A provider without <code>[Serializable]</code> is for code: add it with <code>Injector</code>.</p>
 <p>The <code>Request</code> holds what Selvage knows about the member before it's injected:</p>
 <div class="table-scroll">
   <table class="cmp keycol">
@@ -173,6 +173,10 @@
 <p>With <code>mustWait: true</code>, only <a href="Options.html#async"><code>Async</code></a> and
   <a href="Options.html#warm"><code>Warm</code></a> members use the provider. A member that can't wait receives from such a provider only a shared instance that already exists, and the Validation tab flags
   a member that only such providers serve. A result that's ready at once completes without waiting a frame.</p>
+<p>A <code>Warm</code> member is asked twice: once for a dependency given at once, once for one to wait for, read from
+  <a href="API%20-%20Extending.html#WarmPart"><code>request.WarmPart</code></a>. A provider that holds both answers
+  <code>WarmPart.AtOnce</code> with the first and <code>WarmPart.Later</code> with the second, with
+  <code>mustWait: true</code>. A provider that ignores <code>WarmPart</code> needs nothing more.</p>
 <p>Selvage cancels the token once no member waits for the result, or when you exit Play mode. A result that completes
   anyway is torn down as described in <a href="#supply">Supplies</a>, so ignoring the token never leaks an instance. <code>Detach</code> on the member's side
   never cancels the token.</p>
@@ -260,7 +264,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

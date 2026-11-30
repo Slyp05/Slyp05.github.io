@@ -171,15 +171,14 @@
   <li>In the Project window, select the <code>Player</code> script.</li>
 </ol>
 <div class="img-block">
-  <img src="../img/tutorial_validation_before" alt="The Validation tab with the Player script selected: all four members are May Be Supplied" />
+  <img src="../img/tutorial_validation_before" alt="The Validation tab with the Player script selected: settings will fail, and body, view and audioManager are May Be Supplied" />
 </div>
-<p>Every member shows <strong>May Be Supplied</strong>. For <code>body</code>, <code>view</code> and
-  <code>audioManager</code>, that's expected: what a scene holds is only known when the member is injected. The reason on
-  the <code>settings</code> row names only the Registry Provider:</p>
-<pre><code>Supplied by Registry Provider only if it has a dependency when the member is injected, so it may stay missing.</code></pre>
-<p>The registry holds only the objects your code adds to it, so nothing you set up gives a <code>GameSettings</code>.
-  In Play mode, <code>settings</code> would stay <code>null</code>, and the Console window would display an error that
-  names it.</p>
+<p><code>body</code>, <code>view</code> and <code>audioManager</code> show <strong>May Be Supplied</strong>, which is
+  expected: what a scene holds is only known when the member is injected. <code>settings</code> shows
+  <strong>Will Fail</strong>, in red because the member is required:</p>
+<pre><code>No provider supplies this member. Add a Provide Definition to the folder holding the 'GameSettings' to provide it. No code in the project adds a 'GameSettings' to Registry Provider.</code></pre>
+<p>The registry holds only the objects your code adds to it, and no code adds a <code>GameSettings</code>. In Play mode,
+  <code>settings</code> would stay <code>null</code>, and the Console window would display an error that names it.</p>
 
 </section>
 
@@ -195,7 +194,7 @@
   <li>Select the <code>Player</code> script again.</li>
 </ol>
 <p>The <code>settings</code> row now shows <strong>Guaranteed</strong>:</p>
-<pre><code>Supplied by Registry Provider if it has a dependency when the member is injected, otherwise always by Asset Provider.</code></pre>
+<pre><code>Always supplied by Asset Provider.</code></pre>
 <div class="img-block">
   <img src="../img/dependencies_window_validation" alt="The Validation tab with the Player script selected: settings is Guaranteed, and body, view and audioManager are May Be Supplied" />
 </div>
@@ -254,7 +253,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

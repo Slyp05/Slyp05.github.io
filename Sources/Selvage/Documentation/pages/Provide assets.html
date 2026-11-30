@@ -90,6 +90,10 @@
     <tr><td>Any other folder</td><td>When the application starts. The build references the asset from the Selvage settings, which Unity preloads.</td></tr>
   </table>
 </div>
+<p>A <a href="Options.html#warm"><code>Warm</code></a> member asking for a type that has both a plain or
+  <code>Resources</code> asset and an addressable one receives the plain one at once, and the addressable one once it
+  has loaded. When a preference picks the plain asset for the member, it keeps that one. Every other member gets a
+  single asset, as the preferences decide, and two that nothing tells apart are an error.</p>
 <p>Selvage loads an asset once, and keeps it while anything it gave from the asset is held, such as the asset, a copy
   or a prefab instance. A build stores the path of a <code>Resources</code> asset and the GUID of an addressable asset,
   so neither loads before a member needs it.</p>
@@ -116,7 +120,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

@@ -43,7 +43,7 @@
 <pre><code>[Inject] <span class="ty">Light</span>[] lights;</code></pre>
 <p>For a member of an interface type, the Scene Provider looks for a component only when a component class in your
   project implements the interface. Otherwise it gives nothing, and unless another provider gives one, the Validation
-  tab shows the member as <strong>Missing</strong>.</p>
+  tab shows the member as <strong>Will Fail</strong> (<strong>Missing</strong> when it's <code>Optional</code>).</p>
 <p>Selvage never destroys a component of your scene, only the copies it makes for the
   <a href="Lifetimes.html">Separate and Pooled lifetimes</a>. When the component is destroyed, a member that holds it reads
   as <code>null</code>, like any reference to a destroyed object.</p>
@@ -213,7 +213,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>

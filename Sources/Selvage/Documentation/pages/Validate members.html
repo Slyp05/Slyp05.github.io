@@ -44,8 +44,9 @@
   <table class="cmp keycol">
     <tr><th scope="col">Result</th><th scope="col">Meaning</th></tr>
     <tr><td><strong>Guaranteed</strong></td><td>A provider always gives the member a dependency.</td></tr>
+    <tr><td><strong>Missing</strong></td><td>The member is <code>Optional</code>, and no provider can give it a dependency. It is violet, and keeps its default.</td></tr>
     <tr><td><strong>May Be Supplied</strong></td><td>A provider can give one, but whether it does is only known when the member is injected.</td></tr>
-    <tr><td><strong>Missing</strong></td><td>No provider can give the member a dependency. To fix it, add a provider for the type, or make the member <a href="Options.html#optional"><code>Optional</code></a>.</td></tr>
+    <tr><td><strong>Will Fail</strong></td><td>The member is required, and no provider can give it a dependency. It is red, and fails when it is injected: add a provider for the type, or make the member <a href="Options.html#optional"><code>Optional</code></a>.</td></tr>
   </table>
 </div>
 <p>In Play mode, and while editing for a member with the <a href="Options.html#editmode"><code>EditMode</code></a>
@@ -92,7 +93,7 @@
 <section id="project">
   <h2>Validate the whole project</h2>
 <p>To validate every class in the project that has injected members, select nothing, or select <strong>Whole Project</strong>.
-  The tab lists the classes with a <strong>Missing</strong> member first, and counts the members in each state, as it
+  The tab lists the classes with a member that <strong>will fail</strong> first, and counts the members in each state, as it
   does for a selection. The check covers the assemblies of your
   project and the Selvage demo, and skips the assemblies of Selvage itself and of Unity. It runs a little every frame,
   so the Editor stays usable while it runs, and stops when you cancel it. To validate only the scripts of a folder,
@@ -116,7 +117,9 @@
   <li>In the <strong>Validation</strong> section, set <strong>Build Validation</strong> and <strong>Play
     Validation</strong> to <strong>Off</strong>, <strong>Warn</strong> or <strong>Block</strong>.</li>
 </ol>
-<p>By default, a build with a <strong>Missing</strong> member is blocked, and entering Play mode isn't checked. When
+<p>By default, a build with a member that <strong>will fail</strong> is blocked, and entering Play mode
+  isn't checked. An <a href="Options.html#optional"><code>Optional</code></a> member that is <strong>Missing</strong>
+  keeps its default, so it never blocks. When
   entering Play mode is blocked, select <strong>Show in Dependencies</strong> to list the members that blocked it. For
   more information, refer to <a href="Project%20Settings%20reference.html#validation">Project Settings
   reference</a>.</p>
@@ -125,16 +128,19 @@
 <!-- ====================================== strict ==== -->
 <section id="strict">
   <h2>Require every member to be guaranteed</h2>
-<p>To treat every required member that isn't <strong>Guaranteed</strong> as <strong>Missing</strong>, enable
+<p>To treat every required member that isn't <strong>Guaranteed</strong> as <strong>Will Fail</strong>, enable
   <strong>Strict Validation</strong> in <strong>Edit</strong> &gt; <strong>Project Settings</strong> &gt;
   <strong>Selvage</strong>, or select <strong>Strict</strong> in the Validation tab. A project that passes has every
   required dependency proven in the Editor.</p>
 <p>A component the member's class requires with <code>[RequireComponent]</code> is <strong>Guaranteed</strong>. For
   more information, refer to <a href="Provide%20scene%20components.html#guaranteed">Guarantee a component on the
   member's GameObject</a>.</p>
-<p>The check can't see what your code provides while playing, such as an object you add to a registry, so members of
-  that type are <strong>May Be Supplied</strong>. To have them count as <strong>Guaranteed</strong>, promise the type
-  in any script of your project:</p>
+<p>The check reads your compiled code for what it adds to each registry, generic methods and classes included. A member
+  only a registry can supply is <strong>May Be Supplied</strong> when some code adds an object of its type, and
+  <strong>Will Fail</strong> (<strong>Missing</strong> when it's <code>Optional</code>) when no code does. A registry entry added through reflection, and what a provider you add
+  from code with <code>Injector.AddFirst</code> or <code>AddLast</code> supplies, are invisible to the check, so members
+  of those types show as <strong>Will Fail</strong>. To have them count as <strong>Guaranteed</strong>, promise the type in
+  any script of your project:</p>
 <pre><code>[<span class="kw">assembly</span>: <span class="ty">Promise</span>(<span class="kw">typeof</span>(<span class="ty">IAudio</span>))]</code></pre>
 <p>Then keep the promise: add the object before a member of its type is injected, for example from a method marked
   <code>[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]</code>. Any provider can keep it.
@@ -174,7 +180,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.0.0</div>
+    <div class="doc-footer">Selvage v1.1.0</div>
 
   </main>
 </div>
