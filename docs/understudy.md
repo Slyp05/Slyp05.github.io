@@ -6,7 +6,7 @@ image: /assets/images/understudy-social.jpg
 description: "Stop rearchitecting your game to test it. Stub Time.deltaTime, Random, physics, singletons and constructors in your unit tests, with no interfaces or wrappers, and catch tests that leak real state."
 software:
   name: "Understudy - Mocking for Unity"
-  store_url: ""
+  store_url: https://assetstore.unity.com/packages/slug/424424
 ---
 
 {% include media-gallery.html %}
@@ -116,7 +116,6 @@ Asset uses Mono.Cecil and NUnit under MIT License; see Third-Party Notices.txt f
 
 ## Get It
 
-<!-- In review: on release set store_url in the front matter above (the button below switches to the store link). -->
 {% include store-button.html %}
 
 ## Support
@@ -127,7 +126,7 @@ Asset uses Mono.Cecil and NUnit under MIT License; see Third-Party Notices.txt f
 ## Patch Notes
 
 <details class="patch-note" open>
-<summary><strong>v1.0.0</strong> <span class="patch-date">Initial release</span></summary>
+<summary><strong>v1.0.0</strong> <span class="patch-date">December 2, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 
 Initial release.

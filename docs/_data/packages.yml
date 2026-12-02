@@ -22,6 +22,19 @@
 # Releasing a package: flip `released` to true, set `released_on` and `meta`, and set
 # `software.store_url` in the package's .md page (its store button switches to the link).
 
+- title: Understudy
+  released_on: 2026-12-02
+  url: /understudy/
+  released: true
+  free: false
+  meta: Released December 2026
+  card: /assets/images/understudy-card.jpg
+  icon: /assets/images/US.png
+  blurb: >-
+    Stop rearchitecting your game to test it. Stub Time.deltaTime, Random, physics, singletons
+    and constructors in your unit tests, with no interfaces or wrappers, and catch tests that
+    leak real state.
+
 - title: Concordance
   released_on: 2026-11-30
   url: /concordance/
@@ -132,17 +145,3 @@
   blurb: >-
     Numbers of any size and precision in Unity. Behaves like a primitive type, works in
     real-time, and is fully configurable. Perfect for incremental games, RPGs, and monetary systems.
-
-# In review: listed under "In Review" until `released` is true.
-# Artwork is in place, exported from Sources/Understudy/_Store Images & Text/.
-- title: Understudy
-  url: /understudy/
-  released: false
-  free: false
-  meta: In review   # not shown while `released` is false; the card shows the In review pill
-  card: /assets/images/understudy-card.jpg
-  icon: /assets/images/US.png
-  blurb: >-
-    Stop rearchitecting your game to test it. Stub Time.deltaTime, Random, physics, singletons
-    and constructors in your unit tests, with no interfaces or wrappers, and catch tests that
-    leak real state.
