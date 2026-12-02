@@ -8,8 +8,10 @@ For each package, into docs/assets/media/<slug>/:
   NN.webp        Screenshot NN, at most 1950 px wide (the store's size), for the viewer
                  and the fullscreen view.
   NN-thumb.webp  The same at 240 px wide, for the thumbnail strip.
-  video.webp     The YouTube thumbnail without its black bars, saved here so the
-                 page loads nothing from YouTube until the visitor presses play.
+  video.webp     The cover (docs/assets/images/<slug>.jpg), shown over the video so
+                 the page loads nothing from YouTube until the visitor presses play.
+                 The cover, not the YouTube thumbnail: videos stay up when a cover
+                 changes, so their thumbnails go out of date.
 
 Run from anywhere:  python Tools/Build-Galleries.py
 Needs Pillow (pip install pillow). Overwrites the outputs every run.
@@ -17,8 +19,6 @@ Needs Pillow (pip install pillow). Overwrites the outputs every run.
 import json
 import re
 import sys
-import urllib.request
-from io import BytesIO
 from pathlib import Path
 
 from PIL import Image
@@ -55,13 +55,6 @@ def save(image, path, width, quality):
     image.save(path, "WEBP", quality=quality, method=6)
 
 
-def trim_bars(image):
-    """Crops the black bars YouTube adds when a thumbnail is not 16:9."""
-    mask = image.convert("L").point(lambda v: 255 if v > 16 else 0)
-    box = mask.getbbox()
-    return image.crop(box) if box else image
-
-
 def main():
     for slug, media in read_media().items():
         source = ROOT / "Sources" / media["source"] / "_Store Images & Text"
@@ -76,18 +69,11 @@ def main():
                 save(image, target / f"{n:02d}.webp", FULL_WIDTH, 85)
                 save(image, target / f"{n:02d}-thumb.webp", THUMB_WIDTH, 80)
 
-        if video := media.get("video"):
-            for name in ("maxresdefault", "hqdefault"):
-                try:
-                    url = f"https://i.ytimg.com/vi/{video}/{name}.jpg"
-                    data = urllib.request.urlopen(url, timeout=20).read()
-                    break
-                except OSError:
-                    data = None
-            if data is None:
-                sys.exit(f"{slug}: could not download the thumbnail of video {video}")
-            with Image.open(BytesIO(data)) as image:
-                image = trim_bars(image.convert("RGB"))
+        if media.get("video"):
+            cover = ROOT / "docs" / "assets" / "images" / f"{slug}.jpg"
+            if not cover.exists():
+                sys.exit(f"{slug}: missing the cover {cover}")
+            with Image.open(cover) as image:
                 save(image, target / "video.webp", 1280, 82)
                 save(image, target / "video-thumb.webp", THUMB_WIDTH, 80)
 
