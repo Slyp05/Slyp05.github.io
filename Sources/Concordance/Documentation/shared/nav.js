@@ -66,7 +66,8 @@
       ["requirements", "Requirements"],
       ["install", "Install the package"],
       ["asmdef", "Reference Concordance from an assembly definition"],
-      ["demo", "Try the demo"]
+      ["demo", "Try the demo"],
+      ["ai-skills", "Use Concordance with an AI assistant"]
     ] },
     { file: "pages/Introduction to Concordance.html", title: "Introduction to Concordance", sections: [
       ["problem", "Values with several writers"],

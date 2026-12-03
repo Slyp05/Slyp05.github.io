@@ -67,6 +67,12 @@
 <p>Reading a member never costs anything extra, and writing a modifier again, stopping it and plain writes allocate
   nothing. The Concordance window, the history and the line records are Editor only. Concordance works with IL2CPP
   and managed code stripping with no <code>link.xml</code>.</p>
+<p>To measure what Concordance costs in your game, open the Profiler window. In the CPU Usage module, Concordance's
+  work shows in its own samples: <code>Concordance.Combine</code> computes a member's value,
+  <code>Concordance.NotifyObservers</code> calls its observers, and <code>Concordance.BaseWrite</code> is a plain write
+  to a member that has modifiers, observers or a watch. The <strong>Concordance</strong> category's
+  <strong>Live Members</strong> counter shows how many members have them, counted once per object. A plain write to
+  any other member takes no sample, and none of them exist in a build without the profiler.</p>
 </section>
 
 <!-- ====================================== threading ==== -->
@@ -99,7 +105,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Concordance v1.0.0</div>
+    <div class="doc-footer">Concordance v1.1.0</div>
 
   </main>
 </div>

@@ -55,13 +55,17 @@ Convert the one line that causes trouble today, and the rest of your project sta
 
 ## Ready for AI-Assisted Coding
 
-Concordance needs no AI and works the same without it, but if an AI assistant writes some of your scripts:
+Concordance needs no AI and works the same without it. If an AI assistant writes some of your scripts, the included skills teach it how Concordance works, so it never has to guess:
 
-- Each script states its own change, so a script written without seeing the rest of your project still combines with it.
-- Mistakes in Concordance code are reported at compile time, each message saying how to fix it, in the output an assistant reads.
-- The Concordance window shows every script that writes a value, so you can review what generated code changes, beyond its diff.
-- A change is one keyword on an existing line: a small edit to make, and a one-line revert.
-- A change ends with the object that made it, so there is no cleanup for the assistant to forget.
+- It writes each temporary change in the script that causes it, so a script written without seeing the rest of your project still combines with it.
+- It reads only what the change needs, not every script that uses the value, so it spends fewer tokens.
+- Before a permanent change, it reads the value as it was before any temporary one, so a temporary change never becomes permanent.
+- It reads Concordance's compile-time messages, each saying how to fix it, and the active changes in Play mode.
+- It offers to convert code that saves and restores a value, and converts it only when you agree.
+
+One message to your assistant sets it up, and every later session in the project loads the skills on its own.
+
+Tested like the code: every skill runs through real scenarios with an agent that knows nothing about Concordance, on a small fast model, and passes only when the code it writes works.
 
 ## It Follows What Unity Writes
 
@@ -109,6 +113,7 @@ Any value more than one system wants a say in, such as:
 
 - **Full documentation:** Quick Usage Guide, User Manual and API reference.
 - **A playable demo:** the same level of overlapping gravity zones, written once with regular assignments and once with Concordance.
+- **AI skills:** for Unity AI Assistant and other coding agents.
 - Source code.
 
 ## Requirements
@@ -137,6 +142,25 @@ Asset uses Mono.Cecil under MIT License; see Third-Party Notices.txt file in pac
 ## Patch Notes
 
 <details class="patch-note" open>
+<summary><strong>v1.1.0</strong> <span class="patch-date">December 3, 2026</span></summary>
+<div class="patch-note-body" markdown="1">
+
+No breaking changes!
+
+Added AI skills, which teach your AI assistant to write Concordance code. They were made with care: if you have any issue with them, please report it as a bug.
+
+New Features:
+- Added AI skills for Unity AI Assistant and other coding agents: write modifiers and observers, convert code that caches and restores values, and find out why a value is wrong. To set them up, see Use Concordance with an AI assistant in the User Manual.
+- Concordance's work shows in the Profiler under its own names: `Concordance.Combine`, `Concordance.NotifyObservers` and `Concordance.BaseWrite` in CPU Usage, and a Live Members counter.
+- A script renamed or moved with Unity's `[MovedFrom]` attribute keeps its modifier orders, pins, watched members and Intended writers.
+
+Bug Fixes:
+- Subscribing to or unsubscribing from an `event` declared like a field no longer throws `InvalidProgramException`. Neither does passing a field by `ref` to a generic method, such as `Interlocked.CompareExchange<T>`.
+
+</div>
+</details>
+
+<details class="patch-note">
 <summary><strong>v1.0.0</strong> <span class="patch-date">November 30, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 

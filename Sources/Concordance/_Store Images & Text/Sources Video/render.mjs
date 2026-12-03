@@ -1,5 +1,6 @@
 // Renders animatic.html to the store video: every frame stepped on the timeline in headless Chrome at 3840x2160, encoded
-// with ffmpeg, then muxed with the soundtrack normalized to -14 LUFS (YouTube's loudness target).
+// with ffmpeg, then muxed with the soundtrack as sound.py mixed it (peak -1 dB). No loudness normalization: reaching
+// -14 LUFS under that peak compresses the mix and flattens the drums.
 //
 // Usage (from this folder): python sound.py && node render.mjs ["../Video 3840x2160.mp4"]
 // Set CHROME if Chrome is not at its default install path, and RENDER_SECONDS to render only the start (a quick test).
@@ -93,7 +94,7 @@ browser.kill();
 await new Promise((ok, fail) =>
 {
   const mux = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-i', join(here, 'soundtrack.wav'),
-    '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-shortest',
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-shortest',
     '-movflags', '+faststart', out], { stdio: 'inherit' });
   mux.on('close', code => (code === 0) ? ok() : fail(new Error('mux failed: ' + code)));
 });

@@ -89,6 +89,12 @@
   <strong>Any Order</strong> on the phase's heading.</p>
 <p>The order is saved in <code>ProjectSettings/ConcordanceSettings.asset</code>. Commit this file to version control
   so your team shares the order.</p>
+<p>To rename or move a script's class without losing its pins and the order of its members, add Unity's
+  <code>[MovedFrom]</code> attribute (<code>UnityEngine.Scripting.APIUpdating</code>) with the old name. After Unity
+  compiles, Concordance saves the order, the watched members and the Intended writers under the new name. Classes nested
+  in it, and generic types that use it as a type argument, move with it.</p>
+<pre><code>[MovedFrom(true, sourceClassName: "PlayerMover")]
+public class CharacterMover : MonoBehaviour</code></pre>
 <div class="note"><strong>Note:</strong> The order is read-only in Play mode.</div>
 </section>
 
@@ -101,7 +107,7 @@
   <table class="cmp keycol">
     <tr><th scope="col">Flag</th><th scope="col">Cause and solution</th></tr>
     <tr><td><strong>Order not set</strong></td><td>Two or more scripts share a phase, and you haven't set their order: until you do, they apply in alphabetical order of their names. Drag one of them into place, or enable <strong>Any Order</strong> on the phase.</td></tr>
-    <tr><td><strong>Pin to review</strong></td><td>A pinned script was removed or renamed, or its phase changed in code. Unpin it, or drag it again.</td></tr>
+    <tr><td><strong>Pin to review</strong></td><td>A pinned script was removed or renamed without <code>[MovedFrom]</code>, or its phase changed in code. Unpin it, or drag it again.</td></tr>
   </table>
 </div>
 </section>
@@ -124,7 +130,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Concordance v1.0.0</div>
+    <div class="doc-footer">Concordance v1.1.0</div>
 
   </main>
 </div>

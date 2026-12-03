@@ -4,7 +4,7 @@ Sources for the Asset Store video, `../Video 3840x2160.mp4`: 16:9, 36 s, music a
 
 ```sh
 python sound.py          # writes soundtrack.wav
-node render.mjs          # renders every frame in headless Chrome at 3840x2160, encodes, muxes the soundtrack at -14 LUFS
+node render.mjs          # renders every frame in headless Chrome at 3840x2160, encodes, muxes the soundtrack
 RENDER_SECONDS=3 node render.mjs test.mp4   # quick test of the start
 ```
 
@@ -42,12 +42,14 @@ One drawn stretch of two gravity zones, Flip (`× -1`) and Heavy (`= 2`), crosse
 
 ## Music
 
-The gravity scale has a sound: 1 is D, home; -1 is the A below; 2 is F#. The zones' notes are soft keys with no metallic overtone, so the run can be replayed without tiring the ear; the groove keeps its punch. Notes play only while the character runs, one per zone edge, on the beat it crosses it: the note of the value that edge sets.
+The gravity scale has a sound: 1 is G, home; -1 is the D below; 2 is B. The zones' notes are a felt piano, one note per zone edge while the character runs, on the beat it crosses the edge: the note of the value that edge sets. The style is acoustic and swung (felt piano, nylon guitar, upright bass, a small funk kit, a choir on the Concordance moments), in G major at 120 BPM, so it sounds like no other Juste Tools video.
 
-- **Without Concordance**, each note is short and cuts the last, over a soft D minor and one slow kick a bar. The run ends on the A of the wrong value, left hanging.
-- **With Concordance** starts a groove on its card and keeps it under the window and the code cards to the end card: four on the floor, claps, open hats on the offbeats, an octave bass in eighths, offbeat chord stabs.
-- **The Concordance run**: each zone's note holds while its Modifier applies, so Flip and Heavy stack into a chord and leave it note by note; leaving the last zone lands home on D with the full chord. The groove keeps a chord a bar (D, B minor, G, D) under it.
-- **End card**: a bell per ring, then the chord.
+- **Without Concordance**, the card has only the upright bass walking up (B, D) and a rising brush, so the run's first strum is the first chord heard. Each note is damped by the next, over a sparse E minor: upright bass, rimshots, a shaker, one guitar strum a bar. At the first wrong value (leaving Heavy writes 1) the harmony slips to A flat: the wrong G sounds odd over it and the last wrong D sours against it (a tritone from A flat, a semitone from E flat), left ringing alone after the band stops.
+- **With Concordance** starts the groove on its card, with a three part choir on G, and keeps it under the window and the code cards: kick, backbeat snare with ghost notes, swung hats, tambourine, upright bass, guitar strums. Four bar variations change the kick, the bass line, the hats and the strums, and every fourth bar ends on a snare fill, so the groove never loops. It keeps its full strength from the card to the end card.
+- **The Concordance run** has to sound better than the plain one: the right values, legato and wetter, each piano note doubled by one choir part that moves with the melody (one voice at a time, never a stack of held voices); leaving the last zone lands home on G, with a second choir part on the D under it. Touching the flag rings a quick rising bell chime up the G chord (D, G, B, D), the end card's bell, as the sound of it working. A chord a bar, changing on the bar line (G, E minor, C, G), the groove running on into the end card; the guitar on its downbeats only, so the melody stays clear.
+- **End card**: a bell per ring (G, B, D), then a kick, a low G in the bass and the piano, a three part choir on G and a last high bell, ringing out. No guitar.
+
+The zones' piano and the guitar keep few, gently falling harmonics, so the melody never buzzes; the drums keep their crack and sizzle, which carry the energy. The master cuts some mud around 250 Hz and lifts presence around 2 kHz; the reverb is a send, and a light lookahead limiter sets the true peak at -1 dBFS with no saturation. It sits at about -13.1 LUFS.
 
 ## Captures
 
@@ -76,3 +78,19 @@ The gravity scale has a sound: 1 is D, home; -1 is the A below; 2 is F#. The zon
 - Softening the whole mix (round stabs, dark quiet drums, top rolled off): it killed the groove. Only the zones' notes needed softening.
 - Sound as the core idea, each change a note and the bug a dissonance: it guides the music instead, under a story told by the picture.
 - Notes and effects scattered on the events (a drone, one note per zone, knocks): no melody to follow, so nothing is heard going from wrong to right.
+- The first score (D major, an electric piano for the zones, a four-on-the-floor groove with saw stabs and pads): too close to the other Juste Tools videos' house grooves, and its mix was dark (almost all of its energy below 500 Hz, everything above 2 kHz about 30 dB down), so it sounded muffled however it was exported. A tanh saturator over the whole mix and pads filtered at 700 to 1300 Hz caused most of it.
+- The current score with loud swung hats, tambourine, bright guitar chops, hard pick clicks and 3 dB of added air above 4 kHz: aggressive on the ear. Those sit low now, and the mids carry the clarity instead.
+- A harp for the zones' notes and guitar chops on the off sixteenths: built from many slowly falling harmonics, the plucks sounded like an 8-bit tune, and the chops crowded the groove. The zones play a felt piano with a few soft partials; the guitar only strums.
+- One groove bar repeated unchanged: it looped audibly. Four variations take turns.
+- Softening the drums, the bass and the master along with the melody: muffled again, and the groove lost its energy. Only the melody needed softening.
+- Lighter bars under the window: right after the "With Concordance" card hits, the groove seemed to stop.
+- Guitar strums under the Concordance run: with the choir holding the zones' notes, a strum every bar plus the upstrokes sounded like a chord spammed over the melody.
+- A strum and a low E on the "Without Concordance" card: the same sound came back as the run started, two seconds later.
+- A choir holding each zone's note while its Modifier applies, stacking into a chord, then the whole choir on the landing: the held notes built a wall of sound over the melody. One choir part doubles the melody instead.
+- A strum and a six part choir on the end card's landing: an extra chord that crowded the rings. Without any choir the end sounded sad; three parts keep it warm.
+- The same clean notes in both runs: the plain run, sparser, sounded better than the Concordance run.
+- Short, dry notes in the plain run to make it sound worse: ridiculous. The difference comes from the notes and the harmony, never from a cheaper sound.
+- The landing G over a C chord bar (G, E minor, C, G under the Concordance run): it never sounded like home.
+- Changing the chord inside the landing bar (D, then G on the landing beat): whatever the bass and guitar did around it, the groove after 27 s sounded like a loop restarting. The chords change on the bar line.
+- Stopping the groove on the flag, then shifting the Concordance run's bars one beat later: both hid or worsened the loop restart instead of fixing it; the groove runs on as it did.
+- Normalizing the soundtrack to -14 LUFS (YouTube's target) when muxing: under the -1 dB peak it compressed the mix by 3.5 dB and the drums sounded muffled. The soundtrack goes in as `sound.py` mixed it.

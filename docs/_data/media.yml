@@ -114,6 +114,7 @@ concordance:
     - alt: "Keep your line, make it a Modifier"
     - alt: "Overlapping effects add up right"
     - alt: "Scripts written apart still work together"
+    - alt: "Your AI agent reads only what it needs"
     - alt: "See every script that writes a value"
     - alt: "See how a value is built"
     - alt: "Choose the order Modifiers apply in"

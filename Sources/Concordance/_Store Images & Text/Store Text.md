@@ -74,13 +74,17 @@ Convert the one line that causes trouble today, and the rest of your project sta
 
 🤖 Ready for AI-Assisted Coding
 
-Concordance needs no AI and works the same without it, but if an AI assistant writes some of your scripts:
+Concordance needs no AI and works the same without it. If an AI assistant writes some of your scripts, the included skills teach it how Concordance works, so it never has to guess:
 
-• Each script states its own change, so a script written without seeing the rest of your project still combines with it.
-• Mistakes in Concordance code are reported at compile time, each message saying how to fix it, in the output an assistant reads.
-• The Concordance window shows every script that writes a value, so you can review what generated code changes, beyond its diff.
-• A change is one keyword on an existing line: a small edit to make, and a one-line revert.
-• A change ends with the object that made it, so there is no cleanup for the assistant to forget.
+• It writes each temporary change in the script that causes it, so a script written without seeing the rest of your project still combines with it.
+• It reads only what the change needs, not every script that uses the value, so it spends fewer tokens.
+• Before a permanent change, it reads the value as it was before any temporary one, so a temporary change never becomes permanent.
+• It reads Concordance's compile-time messages, each saying how to fix it, and the active changes in Play mode.
+• It offers to convert code that saves and restores a value, and converts it only when you agree.
+
+One message to your assistant sets it up, and every later session in the project loads the skills on its own.
+
+Tested like the code: every skill runs through real scenarios with an agent that knows nothing about Concordance, on a small fast model, and passes only when the code it writes works.
 
 🎮 It Follows What Unity Writes
 
@@ -128,6 +132,7 @@ Any value more than one system wants a say in, such as:
 
 • Full documentation: Quick Usage Guide, User Manual and API reference.
 • A playable demo: the same level of overlapping gravity zones, written once with regular assignments and once with Concordance.
+• AI skills: for Unity AI Assistant and other coding agents.
 • Source code.
 
 🔧 Requirements

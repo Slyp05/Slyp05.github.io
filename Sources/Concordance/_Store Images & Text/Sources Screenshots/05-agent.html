@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<style>
+  .stage { display: flex; justify-content: space-between; align-items: flex-start; }
+  .side { width: 780px; }
+  .side h2 { margin: 0 0 30px; font-size: 42px; font-weight: 700; letter-spacing: -0.5px; }
+  .without h2 { color: var(--crimson); }
+  .with h2 { color: var(--blue); }
+  .files { display: grid; grid-template-columns: repeat(7, 90px); gap: 22px; }
+  /* A script file: a page with a folded corner. */
+  .f { position: relative; width: 90px; height: 112px; box-sizing: border-box; border-radius: 8px; border: 3px dashed var(--line); }
+  .f.read { border: none; box-shadow: 0 12px 14px -10px rgba(70, 52, 25, 0.55); }
+  .without .f.read { background: var(--crimson); }
+  .with .f.read { background: var(--blue); }
+  .f.read::after { content: ""; position: absolute; right: 0; top: 0; width: 26px; height: 26px; background: linear-gradient(225deg, var(--paper) 50%, rgba(255, 255, 255, 0.55) 50%); border-bottom-left-radius: 6px; }
+  .count { margin-top: 44px; font-size: 34px; color: var(--ink-soft); }
+  .count b { font-size: 96px; font-weight: 700; letter-spacing: -2px; margin-right: 14px; }
+  .without .count b { color: var(--crimson); }
+  .with .count b { color: var(--blue); }
+  .foot { position: absolute; left: 120px; right: 120px; bottom: 90px; font-size: 28px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>Your AI agent reads only what it needs</h1>
+  <p>It adds a change without reading every other script that writes the same value.</p>
+</div>
+<div class="stage">
+  <div class="side without">
+    <h2>Without Concordance</h2>
+    <div class="files">
+      <div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div>
+      <div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div>
+      <div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f"></div>
+    </div>
+    <div class="count"><b>20</b>files read</div>
+  </div>
+  <div class="side with">
+    <h2>With Concordance</h2>
+    <div class="files">
+      <div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f read"></div><div class="f"></div><div class="f"></div>
+      <div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div>
+      <div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div><div class="f"></div>
+    </div>
+    <div class="count"><b>5</b>files read</div>
+  </div>
+</div>
+<div class="foot">Measured with Claude Code and the included AI skills. In this test, the agent used 25% fewer tokens.</div>
+</body>
+</html>
