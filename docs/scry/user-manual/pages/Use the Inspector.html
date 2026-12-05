@@ -30,9 +30,11 @@
       <div class="guide-index">
         <a href="#read-only">Read-only members</a>
         <a href="#search">Search members</a>
+        <a href="#sort">Sort members by kind</a>
         <a href="#build">Build, clear and reset values</a>
         <a href="#fold">Fold and open values</a>
         <a href="#preview">Preview code before it runs</a>
+        <a href="#several">Select several objects</a>
       </div>
     </div>
 
@@ -50,6 +52,19 @@
         <div class="img-placeholder" style="display:none">
           <span class="icon">&#128247;</span>
           <span><strong>img/search</strong><br/>The component's search open on a name, with a match inside a folded value and a hidden member shown with diagonal stripes.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="sort">
+      <h2>Sort members by kind</h2>
+      <p><strong>Sorted</strong> groups a component's members in bands, in place of the script's own layout: serialized fields, other fields and properties, events and methods, then static members. To use it, set <strong>Layout</strong> to <strong>Sorted</strong> in the component's Scry panel.</p>
+      <div class="img-block">
+        <img src="../img/sorted-layout.png" alt="A component in Sorted layout, its members in bands: Serialized Fields, Other Fields and Properties, then Events and Methods."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/sorted-layout</strong><br/>A component in Sorted layout, its members in bands: Serialized Fields, Other Fields and Properties, then Events and Methods.</span>
         </div>
       </div>
     </section>
@@ -86,6 +101,12 @@
       </div>
     </section>
 
+    <section id="several">
+      <h2>Select several objects</h2>
+      <p>With several objects selected, a value that differs between them shows Unity's mixed-value dash, and a collection lists the elements every object has. A problem shows when any object has it, naming the objects it is on when only some do; a value is struck through only while no object reads it.</p>
+      <p>A method, a getter or a setter runs on every selected object, and a run that throws on some of them names those objects. A fix applies only to the objects that need it, and a fix or an undoable run is one undo step across them.</p>
+    </section>
+
     <div class="resources">
       <h2>Additional resources</h2>
       <ul>
@@ -105,7 +126,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.0.0</div>
+    <div class="doc-footer">Scry v1.1.0</div>
   </main>
 </div>
 </body>

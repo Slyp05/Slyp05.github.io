@@ -58,17 +58,20 @@
       <div class="table-scroll"><table class="cmp">
         <tr><th>Setting</th><th>Description</th></tr>
         <tr><td><strong>Reanalyze Project</strong></td><td>Runs the analysis again. Scry already analyzes your scripts each time they change.</td></tr>
-        <tr><td><strong>Declaration Problems</strong></td><td>Lists the keys of declaration files that match nothing.</td></tr>
+        <tr><td><strong>Declaration Problems</strong></td><td>Lists the keys of declaration files that match nothing, and the parameters they name that the method does not have.</td></tr>
       </table></div>
       <h3>Controls</h3>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Setting</th><th>Description</th></tr>
-        <tr><td><strong>Bounds for Ranges</strong></td><td>Shows the minimum and maximum of a number the code clamps, or the values where it wraps around, at the ends of its field.</td></tr>
-        <tr><td><strong>Dropdowns for Choices</strong></td><td>Gives a dropdown to a value the code compares against fixed values.</td></tr>
+        <tr><td><strong>Bounds for Ranges</strong></td><td>Shows the minimum and maximum of a number the code clamps at the ends of its field.</td></tr>
+        <tr><td><strong>Windows for Wrapped Values</strong></td><td>Shows and takes a number the code wraps around in the window the code produces.</td></tr>
+        <tr><td><strong>Dropdowns for Choices</strong></td><td>Gives a dropdown to a value the code compares against fixed values, and to a dictionary's keys the code names.</td></tr>
         <tr><td><strong>Masks for Enums Used as Flags</strong></td><td>Gives a mask to an enum the code combines bit by bit.</td></tr>
+        <tr><td><strong>Layer and Scene Fields</strong></td><td>Gives Unity's layer, layer mask or scene field to an integer the code uses as one.</td></tr>
         <tr><td><strong>Read-Only Values Set by OnValidate</strong></td><td>Makes a field <code>OnValidate</code> always sets read-only.</td></tr>
         <tr><td><strong>Enum Names on Array Elements</strong></td><td>Labels the elements of an array indexed with one enum.</td></tr>
-        <tr><td><strong>Units</strong></td><td>Shows a number's unit, and warns when two uses disagree.</td></tr>
+        <tr><td><strong>Units</strong></td><td>Shows a number's unit.</td></tr>
+        <tr><td><strong>Evaluated Ranges of Curves</strong></td><td>Shows the range of times the code evaluates a curve over.</td></tr>
       </table></div>
       <h3>Value Checks</h3>
       <div class="table-scroll"><table class="cmp">
@@ -77,19 +80,34 @@
         <tr><td><strong>Missing Values</strong></td><td>Errors on a reference or string used without a check while it is None or empty.</td></tr>
         <tr><td><strong>Objects Missing a Component</strong></td><td>Errors on an object that lacks a component the code gets from it.</td></tr>
         <tr><td><strong>Objects of the Wrong Type</strong></td><td>Errors on an object that is not the type the code casts it to.</td></tr>
-        <tr><td><strong>Tag and Scene Names</strong></td><td>Errors on a tag or scene name the project does not have.</td></tr>
+        <tr><td><strong>Tag, Scene and Other Names</strong></td><td>Errors on a tag, scene, animator state, input key or other name the project does not have.</td></tr>
         <tr><td><strong>Collections Too Short</strong></td><td>Errors on a collection with fewer elements than the code indexes.</td></tr>
+        <tr><td><strong>Missing Dictionary Keys</strong></td><td>Errors on a dictionary missing a key the code reads, and warns on a key the code never reads.</td></tr>
+        <tr><td><strong>Parsed and Formatted Strings</strong></td><td>Flags a string the code parses or formats when the call rejects it.</td></tr>
+        <tr><td><strong>Units That Disagree</strong></td><td>Warns on a number the code uses in two different units.</td></tr>
+        <tr><td><strong>Curve Keys the Code Never Reads</strong></td><td>Warns on curve keys outside the range the code evaluates.</td></tr>
+        <tr><td><strong>Enum Values No Member Declares</strong></td><td>Warns on an enum holding a value none of its members declares.</td></tr>
+        <tr><td><strong>Code That Breaks Builds</strong></td><td>Errors on code that compiles in the Editor and fails a player or release build.</td></tr>
         <tr><td><strong>Components Missing on the GameObject</strong></td><td>Flags a component the code needs on its GameObject. Switch it off in a project that adds components at runtime.</td></tr>
+        <tr><td><strong>Children Found by Path</strong></td><td>Flags a child the code finds by path that is not there. Switch it off in a project that builds children at runtime.</td></tr>
         <tr><td><strong>Colliders for Collision Messages</strong></td><td>Flags a component with collision or trigger messages and no collider.</td></tr>
       </table></div>
       <h3>Relevance</h3>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Setting</th><th>Description</th></tr>
-        <tr><td><strong>Strikethrough on Values That Do Not Matter</strong></td><td>Strikes through a field the code ignores in the current state.</td></tr>
+        <tr><td><strong>Strikethrough on Ignored Values</strong></td><td>Strikes through a field the code ignores in the current state.</td></tr>
+        <tr><td><strong>Methods That Return Early</strong></td><td>Says when a method returns at once in the current state.</td></tr>
         <tr><td><strong>Overwritten at Runtime</strong></td><td>Marks a field <code>Awake</code>, <code>Start</code> or <code>OnEnable</code> overwrites.</td></tr>
         <tr><td><strong>Editor-Only and Development-Only</strong></td><td>Marks members that do nothing in player or release builds.</td></tr>
-        <tr><td><strong>Unused and Output</strong></td><td>Marks a field no code reads as unused, and a field the code only writes as output.</td></tr>
+        <tr><td><strong>Platform-Only</strong></td><td>Marks members that do something only on some platforms.</td></tr>
+        <tr><td><strong>Unused</strong></td><td>Marks a field no code reads.</td></tr>
+        <tr><td><strong>Output</strong></td><td>Marks a field the code writes and never reads.</td></tr>
         <tr><td><strong>Statics Kept Between Play Sessions</strong></td><td>Warns on a static field nothing resets while domain reload is off.</td></tr>
+      </table></div>
+      <h3>Runs</h3>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Setting</th><th>Description</th></tr>
+        <tr><td><strong>Proven Effects</strong></td><td>Lets methods, getters and setters Scry proves safe run without asking, live and in previews. Off, every run asks first.</td></tr>
       </table></div>
       <h3 id="code-formatting">Code Formatting</h3>
       <div class="table-scroll"><table class="cmp">
@@ -115,7 +133,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.0.0</div>
+    <div class="doc-footer">Scry v1.1.0</div>
   </main>
 </div>
 </body>

@@ -176,6 +176,13 @@ body {
 /* A beam between two side by side captures that show one action. */
 .side-by-side .joint { width: 90px; height: 4px; margin: 60px -30px 0; border-radius: 2px; background: linear-gradient(90deg, rgba(185, 163, 255, 0.2), #f3edff); box-shadow: 0 0 14px rgba(185, 163, 255, 0.7); }
 
+/* Side by side frames that each pair a code card with its capture: the cards share one height, so the captures start
+   level, and a short beam drops from each card into its capture. */
+.side-by-side .frame > .code { width: 520px; }
+.covering .frame > .code { height: 262px; }
+.covering .frame > .code pre { font-size: 20px; padding: 18px 22px; }
+.side-by-side .drop { align-self: center; width: 4px; height: 34px; margin: -6px 0; border-radius: 2px; background: linear-gradient(180deg, rgba(185, 163, 255, 0.2), #f3edff); box-shadow: 0 0 14px rgba(185, 163, 255, 0.7); }
+
 /* Track: captures one above the other, each with its moment or its name at the left, for wide and short captures. */
 .stage.columns { display: flex; justify-content: center; align-items: center; gap: 80px; }
 .track { display: flex; flex-direction: column; gap: 34px; }

@@ -40,15 +40,16 @@
       </div>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Mark</th><th>Description</th></tr>
-        <tr><td>Grey bar at the left edge</td><td>Serialized: Unity saves the value with the object.</td></tr>
+        <tr><td>Grey bar at the left edge</td><td>Serialized: Unity saves the value with the object, itself or through the members its row <a href="Compatibility.html#one-row">hides</a>.</td></tr>
         <tr><td>No bar on a field</td><td>Not serialized: an edit lasts until the next domain reload.</td></tr>
         <tr><td>Underlined label</td><td>Static, shared by every instance.</td></tr>
         <tr><td>Struck-through label</td><td>The value does not matter in the current state, such as a field the code uses only while a toggle is on, while the toggle is off.</td></tr>
         <tr><td>Yellow or red outline</td><td>A value the code rejects.</td></tr>
         <tr><td>Box at an end of a number field</td><td>The nearest limit the code sets on that side: a minimum or maximum (<em>0 &le;</em>), a range of values it excludes (<em>&notin; -1, 1</em>), the value where it wraps around (<em>360 &#8635;</em>), or a value it rejects (<em>&ne; 0</em>). A value typed or dragged past it becomes the value the code would make of it.</td></tr>
-        <tr><td>Muted suffix inside a field, such as <em>s</em></td><td>The value's unit, from how the code uses it: <em>s</em> for a value passed to <code>WaitForSeconds</code>, <em>°/s</em> for a turn speed multiplied by <code>Time.deltaTime</code> and added to an angle.</td></tr>
+        <tr><td>Muted suffix inside a field, such as <em>s</em></td><td>The value's unit, from how the code uses it: <em>s</em> for a value passed to <code>WaitForSeconds</code>, <em>m/s</em> for a speed compared with a velocity's <code>magnitude</code>, <em>°/s</em> for a turn speed multiplied by <code>Time.deltaTime</code> and added to an angle.</td></tr>
         <tr><td>Muted <em>editor</em> after a name</td><td>The member does nothing in a player build.</td></tr>
         <tr><td>Muted <em>dev</em> after a name</td><td>The member does nothing in a release build.</td></tr>
+        <tr><td>Muted platform name after a name: <em>windows</em>, <em>macos</em>, <em>linux</em>, <em>android</em>, <em>ios</em>, <em>tvos</em>, <em>visionos</em>, <em>webgl</em>, <em>uwp</em>, <em>ps4</em>, <em>ps5</em>, <em>xbox</em> or <em>switch</em>, else <em>platform</em></td><td>The member does something only on that platform, or, for <em>platform</em>, only on some platforms. Its Scry panel names them.</td></tr>
         <tr><td>Italic name, such as <em>Result</em></td><td>A name Scry gives, where the code has none.</td></tr>
         <tr><td>Diagonal stripes across a row</td><td>A member that is hidden, or left out by <strong>Show</strong>, shown because the search found it or its Scry panel is open.</td></tr>
         <tr><td>Dimmed name and value</td><td><a href="Use%20the%20Inspector.html#read-only">Read-only</a>.</td></tr>
@@ -93,9 +94,10 @@
       </div>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Color</th><th>Description</th></tr>
-        <tr><td>Red</td><td>An error: something that fails at runtime, or code that breaks builds.</td></tr>
+        <tr><td>Red</td><td>An error: the code throws or Unity logs an error, or code that breaks builds.</td></tr>
         <tr><td>Yellow</td><td>A warning: the code runs on with a result you may not intend.</td></tr>
-        <tr><td>White</td><td>Information only.</td></tr>
+        <tr><td>White (black in the light theme), while the pointer is over the row</td><td>Information: what an edit or a run means at runtime, such as a value the code ignores in the current state or a method that asks before it runs.</td></tr>
+        <tr><td>Faded, while the pointer is over the row</td><td>Nothing to fix: notes only, such as a check the value passes, or no facts.</td></tr>
       </table></div>
     </section>
 
@@ -112,14 +114,14 @@
       <div class="table-scroll"><table class="cmp">
         <tr><th>Item</th><th>Description</th></tr>
         <tr><td>Declaration</td><td>The member's declaration, with a link to its line in your code editor.</td></tr>
-        <tr><td>Remarks</td><td>The <code>&lt;remarks&gt;</code> of its doc comment.</td></tr>
-        <tr><td>Facts</td><td>What Scry knows, each with its line, and a fix where Scry has one, such as <strong>Add Tag "Enemy"</strong>.</td></tr>
+        <tr><td>Remarks</td><td>The <code>&lt;remarks&gt;</code> of its doc comment, its links in place.</td></tr>
+        <tr><td>Facts</td><td>What Scry knows, each with its line, and a fix where Scry has one, such as <strong>Add Tag "Enemy"</strong>. A slider, dropdown, mask, element label or unit Scry adds names the code it comes from.</td></tr>
         <tr><td>Style</td><td><strong>Scry</strong> or <strong>Unity</strong>, for a serialized field.</td></tr>
         <tr><td>Visibility</td><td><strong>Shown</strong>, <a href="Use%20the%20Inspector.html#read-only"><strong>Read-Only</strong></a> or <strong>Hidden</strong>.</td></tr>
         <tr><td>Getter, Result</td><td><strong>Live</strong> reads the value again at every refresh; <strong>On Request</strong> reads it only when you select its name.</td></tr>
         <tr><td>Before It Runs, Before the Setter Applies</td><td><strong>Ask</strong> or <strong>Don't Ask Again</strong>, for code that asks first.</td></tr>
         <tr><td>Layout, Show</td><td>For a field holding a class or struct, which folds open to its members: their order and which kinds show.</td></tr>
-        <tr><td>Links</td><td>The <code>&lt;see href&gt;</code> links of its doc comment.</td></tr>
+        <tr><td>Links</td><td>The other links of its doc comment, each with the line or the site it opens.</td></tr>
       </table></div>
     </section>
 
@@ -145,10 +147,12 @@
         <tr><th>Item</th><th>Description</th></tr>
         <tr><td>Magnifying glass</td><td>Searches the component's members by name, including hidden members and members of the values its fields hold.</td></tr>
         <tr><td>Crystal ball</td><td>Opens the component's Scry panel. The number counts its warnings and errors.</td></tr>
-        <tr><td>Problems</td><td>Every warning and error, with a button that adds any component the code needs on the GameObject.</td></tr>
-        <tr><td>Hidden</td><td>Every hidden member, with <strong>Unhide</strong>.</td></tr>
+        <tr><td>Remarks, Links</td><td>The <code>&lt;remarks&gt;</code> of the type's doc comment, and its other links.</td></tr>
+        <tr><td>Problems</td><td>Every warning and error, with a button that adds any component the code needs on the GameObject. With several objects selected, a problem only some of them have names the objects it is on.</td></tr>
+        <tr><td>Requirements met</td><td>Each component the code needs that the GameObject has, as a note.</td></tr>
+        <tr><td>Hidden</td><td>Every hidden member, with <strong>Unhide</strong>: the ones you hid, and the ones Scry hides to start with, such as members <a href="Compatibility.html#one-row">another row shows</a> and methods Unity calls itself, like <code>OnPointerClick</code>.</td></tr>
         <tr><td>Style</td><td><strong>Scry</strong>, or <strong>Unity</strong> for Unity's default Inspector, for every component of the type.</td></tr>
-        <tr><td>Layout</td><td><strong>As Written</strong>, in the order and structure the code declares, or <strong>Sorted</strong>, grouped by kind: serialized fields, other fields and properties, events and methods, then static members.</td></tr>
+        <tr><td>Layout</td><td><strong>As Written</strong>, in the order and structure the code declares, or <strong>Sorted</strong>, in bands by kind: serialized fields, other fields and properties, events and methods, then static members. Within a band, members every build uses come first, then editor-only, then development-only ones; fields come before properties, events before methods. Sorted drops regions, headers, separators and spacing. A value folded open with its <strong>Layout</strong> set to <strong>Sorted</strong> is ordered the same way, without bands.</td></tr>
         <tr><td>Show</td><td>Which kinds of member show: fields not serialized, properties, methods, events, and static members, which are off by default. Serialized fields always show.</td></tr>
         <tr><td>Clear My Answers</td><td>Clears your answers for the type and its members.</td></tr>
       </table></div>
@@ -168,7 +172,7 @@
         <tr><th>In the script</th><th>In the Inspector</th></tr>
         <tr><td><code>/// &lt;summary&gt;</code></td><td>The row's tooltip.</td></tr>
         <tr><td><code>/// &lt;param&gt;</code>, <code>&lt;returns&gt;</code>, <code>&lt;typeparam&gt;</code></td><td>Tooltips on a method's parameters, result and type arguments.</td></tr>
-        <tr><td><code>/// &lt;remarks&gt;</code>, <code>&lt;exception&gt;</code>, <code>&lt;see href&gt;</code></td><td>The Scry panel.</td></tr>
+        <tr><td><code>/// &lt;remarks&gt;</code>, <code>&lt;exception&gt;</code>, <code>&lt;see&gt;</code>, <code>&lt;seealso&gt;</code></td><td>The Scry panel.</td></tr>
         <tr><td><code>///</code> <em>text</em> on its own line, above a member</td><td>A header.</td></tr>
         <tr><td><code>///</code> <em>text</em> at the end of a member's line</td><td>A hint under the row.</td></tr>
         <tr><td><code>///</code> and three or more of one symbol, for example <code>/// -----</code></td><td>A line.</td></tr>
@@ -198,7 +202,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.0.0</div>
+    <div class="doc-footer">Scry v1.1.0</div>
   </main>
 </div>
 </body>

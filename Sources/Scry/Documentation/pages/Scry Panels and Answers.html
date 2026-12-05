@@ -22,7 +22,7 @@
 
     <section id="scry-button">
       <h2>The Scry button</h2>
-      <p>The crystal ball at the right of each row is its Scry button, colored by what Scry knows about the member: red for an error, yellow for a warning. Select it to open the member's Scry panel: its declaration, which opens in your code editor, what Scry knows about it with the line each fact comes from, and the controls that change how Scry handles it, such as its <strong>Style</strong> and <strong>Visibility</strong>.</p>
+      <p>The crystal ball at the right of each row is its Scry button, colored by what Scry knows about the member: red for an error, yellow for a warning. Otherwise it shows only while the pointer is over the row. Select it to open the member's Scry panel: its declaration, which opens in your code editor, what Scry knows about it with the line each fact comes from, and the controls that change how Scry handles it, such as its <strong>Style</strong> and <strong>Visibility</strong>.</p>
       <div class="img-block">
         <img src="../img/scry-panel" alt="A row's Scry panel open: the declaration, a fact with its line and a fix button, and the Style and Visibility answers."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -55,12 +55,23 @@
           <span><strong>img/copy-as-attribute</strong><br/>The right-click menu of an answer line, with Clear Answer and Copy as Attribute.</span>
         </div>
       </div>
+      <p>For example, on a component:</p>
+      <pre><code>[<span class="ty">Scry.Layout.Sorted</span>]
+<span class="kw">public class</span> <span class="ty">Turret</span> : <span class="ty">MonoBehaviour</span>
+{
+    [<span class="ty">Scry.Visibility.Hidden</span>] <span class="kw">public bool</span> drawGizmos;
+    [<span class="ty">Scry.Visibility.Shown</span>] <span class="kw">float</span> heat;
+    [<span class="ty">Scry.Style.Unity</span>(Force = <span class="kw">true</span>)] <span class="kw">public</span> <span class="ty">Gradient</span> beam;
+
+    [<span class="ty">Scry.EffectIntended</span>]
+    <span class="kw">public void</span> DeleteSave() =&gt; <span class="ty">File</span>.Delete(<span class="st">"save.json"</span>);
+}</code></pre>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Attribute</th><th>On</th><th>Effect</th></tr>
         <tr><td><code>[Scry.Style.Scry]</code></td><td>A serialized field, a class or a struct</td><td>Scry's drawing, even where a property drawer or a custom editor would apply.</td></tr>
         <tr><td><code>[Scry.Style.Unity]</code></td><td>A serialized field, a class or a struct</td><td>Unity's drawing. On a component or ScriptableObject class, Unity's default Inspector.</td></tr>
         <tr><td><code>[Scry.Layout.AsWritten]</code></td><td>A class or struct</td><td>Members in the order and structure the code declares.</td></tr>
-        <tr><td><code>[Scry.Layout.Sorted]</code></td><td>A class or struct</td><td>Members grouped by kind: serialized fields, other fields and properties, events and methods, then static members.</td></tr>
+        <tr><td><code>[Scry.Layout.Sorted]</code></td><td>A class or struct</td><td>Members in bands by kind, as <a href="Inspector%20Reference.html#component">Sorted</a> in the component's panel.</td></tr>
         <tr><td><code>[Scry.Visibility.Shown]</code></td><td>A field, property, method or event</td><td>Shown and editable, even when the member is not public.</td></tr>
         <tr><td><code>[Scry.Visibility.ReadOnly]</code></td><td>A field, property, method or event</td><td>Shown, <a href="Use%20the%20Inspector.html#read-only">read-only</a>.</td></tr>
         <tr><td><code>[Scry.Visibility.Hidden]</code></td><td>A field, property, method or event</td><td>Not shown. The search still finds it.</td></tr>
@@ -89,7 +100,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.0.0</div>
+    <div class="doc-footer">Scry v1.1.0</div>
   </main>
 </div>
 </body>

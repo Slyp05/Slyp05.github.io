@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Data checked against the code that reads it</h1>
+</div>
+<div class="stage callouts"><div class="side left"><div class="callout warn" data-y="68"><b>Curve keys never read</b>The code evaluates it over [0, 1].</div><div class="callout error" data-y="148"><b>Missing key</b>The code reads "Gold": add it in one click.</div></div><img class="shot" src="Captures/data.png" style="width:800px" alt="A shop: a curve shaded past its evaluated range with a warning, a dictionary and a format string flagged as errors"><div class="side right"><div class="callout warn" data-y="148"><b>Key never read</b>"Silver" is not a key the code reads.</div><div class="callout error" data-y="188"><b>Format string</b>{1} has no argument in string.Format.</div></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

@@ -23,10 +23,10 @@ Entered one per tag, in this order:
 11. workflow
 12. productivity
 13. AI
-14. non-serialized
+14. serializable dictionary
 15. Play mode
 
-Swaps: Inspector button, method button, async, coroutine, Roslyn.
+Swaps: non-serialized, Inspector button, method button, async, coroutine, Roslyn.
 
 ## Description
 
@@ -54,6 +54,8 @@ Every value is editable, including types Unity's Inspector can't draw:
 • Dictionaries, HashSets, queues and stacks edit like lists.
 • A field holding a plain C# class or an interface expands as a foldout. When it's null, pick a concrete type and create the instance right there.
 • An empty ScriptableObject field gets a Create button.
+• 2D arrays edit as a grid.
+• A dictionary or grid you serialize through your own fields shows as one value, marked serialized, with prefab overrides.
 • Hover an asset for a larger preview: a sprite, a prefab, an AudioClip's waveform.
 
 The search box in each component's header finds any member, including members of nested objects.
@@ -63,7 +65,8 @@ The search box in each component's header finds any member, including members of
 Scry picks each control from what your code does with the value:
 • min and max limits on numbers your code clamps or wraps
 • dropdowns for values your code compares against a fixed set
-• units on numbers, such as seconds
+• units on numbers: seconds, meters, m/s, kg, newtons
+• layer, layer mask, scene and Animator state dropdowns on values your code uses as one
 • read-only for fields OnValidate always overwrites
 • enum names as labels on arrays indexed by an enum
 • strikethrough on fields that have no effect in the current state
@@ -90,6 +93,9 @@ Scry flags values your code will fail on:
 • a divisor set to 0
 • a component your code needs that the GameObject doesn't have
 • a reference that doesn't implement the interface your code casts it to
+• a dictionary missing a key your code reads
+• curve keys outside the range your code evaluates
+• a format string with too few arguments, or text your code parses that won't parse
 
 It also flags code that compiles in the Editor but breaks a player build, such as a call to an Editor-only API outside #if UNITY_EDITOR. And it warns about a static field that keeps its value across Play sessions when Domain Reload is disabled.
 

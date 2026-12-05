@@ -37,7 +37,29 @@
 
     <section id="values">
       <h2>Values</h2>
-      <p>Scry analyzes your scripts each time they change, down to the body of every method and property, without running any of your code. What the code does with a value decides how Scry draws it. For example, a number the code clamps shows its minimum and maximum at the ends of its field, a value it compares against fixed values gets a dropdown of them, and a value it would reject gets a warning.</p>
+      <p>Scry analyzes your scripts each time they change, down to the body of every method and property, without running any of your code. What the code does with a value decides how Scry draws it:</p>
+      <pre><code><span class="kw">public class</span> <span class="ty">Controls</span> : <span class="ty">MonoBehaviour</span>
+{
+    <span class="kw">public float</span> speed = 8;
+    <span class="kw">public int</span> tier = 2;
+    <span class="kw">public int</span> shots;
+    <span class="kw">public float</span> total = 120;
+
+    <span class="kw">void</span> OnValidate() =&gt; speed = <span class="ty">Mathf</span>.Clamp(speed, 0, 20);
+
+    <span class="kw">void</span> Update()
+    {
+        transform.Translate(0, 0, speed * <span class="ty">Time</span>.deltaTime);
+        <span class="kw">switch</span> (tier)
+        {
+            <span class="kw">case</span> 1: <span class="ty">Debug</span>.Log(<span class="st">"Light"</span>); <span class="kw">break</span>;
+            <span class="kw">case</span> 2: <span class="ty">Debug</span>.Log(<span class="st">"Medium"</span>); <span class="kw">break</span>;
+            <span class="kw">case</span> 3: <span class="ty">Debug</span>.Log(<span class="st">"Heavy"</span>); <span class="kw">break</span>;
+        }
+        <span class="ty">Debug</span>.Log(total / shots);
+    }
+}</code></pre>
+      <p>Speed shows 0 and 20 at the ends of its field, Tier gets a dropdown of 1, 2 and 3, and Shots gets a warning while it is 0, since the code divides by it:</p>
       <div class="img-block">
         <img src="../img/inferred-controls.png" alt="Fields with bound boxes from a clamp, a dropdown from a switch, and a warning outline on a rejected value."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -66,7 +88,7 @@
 
     <section id="limits">
       <h2>What Scry reads</h2>
-      <p>Scry reads your scripts, every package shipped as source, and the common Unity and .NET APIs. Anything it does not understand counts as unrestricted: Scry can miss a fact, but it never claims a restriction your code does not make. To describe code Scry cannot read, such as a precompiled plugin, write a <a href="Declaration%20Files.html">declaration file</a>.</p>
+      <p>Scry reads your scripts, every package shipped as source, and the common Unity and .NET APIs. Anything it does not understand counts as unrestricted: Scry can miss a fact, but it never claims a restriction your code does not make. To describe code Scry cannot read, such as a precompiled plugin, write a <a href="Declaration%20Files.html">declaration file</a>. To turn off an inference that does not fit your project, refer to <a href="Adapt%20Scry%20to%20Your%20Project.html">Adapt Scry to your project</a>.</p>
     </section>
 
     <section id="first-analysis">
@@ -102,7 +124,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.0.0</div>
+    <div class="doc-footer">Scry v1.1.0</div>
   </main>
 </div>
 </body>

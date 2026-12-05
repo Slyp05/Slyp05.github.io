@@ -38,7 +38,7 @@
     <section id="files">
       <h2>Write a declaration file</h2>
       <p>Code Scry cannot read, such as a precompiled DLL, adds nothing to what Scry knows: a method calling it asks before it runs, and the values passed to it get no minimum, maximum or dropdown. A declaration file states facts about such code. Each entry, a key line naming a method and the facts below it, is a declaration.</p>
-      <p>To create one, go to <strong>Assets</strong> &gt; <strong>Create</strong> &gt; <strong>Scry</strong> &gt; <strong>Declaration File</strong>, then edit it in your code editor. Select it to see its problems in the Inspector. A package can ship one; without Scry, it does nothing.</p>
+      <p>To create one, go to <strong>Assets</strong> &gt; <strong>Create</strong> &gt; <strong>Scry</strong> &gt; <strong>Declaration File</strong>, then edit it in your code editor. Select it to see its problems in the Inspector: a key that matches nothing, and a <code>$name</code> the method has no parameter of. A package can ship one; without Scry, it does nothing.</p>
       <div class="img-block">
         <img src="../img/declaration-problems.png" alt="A declaration file's Inspector, listing a key that matches nothing."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -82,18 +82,25 @@ method MyPlugin.Audio.Play(string, float)
         <tr><td><code>returns range [lo, hi]</code>, <code>returns magnitude [lo, hi]</code></td><td>The result, or its length, is within the range.</td></tr>
         <tr><td><code>returns clamp $p [lo, hi]</code>, <code>returns wrap $p [lo, hi)</code></td><td>The result is the parameter, clamped or wrapped.</td></tr>
         <tr><td><code>returns min $a $b</code>, <code>max $a $b</code>, <code>oneof $a $b</code>, <code>copy $p</code></td><td>The result is one of the parameters.</td></tr>
+        <tr><td><code>returns floor $p</code></td><td>The result is the parameter rounded down.</td></tr>
         <tr><td><code>returns excludes value</code></td><td>The result is never the value.</td></tr>
-        <tr><td><code>returns unit name</code>, <code>param $p unit name</code></td><td>The unit of the result or of the parameter, in plural words: <code>seconds</code>, <code>meters</code>, <code>meters per second</code>, <code>meters per second squared</code>. Units the code combines compose from it.</td></tr>
-        <tr><td><code>param $p rejects value</code>, <code>requires [lo, hi]</code>, <code>nonempty</code></td><td>Values the call rejects: Scry warns on them.</td></tr>
+        <tr><td><code>returns unit name</code>, <code>param $p unit name</code></td><td>The unit of the result or of the parameter, in plural words joined with <code>per</code> and <code>squared</code>, as <code>meters per second squared</code>, or <code>none</code> for a number with no unit. <code>seconds</code>, <code>degrees</code>, <code>radians</code>, <code>meters</code> and <code>kilograms</code> show as their symbols, <code>kilograms meters per second squared</code> as N, <code>kilograms meters per second</code> as N·s, <code>frames per second</code> as fps, and any other word as itself. Units the code combines compose from it.</td></tr>
+        <tr><td><code>param $p unit $q</code>, <code>$q per second</code>, <code>returns unit $q</code></td><td>The unit of another parameter, or that unit per second.</td></tr>
+        <tr><td><code>returns unit $this</code>, <code>$this squared</code></td><td>The unit of the object the method is called on, or its square, as a vector's <code>magnitude</code> and <code>sqrMagnitude</code>.</td></tr>
+        <tr><td><code>param $p unit name when $q Member</code></td><td>The unit applies only while the argument <code>$q</code> is that enum member, as <code>AddForce</code>'s unit depends on its <code>ForceMode</code>. An argument left out counts as its default value.</td></tr>
+        <tr><td><code>except Type</code></td><td>The declaration's units do not apply when the object the method is called on is that type, or derives from it.</td></tr>
+        <tr><td><code>param $p rejects value</code>, <code>requires [lo, hi]</code>, <code>nonempty</code></td><td>Values the call rejects: Scry warns on them. <code>nonempty</code> asks a string for a character and a collection for an element.</td></tr>
         <tr><td><code>param $p clamped [lo, hi]</code>, <code>wrapped period</code></td><td>Values the call clamps or wraps around: Scry shows the limits at the ends of the field instead of warning.</td></tr>
         <tr><td><code>param $p fails</code></td><td>A rejected value makes the call throw or log an error, so Scry shows an error instead of a warning.</td></tr>
         <tr><td><code>param $p choices provider</code></td><td>The parameter takes one of the values a choice provider lists, shown as a dropdown.</td></tr>
+        <tr><td><code>param $p samples</code></td><td>The parameter is where the call samples the object it is called on, as <code>AnimationCurve.Evaluate</code>'s time: the values passed to it make up the curve's evaluated range.</td></tr>
       </table></div>
+      <p>A range is <code>[lo, hi]</code>, with <code>(</code> or <code>)</code> on an end the range excludes. Each end is a number, <code>inf</code> or <code>-inf</code>, a parameter <code>$p</code>, or a count: <code>$this.Count</code> for the object the method is called on, <code>$p.Count</code> for a parameter, the length of a string included.</p>
     </section>
 
     <section id="providers">
       <h2>Choice providers</h2>
-      <p>A choice provider lists the values a string parameter accepts, so the field shows a dropdown of them instead of a text field. The built-in providers are <code>tags</code>, <code>layers</code>, <code>sorting-layers</code>, <code>scenes</code>, <code>animator-parameters</code>, <code>shader-properties</code>, <code>input-axes</code> and <code>methods</code>. For your own, implement <code>IScryChoiceProvider</code> in an editor assembly, and name its full type in the fact:</p>
+      <p>A choice provider lists the values a string parameter accepts, so the field shows a dropdown of them instead of a text field. The built-in providers for a string are <code>tags</code>, <code>layers</code>, <code>sorting-layers</code>, <code>scenes</code>, <code>animator-parameters</code>, <code>animator-states</code>, <code>shader-properties</code>, <code>input-axes</code>, <code>input-keys</code>, <code>mixer-parameters</code>, <code>resources</code> and <code>methods</code>; for an <code>int</code>, <code>layer-index</code>, <code>layer-mask</code> and <code>scene-index</code>. For your own, implement <code>IScryChoiceProvider</code> in an editor assembly, and name its full type in the fact:</p>
       <pre><code><span class="kw">public class</span> <span class="ty">SoundChoices</span> : <span class="ty">IScryChoiceProvider</span>
 {
     <span class="kw">public</span> <span class="ty">IEnumerable</span>&lt;<span class="kw">string</span>&gt; GetChoices(<span class="ty">ScryChoiceContext</span> context)
@@ -112,9 +119,9 @@ method MyPlugin.Audio.Play(string, float)
     </div>
 
     <div class="pager">
-      <a class="prev" href="../pages/Compatibility.html">
+      <a class="prev" href="../pages/Adapt%20Scry%20to%20Your%20Project.html">
         <div class="dir">Back</div>
-        <div class="pg-title">Compatibility</div>
+        <div class="pg-title">Adapt Scry to your project</div>
       </a>
       <a class="next" href="../pages/Inspector%20Reference.html">
         <div class="dir">Next</div>
@@ -122,7 +129,7 @@ method MyPlugin.Audio.Play(string, float)
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.0.0</div>
+    <div class="doc-footer">Scry v1.1.0</div>
   </main>
 </div>
 </body>

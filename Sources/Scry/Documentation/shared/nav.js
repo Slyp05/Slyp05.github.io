@@ -61,9 +61,11 @@
     { file: "pages/Use the Inspector.html", title: "Use the Inspector", sections: [
       ["read-only", "Read-only members"],
       ["search", "Search members"],
+      ["sort", "Sort members by kind"],
       ["build", "Build, clear and reset values"],
       ["fold", "Fold and open values"],
-      ["preview", "Preview code before it runs"]
+      ["preview", "Preview code before it runs"],
+      ["several", "Select several objects"]
     ] },
     { file: "pages/Scry Panels and Answers.html", title: "Scry panels and answers", sections: [
       ["scry-button", "The Scry button"],
@@ -75,10 +77,15 @@
       ["attributes", "Inspector attributes"],
       ["unity-components", "Unity's components"],
       ["data", "Your data"],
+      ["one-row", "One row for several members"],
       ["builds", "Builds"],
       ["performance", "Performance"]
     ] },
-    { group: "Advanced", file: "pages/Declaration Files.html", title: "Declaration files", sections: [
+    { group: "Advanced", file: "pages/Adapt Scry to Your Project.html", title: "Adapt Scry to your project", sections: [
+      ["when", "When to adapt Scry"],
+      ["how", "What to change"]
+    ] },
+    { file: "pages/Declaration Files.html", title: "Declaration files", sections: [
       ["files", "Write a declaration file"],
       ["keys", "Keys"],
       ["facts", "Facts"],
@@ -93,8 +100,8 @@
       ["comments", "Doc comments"]
     ] },
     { file: "pages/Settings Reference.html", title: "Settings reference", sections: [
-      ["project", "Project settings"],
-      ["preferences", "Preferences"]
+      ["preferences", "Preferences"],
+      ["project", "Project settings"]
     ] }
   ];
 

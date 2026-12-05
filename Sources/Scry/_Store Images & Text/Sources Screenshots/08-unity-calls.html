@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Knows what each Unity call expects</h1>
+</div>
+<div class="stage vision"><div class="code"><pre class="cs">gameObject.layer = «groundLayer»;</pre></div><div class="beam"></div><img class="shot" src="Captures/api-layer.png" style="width:740px" alt="Ground Layer: Unity's layer field"><div class="code"><pre class="cs">Physics.Raycast(ray, 50, «hitMask»)</pre></div><div class="beam"></div><img class="shot" src="Captures/api-mask.png" style="width:740px" alt="Hit Mask: Unity's layer mask field, Default and Water"><div class="code"><pre class="cs">Vector3.SmoothDamp(a, b, ref v, «followTime»)</pre></div><div class="beam"></div><img class="shot" src="Captures/api-smooth.png" style="width:740px" alt="Follow Time: 0.25 s, at least 0.0001"><div class="code"><pre class="cs">animator.Play(«attackState»);</pre></div><div class="beam"></div><img class="shot" src="Captures/api-state.png" style="width:740px" alt="Attack State: 'Missing State' flagged, not a state of the controller"><div class="ball"><div class="halo"></div><div class="orb"></div></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

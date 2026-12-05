@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Results update live, in Edit and Play mode</h1>
+</div>
+<div class="stage"><div class="col"><div class="code"><div class="file">Turret.cs</div><pre class="cs" style="font-size:22px">int ammo = 30;
+
+void Update() =&gt;
+    ammo = Mathf.Max(0, 30 - (int)(Time.time * 10));
+
+public bool «IsEmpty» =&gt; ammo == 0;
+
+public Color «Tint» =&gt; Color.Lerp(
+    Color.red, Color.green, ammo / 30f);
+
+public float «GetRange»() =&gt; 12 + (30 - ammo) * 0.1f;</pre></div></div><div class="through in-only"><div class="halo"></div><div class="orb"></div></div><div class="col"><div class="track"><div class="step"><div class="when">0 s</div><img class="shot" src="Captures/live-0.png" style="width:620px" alt="Play mode: Ammo 30, Is Empty false, Tint green, Get Range 12"></div><div class="step"><div class="when">2 s</div><img class="shot" src="Captures/live-2.png" style="width:620px" alt="Ammo 10, Is Empty false, Tint between red and green, Get Range 14"></div><div class="step"><div class="when">4 s</div><img class="shot" src="Captures/live-4.png" style="width:620px" alt="Ammo 0, Is Empty true, Tint red, Get Range 15"></div></div></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

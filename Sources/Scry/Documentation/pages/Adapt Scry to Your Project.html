@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Change what Scry infers to fit your project." />
+  <title>Scry - Adapt Scry to your project</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="layout">
+
+  <script src="../shared/nav.js"></script>
+  <noscript><nav><div class="nav-title">Scry</div><a href="../User%20Manual.html">User Manual</a></nav></noscript>
+
+  <main id="content">
+    <div class="page-header">
+      <h1>Adapt Scry to your project</h1>
+      <div class="sub">Change what Scry infers to fit your project.</div>
+      <div class="guide-index">
+        <a href="#when">When to adapt Scry</a>
+        <a href="#how">What to change</a>
+      </div>
+    </div>
+
+    <section id="when">
+      <h2>When to adapt Scry</h2>
+      <p>Scry's inferences fit ordinary code, so change them only where your project does something unusual. On ordinary code, a wrong inference is a bug: report it through the <a href="../User%20Manual.html#contact">contact form</a>, with the lines its Scry panel names, and you can use the settings below until the fix ships.</p>
+    </section>
+
+    <section id="how">
+      <h2>What to change</h2>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>When</th><th>Do</th></tr>
+        <tr><td>A kind of inference does not fit the project</td><td>Turn its switch off in <a href="Settings%20Reference.html#project">Project Settings</a>.</td></tr>
+        <tr><td>A serialized field needs Unity's own field</td><td>Set its <a href="Scry%20Panels%20and%20Answers.html#answers"><strong>Style</strong></a> to <strong>Unity</strong>. It keeps its Scry button.</td></tr>
+        <tr><td>A method should stop asking before it runs</td><td>Select <strong>Run, Don't Ask Again</strong> in its confirmation, or mark it <a href="Scry%20Panels%20and%20Answers.html#answers"><code>[Scry.EffectIntended]</code></a> for everyone.</td></tr>
+        <tr><td>The code calls code Scry cannot read</td><td>Write a <a href="Declaration%20Files.html">declaration file</a>.</td></tr>
+      </table></div>
+    </section>
+
+    <div class="pager">
+      <a class="prev" href="../pages/Compatibility.html">
+        <div class="dir">Back</div>
+        <div class="pg-title">Compatibility</div>
+      </a>
+      <a class="next" href="../pages/Declaration%20Files.html">
+        <div class="dir">Next</div>
+        <div class="pg-title">Declaration files</div>
+      </a>
+    </div>
+
+    <div class="doc-footer">Scry v1.1.0</div>
+  </main>
+</div>
+</body>
+</html>

@@ -33,6 +33,7 @@
         <a href="#attributes">Inspector attributes</a>
         <a href="#unity-components">Unity's components</a>
         <a href="#data">Your data</a>
+        <a href="#one-row">One row for several members</a>
         <a href="#builds">Builds</a>
         <a href="#performance">Performance</a>
       </div>
@@ -67,6 +68,19 @@
     <section id="attributes">
       <h2>Inspector attributes</h2>
       <p>On fields Scry draws, Unity's attributes that change what a member is or does apply: <code>[HideInInspector]</code> hides the member, which you can unhide from the Hidden list, <code>[Tooltip]</code> is the row's tooltip over your <code>///</code> summary, and <code>[NonReorderable]</code> keeps a list's order. Unity's layout attributes, <code>[Header]</code> and <code>[Space]</code>, have no effect: Scry takes headers from your <code>///</code> comments. A field whose <strong>Style</strong> is <strong>Unity</strong> keeps them.</p>
+      <pre><code><span class="kw">public class</span> <span class="ty">Headers</span> : <span class="ty">MonoBehaviour</span>
+{
+    <span class="cm">/// Movement</span>
+    <span class="kw">public float</span> speed = 8;
+    <span class="kw">public float</span> turnRate = 90;
+
+    [<span class="ty">Header</span>(<span class="st">"Combat"</span>)]
+    [<span class="ty">Scry.Style.Unity</span>]
+    <span class="kw">public float</span> damage = 10;
+
+    <span class="kw">void</span> Update() =&gt; <span class="ty">Debug</span>.Log(speed * turnRate * damage);
+}</code></pre>
+      <p>The <code>///</code> comment is Speed's header, and Damage, which Unity draws, keeps its <code>[Header]</code>:</p>
       <div class="img-block">
         <img src="../img/inspector-attributes.png" alt="A header from a /// comment on a field Scry draws, beside a field whose Style is Unity keeping its [Header]."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -103,6 +117,44 @@
       </div>
     </section>
 
+    <section id="one-row">
+      <h2>One row for several members</h2>
+      <p>When several members hold the same value, Scry shows one row and hides the others. This covers a field and the property that returns it.</p>
+      <p>It also covers Unity's pattern for saving a value it cannot serialize, such as a <code>Dictionary</code> or a 2D array: an <code>ISerializationCallbackReceiver</code> copies the value into serialized fields in <code>OnBeforeSerialize</code> and rebuilds it from them in <code>OnAfterDeserialize</code>.</p>
+      <p>Scry recognizes the pattern in your code:</p>
+      <pre><code><span class="kw">public class</span> <span class="ty">HeightMap</span> : <span class="ty">MonoBehaviour</span>, <span class="ty">ISerializationCallbackReceiver</span>
+{
+    <span class="kw">public int</span>[,] heights = <span class="kw">new int</span>[3, 4];
+    [<span class="ty">SerializeField</span>] <span class="kw">int</span> rows, columns;
+    [<span class="ty">SerializeField</span>] <span class="kw">int</span>[] cells;
+
+    <span class="kw">public void</span> OnBeforeSerialize()
+    {
+        rows = heights.GetLength(0);
+        columns = heights.GetLength(1);
+        cells = <span class="kw">new int</span>[rows * columns];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; cells.Length; i++)
+            cells[i] = heights[i / columns, i % columns];
+    }
+
+    <span class="kw">public void</span> OnAfterDeserialize()
+    {
+        heights = <span class="kw">new int</span>[rows, columns];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; cells.Length; i++)
+            heights[i / columns, i % columns] = cells[i];
+    }
+}</code></pre>
+      <p>Heights shows as one serialized row, with the grey bar and its prefab overrides, and you edit its grid in place. <code>rows</code>, <code>columns</code> and <code>cells</code> are in the component's <strong>Hidden</strong> list.</p>
+      <div class="img-block">
+        <img src="../img/saved-through.png" alt="Heights as one serialized row with the grey bar, its grid open, and no rows for rows, columns or cells."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/saved-through</strong><br/>Heights as one serialized row with the grey bar, its grid open, and no rows for rows, columns or cells.</span>
+        </div>
+      </div>
+    </section>
+
     <section id="builds">
       <h2>Builds</h2>
       <p>Nothing of Scry runs in a player build: Scry's attributes are compiled out of your code there.</p>
@@ -110,7 +162,7 @@
 
     <section id="performance">
       <h2>Performance</h2>
-      <p>The analysis runs in the background without blocking the Editor. Live values are read again 10 times a second by default, within a fixed time budget per refresh. If the Inspector feels slow, lower <strong>Refresh Rate</strong> in <a href="Settings%20Reference.html#preferences"><strong>Edit</strong> &gt; <strong>Preferences</strong> &gt; <strong>Scry</strong></a>.</p>
+      <p>The analysis runs in the background without blocking the Editor. Live values are read again 10 times a second by default, within a fixed time budget per refresh, and a collection of more than 512 elements is checked over several refreshes. If the Inspector feels slow, lower <strong>Refresh Rate</strong> in <a href="Settings%20Reference.html#preferences"><strong>Edit</strong> &gt; <strong>Preferences</strong> &gt; <strong>Scry</strong></a>.</p>
     </section>
 
     <div class="resources">
@@ -125,13 +177,13 @@
         <div class="dir">Back</div>
         <div class="pg-title">Scry panels and answers</div>
       </a>
-      <a class="next" href="../pages/Declaration%20Files.html">
+      <a class="next" href="../pages/Adapt%20Scry%20to%20Your%20Project.html">
         <div class="dir">Next</div>
-        <div class="pg-title">Declaration files</div>
+        <div class="pg-title">Adapt Scry to your project</div>
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.0.0</div>
+    <div class="doc-footer">Scry v1.1.0</div>
   </main>
 </div>
 </body>

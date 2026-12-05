@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>See the value, not the fields that serialize it</h1>
+</div>
+<div class="stage side-by-side covering"><div style="display:flex; gap:60px; align-items:flex-start"><div class="frame"><div class="name">Properties</div><div class="what">The backing field is hidden.</div><div class="code"><pre class="cs">[SerializeField] float speed = 4;
+
+public float «Speed»
+{
+    get =&gt; speed;
+    set =&gt; speed = value;
+}</pre></div><div class="drop"></div><img class="shot" src="Captures/covering-property.png" style="width:520px" alt="Speed, one row with the saved bar: the speed field it returns is hidden"></div><div class="frame"><div class="name">Dictionaries</div><div class="what">Serialized, even before Unity 6.6.</div><div class="code"><pre class="cs">public Dictionary&lt;string, int&gt; «stock»;
+
+// Filled by OnBeforeSerialize:
+[SerializeField] List&lt;string&gt; names;
+[SerializeField] List&lt;int&gt; counts;</pre></div><div class="drop"></div><img class="shot" src="Captures/covering-dictionary.png" style="width:520px" alt="Stock, edited as a dictionary with the saved bar; the two lists are hidden"></div><div class="frame"><div class="name">2D arrays</div><div class="what">An editable grid, no custom serializer.</div><div class="code"><pre class="cs">public int[,] «heights»;
+
+// Filled by OnBeforeSerialize:
+[SerializeField] int rows, columns;
+[SerializeField] int[] cells;</pre></div><div class="drop"></div><img class="shot" src="Captures/covering-grid.png" style="width:520px" alt="Heights, a 3 by 4 grid with the saved bar on each line; rows, columns and cells are hidden"></div></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>
