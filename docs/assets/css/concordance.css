@@ -193,38 +193,22 @@ pre .pn { color: #7f849c; }
 .warn { display: inline-block; background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
 .badge-editor { background: #ede9fe; color: #6d28d9; }
 
-/* A keyboard key. Buttons and menu entries are bold instead. */
-kbd {
-  display: inline-block;
-  font-family: inherit;
-  font-size: 12px;
-  line-height: 18px;
-  color: #3f3f46;
-  background: #e4e4e7;
-  border: 1px solid #c8c8ce;
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  padding: 0 6px;
-  white-space: nowrap;
-}
-table.keys td:first-child { width: 42%; }
-
 /* Note */
 .note {
-  background: #eff6ff;
-  border-left: 3px solid #3b82f6;
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
   padding: 12px 16px;
   border-radius: 0 6px 6px 0;
   margin: 14px 0;
   font-size: 14px;
-  color: #1e3a5f;
+  color: #78350f;
 }
 
-/* Lost edits, or an effect wider than the reader expects. */
+/* A note whose trap costs data, drawn apart from the ordinary ones. */
 .note.warning {
-  background: #fffbeb;
-  border-left-color: #f59e0b;
-  color: #78350f;
+  background: #fef2f2;
+  border-left-color: #dc2626;
+  color: #7f1d1d;
 }
 
 /* Additional resources: the related-reading list every page closes on. */
