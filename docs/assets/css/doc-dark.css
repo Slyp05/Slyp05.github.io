@@ -51,11 +51,15 @@
   --d-warn-bg:       #fef2f2;
   --d-warn-border:   #fca5a5;
   --d-warn-fg:       #b91c1c;
-  --d-warn-rule:     #dc2626;
-  --d-warn-deep:     #7f1d1d;
-  --d-note-bg:       #fffbeb;
-  --d-note-border:   #f59e0b;
-  --d-note-fg:       #78350f;
+  --d-note-bg:       #eff6ff;
+  --d-note-border:   #3b82f6;
+  --d-note-fg:       #1e3a5f;
+  --d-caution-bg:    #fffbeb;
+  --d-caution-border: #f59e0b;
+  --d-caution-fg:    #78350f;
+  --d-key-bg:        #e4e4e7;
+  --d-key-border:    #c8c8ce;
+  --d-key-fg:        #3f3f46;
 
   /* The indigo accent doc-styles.css gives an open fold, the pill that leads out of
      one, and the group band inside a comparison table. */
@@ -148,11 +152,15 @@
     --d-warn-bg:       #332323;
     --d-warn-border:   #5e3232;
     --d-warn-fg:       #f0a8a8;
-    --d-warn-rule:     #8c3a3a;
-    --d-warn-deep:     #f0a8a8;
-    --d-note-bg:       #302a1c;
-    --d-note-border:   #b78a2b;
-    --d-note-fg:       #e0c48a;
+    --d-note-bg:       #1c2636;
+    --d-note-border:   #3f74bd;
+    --d-note-fg:       #a9c8f2;
+    --d-caution-bg:    #302a1c;
+    --d-caution-border: #b78a2b;
+    --d-caution-fg:    #e0c48a;
+    --d-key-bg:        #333333;
+    --d-key-border:    #4d4d4d;
+    --d-key-fg:        #d4d4d4;
 
     --d-accent-bg:     #262631;
     --d-accent-fg:     #aab4e0;
@@ -234,11 +242,15 @@
   --d-warn-bg:       #332323;
   --d-warn-border:   #5e3232;
   --d-warn-fg:       #f0a8a8;
-  --d-warn-rule:     #8c3a3a;
-  --d-warn-deep:     #f0a8a8;
-  --d-note-bg:       #302a1c;
-  --d-note-border:   #b78a2b;
-  --d-note-fg:       #e0c48a;
+  --d-note-bg:       #1c2636;
+  --d-note-border:   #3f74bd;
+  --d-note-fg:       #a9c8f2;
+  --d-caution-bg:    #302a1c;
+  --d-caution-border: #b78a2b;
+  --d-caution-fg:    #e0c48a;
+  --d-key-bg:        #333333;
+  --d-key-border:    #4d4d4d;
+  --d-key-fg:        #d4d4d4;
 
   --d-accent-bg:     #262631;
   --d-accent-fg:     #aab4e0;
@@ -417,9 +429,14 @@ code { background: var(--d-code-bg); color: var(--d-code-fg); }
   color: var(--d-note-fg);
 }
 .note.warning {
-  background: var(--d-warn-bg);
-  border-left-color: var(--d-warn-rule);
-  color: var(--d-warn-deep);
+  background: var(--d-caution-bg);
+  border-left-color: var(--d-caution-border);
+  color: var(--d-caution-fg);
+}
+kbd {
+  background: var(--d-key-bg);
+  border-color: var(--d-key-border);
+  color: var(--d-key-fg);
 }
 
 /* Folds, the pill that leads out of one, and a comparison table's group band all
