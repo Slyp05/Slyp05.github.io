@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Results update live, in Edit and Play mode</h1>
+</div>
+<div class="stage"><div class="col"><div class="code"><div class="file">Flashlight.cs</div><pre class="cs" style="font-size:22px">int charge = 100;
+
+void Update() =&gt;
+    charge = Mathf.Max(0, 100 - (int)(Time.time * 25));
+
+public bool «IsEmpty» =&gt; charge == 0;
+
+public Color «Tint» =&gt; Color.Lerp(
+    Color.red, Color.green, charge / 100f);
+
+public float «GetRange»() =&gt; 5 + charge * 0.1f;</pre></div></div><div class="through in-only"><div class="halo"></div><div class="orb"></div></div><div class="col"><div class="track"><div class="step"><div class="when">0 s</div><img class="shot" src="Captures/live-0.png" style="width:640px" alt="Play mode: Charge 100, Is Empty false, Tint green, Get Range 15"></div><div class="step"><div class="when">2 s</div><img class="shot" src="Captures/live-2.png" style="width:640px" alt="Charge 50, Is Empty false, Tint between red and green, Get Range 10"></div><div class="step"><div class="when">4 s</div><img class="shot" src="Captures/live-4.png" style="width:640px" alt="Charge 0, Is Empty true, Tint red, Get Range 5"></div></div></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

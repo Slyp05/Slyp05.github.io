@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Read properties, run methods and raise events from the Inspector." />
+  <title>Scry - Properties, methods and events</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="layout">
+
+  <script src="../shared/nav.js"></script>
+  <noscript><nav><div class="nav-title">Scry</div><a href="../User%20Manual.html">User Manual</a></nav></noscript>
+
+  <main id="content">
+    <div class="page-header">
+      <h1>Properties, methods and events</h1>
+      <div class="sub">Read properties, run methods and raise events from the Inspector.</div>
+      <div class="guide-index">
+        <a href="#properties">Properties</a>
+        <a href="#methods">Methods</a>
+        <a href="#results">Results</a>
+        <a href="#coroutines">Coroutines and asynchronous methods</a>
+        <a href="#events">Events</a>
+        <a href="#indexers">Indexers</a>
+        <a href="#preview">Preview code before it runs</a>
+      </div>
+    </div>
+
+    <section id="properties">
+      <h2>Properties</h2>
+      <p>When Scry proves that a property's getter has no side effects, the property shows its current value. For any other property, select its name to read it. For what Scry proves, refer to <a href="How%20Scry%20Works.html#code">How Scry runs your code</a>.</p>
+      <p>A property with a setter edits like a field, and each edit runs the setter. A property without one shows its value in a <a href="#results">result box</a>.</p>
+      <div class="img-block">
+        <img src="../img/property" alt="Three properties: Max Health in a number field at 100, Health Percent in a result box at 0.8, and Rank, its name on a faint fill to select and a result box naming its type, string, until it is read."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/property</strong><br/>Three properties: Max Health in a number field at 100, Health Percent in a result box at 0.8, and Rank, its name on a faint fill to select and a result box naming its type, string, until it is read.</span>
+        </div>
+      </div>
+      <p>A property that has only a setter shows a field to type in. Select its name to run the setter with that value.</p>
+      <p>When a getter takes too long to read at every refresh, Scry pauses it and shows a pause icon after its name. Select the name to read it again.</p>
+    </section>
+
+    <section id="methods">
+      <h2>Methods</h2>
+      <p>Select a method's name to run it. A method that takes or returns more than one value folds open to its parameters, its button and its results.</p>
+      <div class="img-block">
+        <img src="../img/method" alt="The method Damage() folded open: Amount at 10 and Critical ticked, the button that runs it, then Result at 20."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/method</strong><br/>The method Damage() folded open: Amount at 10 and Critical ticked, the button that runs it, then Result at 20.</span>
+        </div>
+      </div>
+      <p>A parameter that takes a Unity object starts on the object you have selected, when its type fits.</p>
+      <p>A generic method asks for its type arguments first.</p>
+      <p>When Scry proves that a method has no side effects and returns a value, the method has no button: its result stays up to date as you change the parameters.</p>
+      <div class="img-block">
+        <img src="../img/method-live" alt="The method Effective Speed (), its name with no fill, and its result, 12, in a result box on the same line."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/method-live</strong><br/>The method Effective Speed (), its name with no fill, and its result, 12, in a result box on the same line.</span>
+        </div>
+      </div>
+      <p>To get a button instead, set <strong>Result</strong> to <strong>On Request</strong> in the method's Scry panel. A property has the same option, <strong>Getter</strong>.</p>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>A method shows what it returns in a result box named <strong>Result</strong>, and each <code>out</code> or <code>ref</code> parameter in one under its own name.</p>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>The box shows</th><th>When</th></tr>
+        <tr><td>A type, in italics</td><td>The code hasn't run yet.</td></tr>
+        <tr><td>A value</td><td>The code ran. The value stays until the next run.</td></tr>
+        <tr><td><strong>Threw</strong>, and the name of an exception in red</td><td>The code threw that exception.</td></tr>
+      </table></div>
+      <div class="img-block">
+        <img src="../img/result-box" alt="Three methods, each with its result box: Roll () before it runs, reading Result and the type int in italics, Heal () after a run, reading Result 70, and Load () reading Result Threw FormatException, the exception's name in red."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/result-box</strong><br/>Three methods, each with its result box: Roll () before it runs, reading Result and the type int in italics, Heal () after a run, reading Result 70, and Load () reading Result Threw FormatException, the exception's name in red.</span>
+        </div>
+      </div>
+      <p>A property's result box has no name. An event that returns a value has one named <strong>Last Listener's</strong>, since C# returns the value of the last listener.</p>
+    </section>
+
+    <section id="coroutines">
+      <h2>Coroutines and asynchronous methods</h2>
+      <p>A coroutine runs in Play mode only, on an active GameObject. To stop it, select its button again.</p>
+      <div class="img-block">
+        <img src="../img/method-running" alt="In Play mode, the coroutine Blink() while it runs, its button showing it running."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/method-running</strong><br/>In Play mode, the coroutine Blink() while it runs, its button showing it running.</span>
+        </div>
+      </div>
+      <p>An asynchronous method shows its result when it finishes. You can stop it the same way when it has a <code>CancellationToken</code> parameter, which Scry passes in.</p>
+    </section>
+
+    <section id="events">
+      <h2>Events</h2>
+      <p>An event folds open to its listeners, and to the values to raise it with. A field that holds a delegate works the same way.</p>
+      <div class="img-block">
+        <img src="../img/event" alt="The event Damaged folded open: the value Amount set to 10, the button that raises it, and one listener on its line, its object under Object and its method under Method."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/event</strong><br/>The event Damaged folded open: the value Amount set to 10, the button that raises it, and one listener on its line, its object under Object and its method under Method.</span>
+        </div>
+      </div>
+      <p>Raising an event runs every listener. Undo can't restore what listeners change, so Scry asks first, unless it proves that they have no side effects.</p>
+      <p>An event with its own <code>add</code> and <code>remove</code> shows no listeners and can't be raised from the Inspector, since only its own code knows its listeners.</p>
+    </section>
+
+    <section id="indexers">
+      <h2>Indexers</h2>
+      <p>To read a value through an indexer, open <strong>this []</strong> and set the index.</p>
+      <div class="img-block">
+        <img src="../img/indexer" alt="The indexer this [] folded open: its index row set to 2, then this [2] with the value at that index."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/indexer</strong><br/>The indexer this [] folded open: its index row set to 2, then this [2] with the value at that index.</span>
+        </div>
+      </div>
+      <p>Most indexers have no row: when an indexer only reads and writes the elements of a collection, the collection's row already shows them. For more information, refer to <a href="How%20Scry%20Works.html#one-row">One row for several members</a>.</p>
+    </section>
+
+    <section id="preview">
+      <h2>Preview code before it runs</h2>
+      <p>Rest the pointer on the name of a method or a property: Scry marks the values it reads and writes, and previews the values a run would leave. To turn either off, refer to <a href="Settings%20Reference.html#preferences">Preferences</a>.</p>
+      <div class="img-block">
+        <img src="../img/preview" alt="The pointer resting on a method's name, with the values it reads and writes marked and the values its run would leave previewed."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/preview</strong><br/>The pointer resting on a method's name, with the values it reads and writes marked and the values its run would leave previewed.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="resources">
+      <h2>Additional resources</h2>
+      <ul>
+        <li><a href="Inspector%20Reference.html#gestures">Gestures and keys</a></li>
+        <li><a href="How%20Scry%20Works.html#code">How Scry runs your code</a></li>
+      </ul>
+    </div>
+
+    <div class="pager">
+      <a class="prev" href="../pages/Collections.html">
+        <div class="dir">Back</div>
+        <div class="pg-title">Collections</div>
+      </a>
+      <a class="next" href="../pages/Adapt%20Scry%20to%20Your%20Project.html">
+        <div class="dir">Next</div>
+        <div class="pg-title">Adapt Scry to your project</div>
+      </a>
+    </div>
+
+    <div class="doc-footer">Scry v1.2.0</div>
+  </main>
+</div>
+</body>
+</html>

@@ -56,6 +56,9 @@
   --d-note-bg:       #fffbeb;
   --d-note-border:   #f59e0b;
   --d-note-fg:       #78350f;
+  --d-key-bg:        #e4e4e7;
+  --d-key-border:    #c8c8ce;
+  --d-key-fg:        #3f3f46;
 
   /* The indigo accent doc-styles.css gives an open fold, the pill that leads out of
      one, and the group band inside a comparison table. */
@@ -153,6 +156,9 @@
     --d-note-bg:       #302a1c;
     --d-note-border:   #b78a2b;
     --d-note-fg:       #e0c48a;
+    --d-key-bg:        #333333;
+    --d-key-border:    #4d4d4d;
+    --d-key-fg:        #d4d4d4;
 
     --d-accent-bg:     #262631;
     --d-accent-fg:     #aab4e0;
@@ -239,6 +245,9 @@
   --d-note-bg:       #302a1c;
   --d-note-border:   #b78a2b;
   --d-note-fg:       #e0c48a;
+  --d-key-bg:        #333333;
+  --d-key-border:    #4d4d4d;
+  --d-key-fg:        #d4d4d4;
 
   --d-accent-bg:     #262631;
   --d-accent-fg:     #aab4e0;
@@ -420,6 +429,13 @@ code { background: var(--d-code-bg); color: var(--d-code-fg); }
   background: var(--d-warn-bg);
   border-left-color: var(--d-warn-rule);
   color: var(--d-warn-deep);
+}
+
+/* A keyboard key (Scry's docs). */
+kbd {
+  background: var(--d-key-bg);
+  border-color: var(--d-key-border);
+  color: var(--d-key-fg);
 }
 
 /* Folds, the pill that leads out of one, and a comparison table's group band all

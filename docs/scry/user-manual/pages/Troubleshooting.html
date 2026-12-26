@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Find why the Inspector does something you did not expect." />
+  <title>Scry - Troubleshooting</title>
+  <link rel="stylesheet" href="/assets/css/scry.css" />
+  <link rel="stylesheet" href="/assets/css/doc-dark.css" />
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/doc-nav.js" defer></script>
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon-96x96.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="shortcut icon" href="/assets/images/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+  <script data-goatcounter="https://justetools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="layout">
+
+  <script src="../shared/nav.js"></script>
+  <noscript><nav><div class="nav-title">Scry</div><a href="../index.html">User Manual</a></nav></noscript>
+
+  <main id="content">
+    <div class="page-header">
+      <h1>Troubleshooting</h1>
+      <div class="sub">Find why the Inspector does something you did not expect.</div>
+      <div class="guide-index">
+        <a href="#asks">Every method asks before it runs</a>
+        <a href="#unity-inspector">A component does not show Scry's Inspector</a>
+        <a href="#missing">A member is missing or read-only</a>
+        <a href="#resets">A value resets when scripts recompile</a>
+        <a href="#wrong">A limit, a dropdown or a warning is wrong</a>
+      </div>
+    </div>
+
+    <section id="asks">
+      <h2>Every method asks before it runs</h2>
+      <p>Scry has no proof of what your code does. The cause is one of these:</p>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Cause</th><th>What to do</th></tr>
+        <tr><td>The analysis is running: Unity's status bar shows <strong>Scry Analysis</strong>.</td><td>Wait for it to finish.</td></tr>
+        <tr><td>The last analysis failed: the Console and <strong>Edit</strong> &gt; <strong>Project Settings</strong> &gt; <strong>Scry</strong> show the error.</td><td>Fix what the error names, then select <strong>Reanalyze Project</strong> on that page.</td></tr>
+        <tr><td><strong>Proven Effects</strong> is off in the <a href="Settings%20Reference.html#project">project settings</a>.</td><td>Turn it on.</td></tr>
+      </table></div>
+      <div class="img-block">
+        <img src="../img/analysis-status.png" alt="Unity's status bar showing Scry Analysis while the first analysis runs."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/analysis-status</strong><br/>Unity's status bar showing Scry Analysis while the first analysis runs.</span>
+        </div>
+      </div>
+      <div class="img-block">
+        <img src="../img/analysis-failed.png" alt="The Scry page of Project Settings, cropped to Analysis: the error starting with The last analysis failed, and the Reanalyze Project button."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/analysis-failed</strong><br/>The Scry page of Project Settings, cropped to Analysis: the error starting with The last analysis failed, and the Reanalyze Project button.</span>
+        </div>
+      </div>
+      <p>When only one method asks, its code does something Scry can't undo, or calls code Scry can't read. The confirmation lists what Scry knows. To stop it asking, refer to <a href="Adapt%20Scry%20to%20Your%20Project.html#how">Adapt Scry to your project</a>.</p>
+    </section>
+
+    <section id="unity-inspector">
+      <h2>A component does not show Scry's Inspector</h2>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Cause</th><th>What to do</th></tr>
+        <tr><td>The type has an <a href="Compatibility.html#custom-editors">editor of its own</a>, from your project or a package.</td><td>Set <strong>Style</strong> to <strong>Scry</strong> in its Scry panel.</td></tr>
+        <tr><td><strong>Style</strong> is <strong>Unity</strong> for this type, or in the <a href="Settings%20Reference.html#preferences">preferences</a>.</td><td>Set it to <strong>Scry</strong>. A lock in place of the control means the script fixes it with <code>[Scry.Style.Unity(Force = true)]</code>.</td></tr>
+        <tr><td>It is one of Unity's built-in components, such as Transform.</td><td>Nothing: these keep <a href="Compatibility.html#unity-components">Unity's Inspector</a>.</td></tr>
+        <tr><td>Its script is missing.</td><td>Assign the script again.</td></tr>
+      </table></div>
+      <div class="img-block">
+        <img src="../img/style-lock.png" alt="The Scry panel of the field Beam, cropped to Style: a lock and the word Unity in place of the Scry and Unity buttons."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/style-lock</strong><br/>The Scry panel of the field Beam, cropped to Style: a lock and the word Unity in place of the Scry and Unity buttons.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="missing">
+      <h2>A member is missing or read-only</h2>
+      <p>Search its name with the magnifying glass in the component's header. When the search finds it, the member is hidden or left out:</p>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Cause</th><th>What to do</th></tr>
+        <tr><td>It is in the <strong>Hidden</strong> list of the component's Scry panel. Scry starts with these hidden: members <a href="How%20Scry%20Works.html#one-row">another row shows</a>, obsolete members (a serialized one shows while it holds a value), members with <code>[HideInInspector]</code>, and methods Unity calls through an interface, such as <code>OnPointerClick</code>.</td><td>Select <strong>Unhide</strong>.</td></tr>
+        <tr><td><strong>Show</strong> leaves out its kind. Static members are left out by default.</td><td>Turn its kind on under <strong>Show</strong>, in the same panel.</td></tr>
+      </table></div>
+      <div class="img-block">
+        <img src="../img/hidden-list.png" alt="The component's Scry panel, cropped to Hidden: 5 members, then one line each, with an Unhide button: the serialized fields Rows, Columns and Cells, and the methods On Before Serialize and On After Deserialize."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/hidden-list</strong><br/>The component's Scry panel, cropped to Hidden: 5 members, then one line each, with an Unhide button: the serialized fields Rows, Columns and Cells, and the methods On Before Serialize and On After Deserialize.</span>
+        </div>
+      </div>
+      <div class="img-block">
+        <img src="../img/show-filters.png" alt="The component's Scry panel, cropped to Show: a toggle per kind of member, Static Members off and followed by 3 filtered out."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/show-filters</strong><br/>The component's Scry panel, cropped to Show: a toggle per kind of member, Static Members off and followed by 3 filtered out.</span>
+        </div>
+      </div>
+      <p>When the search doesn't find it, the member is one Scry never shows:</p>
+      <ul>
+        <li>A Unity message, such as <code>Update</code>.</li>
+        <li>A method that takes a delegate, a pointer or a <code>ref struct</code>.</li>
+        <li>A method or a property that returns a <code>ref</code> or a <code>ref struct</code>.</li>
+      </ul>
+      <p>A dimmed member is read-only. To make it editable, refer to <a href="Use%20the%20Inspector.html#read-only">Read-only members</a>.</p>
+    </section>
+
+    <section id="resets">
+      <h2>A value resets when scripts recompile</h2>
+      <p>Unity doesn't serialize the value: its row has no <a href="How%20Scry%20Works.html#serialized-values">serialized bar</a>. Every domain reload resets it: when scripts recompile, and when you enter Play mode with domain reload on.</p>
+      <div class="img-block">
+        <img src="../img/serialized-bar.png" alt="Close-up of the left end of two fields, one above the other: Serialized, an arrow pointing at the grey bar at its left edge, and Not Serialized, with no bar."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/serialized-bar</strong><br/>Close-up of the left end of two fields, one above the other: Serialized, an arrow pointing at the grey bar at its left edge, and Not Serialized, with no bar.</span>
+        </div>
+      </div>
+      <p>To keep it, make the field serialized, with <code>[SerializeField]</code> for example. For a type Unity can't serialize, such as a 2D array, use <a href="How%20Scry%20Works.html#serialized-values">serialization callbacks</a>.</p>
+    </section>
+
+    <section id="wrong">
+      <h2>A limit, a dropdown or a warning is wrong</h2>
+      <p>Open the member's Scry panel: each fact links to the line of code it comes from. When the line does what the fact says, the fact comes from your code and goes away when the code changes. For a fact that doesn't fit your code, refer to <a href="Adapt%20Scry%20to%20Your%20Project.html">Adapt Scry to your project</a>.</p>
+      <div class="img-block">
+        <img src="../img/scry-panel.png" alt="A row's Scry panel open: the declaration, a fact with its line and a fix button, and the Style and Visibility answers."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/scry-panel</strong><br/>A row's Scry panel open: the declaration, a fact with its line and a fix button, and the Style and Visibility answers.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="resources">
+      <h2>Additional resources</h2>
+      <ul>
+        <li><a href="Compatibility.html#performance">Performance</a></li>
+        <li><a href="../index.html#contact">Author and contact</a></li>
+      </ul>
+    </div>
+
+    <div class="pager">
+      <a class="prev" href="../pages/Compatibility.html">
+        <div class="dir">Back</div>
+        <div class="pg-title">Compatibility</div>
+      </a>
+      <a class="next" href="../pages/Fields.html">
+        <div class="dir">Next</div>
+        <div class="pg-title">Fields</div>
+      </a>
+    </div>
+
+    <div class="doc-footer">Scry v1.2.0</div>
+  </main>
+</div>
+</body>
+</html>

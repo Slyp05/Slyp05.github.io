@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Make Scry understand your plugins</h1>
+  <p>Scry can't read a DLL, so describe its methods in a small text file.</p>
+</div>
+<div class="stage"><div class="col"><div class="code"><div class="file">Alarm.cs</div><pre class="cs">public float fadeIn = 1.5f;
+public string cue = "Sirne";
+
+void OnEnable() =&gt;
+    «Mixer.Play(cue, fadeIn)»;</pre></div><div class="code"><div class="file">Sound.scrydecl</div><pre class="cs" style="font-size:24px">method Sound.Mixer.Play(string, float)
+    param $0 choices SoundCues
+    param $1 requires [0, 5]
+    param $1 unit seconds</pre></div></div><div class="through"><div class="halo"></div><div class="orb"></div></div><div class="col"><img class="shot" src="Captures/plugins.png" style="width:790px" alt="The Alarm component: Fade In with 0 ≤, 1.5 s and ≤ 5; Cue holding Sirne, outlined in yellow, its Scry panel open on the warning that it is not one of the cues"></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

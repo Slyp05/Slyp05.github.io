@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create a value, open it in place, and work with Unity objects." />
+  <title>Scry - Objects</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="layout">
+
+  <script src="../shared/nav.js"></script>
+  <noscript><nav><div class="nav-title">Scry</div><a href="../User%20Manual.html">User Manual</a></nav></noscript>
+
+  <main id="content">
+    <div class="page-header">
+      <h1>Objects</h1>
+      <div class="sub">Create a value, open it in place, and work with Unity objects.</div>
+      <div class="guide-index">
+        <a href="#type-picker">Create, change or clear a value</a>
+        <a href="#folds">Folds and recaps</a>
+        <a href="#unity-objects">Unity objects</a>
+      </div>
+    </div>
+
+    <section id="type-picker">
+      <h2>Create, change or clear a value</h2>
+      <p>A value that can be None (<code>null</code> in your code), unless it is a Unity object, has a type picker at the end of its name. It creates the value, changes its type, or clears it:</p>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>The value can hold</th><th>The type picker is</th></tr>
+        <tr><td>Several types: an <code>object</code>, an interface, or a class with subclasses</td><td>A dropdown. Pick a type to create a value of it, or <strong>None</strong> to clear it.</td></tr>
+        <tr><td>One type: a class without subclasses, or a nullable such as <code>int?</code></td><td>A button: a plus to create the value, a trash to clear it.</td></tr>
+      </table></div>
+      <div class="img-block">
+        <img src="../img/build" alt="A value's type dropdown open on the type menu: None, the type it holds, then the C#, Unity, Collections, Your Project and Other groups."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/build</strong><br/>A value's type dropdown open on the type menu: None, the type it holds, then the C#, Unity, Collections, Your Project and Other groups.</span>
+        </div>
+      </div>
+      <div class="img-block">
+        <img src="../img/create-clear" alt="Two int? fields: Bonus holding 5, with a trash at the end of its name, and Penalty holding None, with a plus there."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/create-clear</strong><br/>Two int? fields: Bonus holding 5, with a trash at the end of its name, and Penalty holding None, with a plus there.</span>
+        </div>
+      </div>
+      <p>By default, the type picker shows only while the pointer is on the line. To show it always or never, set <strong>Type Picker</strong> in <a href="Settings%20Reference.html#preferences"><strong>Edit</strong> &gt; <strong>Preferences</strong> &gt; <strong>Scry</strong></a>, in a component's Scry panel or in a field's.</p>
+      <p>You can also right-click the line, then select <strong>Set to None</strong>, <strong>Create</strong> or <strong>Change Type</strong>. The menu works even when the type picker is hidden.</p>
+      <div class="note"><strong>Note:</strong> A <code>[Serializable]</code> class that Unity serializes is never None, so its field has no type picker, unless it is a <code>[SerializeReference]</code>.</div>
+      <p>To choose the constructor, right-click a type in the dropdown, or the plus.</p>
+      <p>Some values need more before Scry can create them, such as a constructor's parameters or a generic type's arguments. Fill in the box that opens under the line, then select <strong>Create</strong> or <strong>Replace</strong>. Until then, the dropdown reads <em>held → picked</em>. To cancel, click the type picker again.</p>
+      <div class="img-block">
+        <img src="../img/type-pick-waiting" alt="The value Shot, its type picker reading Beam → Dart, and the box under its line: Constructor on new(float Power), Power at 12, then the Replace button."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/type-pick-waiting</strong><br/>The value Shot, its type picker reading Beam → Dart, and the box under its line: Constructor on new(float Power), Power at 12, then the Replace button.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="folds">
+      <h2>Folds and recaps</h2>
+      <p>While a value is folded, a recap after its name shows what it holds, written much like C#, so you can read a list, an object or an event's listeners without opening it.</p>
+      <div class="img-block">
+        <img src="../img/recaps" alt="Six closed lines: Scores [ 1, 2, 3 ], Prices [ &quot;Sword&quot;: 2, &quot;Bow&quot;: 5 ], Stats { Health: 100, Armor: 20 }, Range ( Min: 3, Max: 7 ), Rank « Veteran, rank 3 » and the event On Hit ( int ) += [ Take Damage ]."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/recaps</strong><br/>Six closed lines: Scores [ 1, 2, 3 ], Prices [ &quot;Sword&quot;: 2, &quot;Bow&quot;: 5 ], Stats { Health: 100, Armor: 20 }, Range ( Min: 3, Max: 7 ), Rank « Veteran, rank 3 » and the event On Hit ( int ) += [ Take Damage ].</span>
+        </div>
+      </div>
+      <p>An object with its own <code>ToString()</code> can show that text instead of its fields.</p>
+      <p>To show recaps on open lines too, or never, set <strong>Show Recaps</strong> in the <a href="Settings%20Reference.html#preferences">preferences</a>.</p>
+      <p>Each <code>#region</code> of your script folds too, and so does the section that holds the members of each class the component inherits from.</p>
+      <div class="table-scroll"><table class="cmp keys">
+        <tr><th>Shortcut</th><th>Result</th></tr>
+        <tr><td><kbd>Alt</kbd> + click a fold arrow</td><td>Opens or closes everything below it.</td></tr>
+        <tr><td><kbd>Alt</kbd> + click the header of a region or a class</td><td>Opens or closes every region and class section of the component.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="unity-objects">
+      <h2>Unity objects</h2>
+      <p>A Unity object doesn't fold. To see its members, select the Inspector icon before the field's name, which opens the object in a Properties window.</p>
+      <div class="img-block">
+        <img src="../img/object-reference" alt="The field Target holding Player, the pointer on the Inspector icon before its name, and beside it the Properties window of Player."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/object-reference</strong><br/>The field Target holding Player, the pointer on the Inspector icon before its name, and beside it the Properties window of Player.</span>
+        </div>
+      </div>
+      <p>An empty <code>ScriptableObject</code> field shows a <strong>Create</strong> button, which creates the asset and assigns it.</p>
+      <div class="img-block">
+        <img src="../img/create-asset" alt="The field Weapon, empty, reading None (Weapon Data), with the Create button at its right end."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/create-asset</strong><br/>The field Weapon, empty, reading None (Weapon Data), with the Create button at its right end.</span>
+        </div>
+      </div>
+      <p>Rest the pointer on an asset to see it larger. This also works on curves and gradients.</p>
+      <div class="img-block">
+        <img src="../img/hover-asset" alt="The pointer on the sprite field Icon, and under the field the sprite seen larger on a checkerboard, with its name, Sword, then its size and pivot, 64 × 64 · pivot 0.5, 0.5."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/hover-asset</strong><br/>The pointer on the sprite field Icon, and under the field the sprite seen larger on a checkerboard, with its name, Sword, then its size and pivot, 64 × 64 · pivot 0.5, 0.5.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="resources">
+      <h2>Additional resources</h2>
+      <ul>
+        <li><a href="Inspector%20Reference.html#gestures">Gestures and keys</a></li>
+        <li><a href="Settings%20Reference.html#preferences">Preferences</a></li>
+      </ul>
+    </div>
+
+    <div class="pager">
+      <a class="prev" href="../pages/Fields.html">
+        <div class="dir">Back</div>
+        <div class="pg-title">Fields</div>
+      </a>
+      <a class="next" href="../pages/Collections.html">
+        <div class="dir">Next</div>
+        <div class="pg-title">Collections</div>
+      </a>
+    </div>
+
+    <div class="doc-footer">Scry v1.2.0</div>
+  </main>
+</div>
+</body>
+</html>

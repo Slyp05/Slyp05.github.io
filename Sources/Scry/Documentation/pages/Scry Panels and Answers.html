@@ -22,7 +22,13 @@
 
     <section id="scry-button">
       <h2>The Scry button</h2>
-      <p>The crystal ball at the right of each row is its Scry button, colored by what Scry knows about the member: red for an error, yellow for a warning. Otherwise it shows only while the pointer is over the row. Select it to open the member's Scry panel: its declaration, which opens in your code editor, what Scry knows about it with the line each fact comes from, and the controls that change how Scry handles it, such as its <strong>Style</strong> and <strong>Visibility</strong>.</p>
+      <p>The Scry button at the right of each row is colored by what Scry knows about the member: red for an error, yellow for a warning. Otherwise it shows only while the pointer is over the row.</p>
+      <p>Select it to open the member's Scry panel, which holds:</p>
+      <ul>
+        <li>The member's declaration, which opens in your code editor.</li>
+        <li>What Scry knows about the member, with the line each fact comes from.</li>
+        <li>The controls that change how Scry handles it, such as its <strong>Style</strong> and <strong>Visibility</strong>.</li>
+      </ul>
       <div class="img-block">
         <img src="../img/scry-panel" alt="A row's Scry panel open: the declaration, a fact with its line and a fix button, and the Style and Visibility answers."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -31,7 +37,7 @@
           <span><strong>img/scry-panel</strong><br/>A row's Scry panel open: the declaration, a fact with its line and a fix button, and the Style and Visibility answers.</span>
         </div>
       </div>
-      <p>The component's header has its own crystal ball, which counts the component's problems and opens a panel listing them, and a magnifying glass that searches the component's members.</p>
+      <p>The component's header has its own Scry button, which counts the component's problems and opens a panel listing them.</p>
       <div class="img-block">
         <img src="../img/component-panel" alt="The component's Scry panel open, listing its problems, its hidden members, and the Style, Layout and Show answers."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -45,7 +51,17 @@
     <section id="answers">
       <h2>Answers and attributes</h2>
       <p>The controls in a Scry panel that change how Scry handles a member are answers. For example, <strong>Visibility</strong> shows a member, hides it, or makes it read-only, and <strong>Style</strong> decides who draws it: Scry, or Unity as Unity's Inspector would. Set <strong>Style</strong> in a field's panel for that field, or in the component's panel for its whole Inspector.</p>
-      <p>Picking a value overrides the answer's default, as a prefab override does, even when you pick the value it already had. To return to the default, right-click its line and select <strong>Clear Answer</strong>. Scry saves your answers in the project's <code>UserSettings</code> folder, which version control usually leaves out, so they change only your own Inspector.</p>
+      <p>Picking a value overrides the answer's default, as a prefab override does, even when you pick the value it already had. To return to the default, right-click its line and select <strong>Clear Answer</strong>.</p>
+      <div class="note"><strong>Note:</strong> Your answers change your own Inspector, not your team's. Scry saves them in the project's <code>UserSettings</code> folder, which version control usually leaves out.</div>
+      <p>An answer on an inherited member holds on every component that inherits it: hide a field of <code>Vehicle</code> once and it is hidden on each kind of vehicle. The member's panel names that class under <strong>Applies To</strong>. An overriding member follows the member it overrides until you answer it.</p>
+      <div class="img-block">
+        <img src="../img/applies-to" alt="The Scry panel of Max Speed, a field a Truck inherits, with Applies To naming Vehicle."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/applies-to</strong><br/>The Scry panel of Max Speed, a field a Truck inherits, with Applies To naming Vehicle.</span>
+        </div>
+      </div>
       <p>To apply an answer for everyone working on the project, write it into the script as an attribute: right-click its line, select <strong>Copy as Attribute</strong>, and paste the attribute on the member or the type. An attribute sets the default; each user can still answer otherwise, unless the attribute sets <code>Force = true</code>.</p>
       <div class="img-block">
         <img src="../img/copy-as-attribute" alt="The right-click menu of an answer line, with Clear Answer and Copy as Attribute."
@@ -66,19 +82,31 @@
     [<span class="ty">Scry.EffectIntended</span>]
     <span class="kw">public void</span> DeleteSave() =&gt; <span class="ty">File</span>.Delete(<span class="st">"save.json"</span>);
 }</code></pre>
+      <p>In the Inspector, Beam's <strong>Style</strong> shows a lock, since its attribute sets <code>Force = true</code>:</p>
+      <div class="img-block">
+        <img src="../img/style-lock" alt="The Scry panel of the field Beam, cropped to Style: a lock and the word Unity in place of the Scry and Unity buttons."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/style-lock</strong><br/>The Scry panel of the field Beam, cropped to Style: a lock and the word Unity in place of the Scry and Unity buttons.</span>
+        </div>
+      </div>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Attribute</th><th>On</th><th>Effect</th></tr>
         <tr><td><code>[Scry.Style.Scry]</code></td><td>A serialized field, a class or a struct</td><td>Scry's drawing, even where a property drawer or a custom editor would apply.</td></tr>
-        <tr><td><code>[Scry.Style.Unity]</code></td><td>A serialized field, a class or a struct</td><td>Unity's drawing. On a component or ScriptableObject class, Unity's default Inspector.</td></tr>
+        <tr><td><code>[Scry.Style.Unity]</code></td><td>A serialized field, a class or a struct</td><td>Unity's drawing. On a component or ScriptableObject class, the type's own editor, or Unity's default Inspector when it has none.</td></tr>
+        <tr><td><code>[Scry.TypePicker.Off]</code></td><td>A field, property, class or struct</td><td>The <a href="Objects.html#type-picker">type picker</a> is hidden. A right-click on the line still sets the value to None, creates it or changes its type.</td></tr>
+        <tr><td><code>[Scry.TypePicker.OnHover]</code></td><td>A field, property, class or struct</td><td>The type picker shows while the pointer is on its line.</td></tr>
+        <tr><td><code>[Scry.TypePicker.Always]</code></td><td>A field, property, class or struct</td><td>The type picker shows at all times.</td></tr>
         <tr><td><code>[Scry.Layout.AsWritten]</code></td><td>A class or struct</td><td>Members in the order and structure the code declares.</td></tr>
         <tr><td><code>[Scry.Layout.Sorted]</code></td><td>A class or struct</td><td>Members in bands by kind, as <a href="Inspector%20Reference.html#component">Sorted</a> in the component's panel.</td></tr>
-        <tr><td><code>[Scry.Visibility.Shown]</code></td><td>A field, property, method or event</td><td>Shown and editable, even when the member is not public.</td></tr>
+        <tr><td><code>[Scry.Visibility.Shown]</code></td><td>A field, property, method or event</td><td>Shown and editable, even when the member isn't public.</td></tr>
         <tr><td><code>[Scry.Visibility.ReadOnly]</code></td><td>A field, property, method or event</td><td>Shown, <a href="Use%20the%20Inspector.html#read-only">read-only</a>.</td></tr>
         <tr><td><code>[Scry.Visibility.Hidden]</code></td><td>A field, property, method or event</td><td>Not shown. The search still finds it.</td></tr>
         <tr><td><code>[Scry.EffectIntended]</code></td><td>A method or property</td><td>Never asks before running it.</td></tr>
-        <tr><td><code>[Scry.NotLive]</code></td><td>A method or property</td><td>Not live: a getter or method updates when you select its name, and a setter applies on release or Enter.</td></tr>
+        <tr><td><code>[Scry.NotLive]</code></td><td>A method or property</td><td>Not live: a getter or method updates when you select its name, and a setter applies on release or <kbd>Enter</kbd>.</td></tr>
       </table></div>
-      <p>For every attribute, refer to the <a href="../Public%20API.html">Public API</a>.</p>
+      <p>For the full rules of each attribute, refer to the <a href="../Public%20API.html">Public API</a>.</p>
     </section>
 
     <div class="resources">
@@ -100,7 +128,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.1.0</div>
+    <div class="doc-footer">Scry v1.2.0</div>
   </main>
 </div>
 </body>

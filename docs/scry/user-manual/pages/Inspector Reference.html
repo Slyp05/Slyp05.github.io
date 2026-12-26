@@ -34,35 +34,46 @@
         <a href="#scry-panel">Scry panel</a>
         <a href="#component">Component header</a>
         <a href="#comments">Doc comments</a>
+        <a href="#gestures">Gestures and keys</a>
       </div>
     </div>
 
     <section id="marks">
       <h2>Row marks</h2>
       <div class="img-block">
-        <img src="../img/row-marks.png" alt="Rows showing the saved bar, a prefab override, an underlined static, a struck-through label, bound boxes and a unit."
+        <img src="../img/row-marks.png" alt="Rows showing the serialized bar, a prefab override, an underlined static, a struck-through label, bound boxes and a unit."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
         <div class="img-placeholder" style="display:none">
           <span class="icon">&#128247;</span>
-          <span><strong>img/row-marks</strong><br/>Rows showing the saved bar, a prefab override, an underlined static, a struck-through label, bound boxes and a unit.</span>
+          <span><strong>img/row-marks</strong><br/>Rows showing the serialized bar, a prefab override, an underlined static, a struck-through label, bound boxes and a unit.</span>
         </div>
       </div>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Mark</th><th>Description</th></tr>
-        <tr><td>Grey bar at the left edge</td><td>Serialized: Unity saves the value with the object, itself or through the members its row <a href="Compatibility.html#one-row">hides</a>.</td></tr>
-        <tr><td>No bar on a field</td><td>Not serialized: an edit lasts until the next domain reload.</td></tr>
+        <tr><td>Serialized bar, a grey line at the left edge</td><td>The value is serialized, by Unity directly or through <a href="How%20Scry%20Works.html#serialized-values">serialization callbacks</a>. The bar is blue on a prefab override.</td></tr>
+        <tr><td>No serialized bar on a field</td><td>Not serialized: an edit lasts until the next domain reload.</td></tr>
         <tr><td>Underlined label</td><td>Static, shared by every instance.</td></tr>
-        <tr><td>Struck-through label</td><td>The value does not matter in the current state, such as a field the code uses only while a toggle is on, while the toggle is off.</td></tr>
+        <tr><td>Struck-through label</td><td>The value doesn't matter in the current state, such as a field the code uses only while a toggle is on, while the toggle is off.</td></tr>
         <tr><td>Yellow or red outline</td><td>A value the code rejects.</td></tr>
-        <tr><td>Box at an end of a number field</td><td>The nearest limit the code sets on that side: a minimum or maximum (<em>0 &le;</em>), a range of values it excludes (<em>&notin; -1, 1</em>), the value where it wraps around (<em>360 &#8635;</em>), or a value it rejects (<em>&ne; 0</em>). A value typed or dragged past it becomes the value the code would make of it.</td></tr>
-        <tr><td>Muted suffix inside a field, such as <em>s</em></td><td>The value's unit, from how the code uses it: <em>s</em> for a value passed to <code>WaitForSeconds</code>, <em>m/s</em> for a speed compared with a velocity's <code>magnitude</code>, <em>°/s</em> for a turn speed multiplied by <code>Time.deltaTime</code> and added to an angle.</td></tr>
+        <tr><td>Box at an end of a number field</td><td>The nearest limit the code sets on that side: a minimum or maximum (<em>min</em> &le;, &le; <em>max</em>, or &lt; when the limit itself is excluded), a range of values it excludes (&notin; <em>low</em>, <em>high</em>), the value where it wraps around (&#8635; <em>min</em>, <em>max</em> &#8635;), or a value it rejects (&ne; <em>value</em>). Past a limit the code clamps or wraps to, the value becomes what the code would make of it. A value the code rejects stays, outlined.</td></tr>
+        <tr><td>Muted suffix inside a field, such as <em>s</em></td><td>The value's <a href="Fields.html#units">unit</a>, from how the code uses it. A <em>?</em> before the unit means the code scales the value in different ways, so its scale is unknown.</td></tr>
         <tr><td>Muted <em>editor</em> after a name</td><td>The member does nothing in a player build.</td></tr>
         <tr><td>Muted <em>dev</em> after a name</td><td>The member does nothing in a release build.</td></tr>
         <tr><td>Muted platform name after a name: <em>windows</em>, <em>macos</em>, <em>linux</em>, <em>android</em>, <em>ios</em>, <em>tvos</em>, <em>visionos</em>, <em>webgl</em>, <em>uwp</em>, <em>ps4</em>, <em>ps5</em>, <em>xbox</em> or <em>switch</em>, else <em>platform</em></td><td>The member does something only on that platform, or, for <em>platform</em>, only on some platforms. Its Scry panel names them.</td></tr>
         <tr><td>Italic name, such as <em>Result</em></td><td>A name Scry gives, where the code has none.</td></tr>
         <tr><td>Diagonal stripes across a row</td><td>A member that is hidden, or left out by <strong>Show</strong>, shown because the search found it or its Scry panel is open.</td></tr>
         <tr><td>Dimmed name and value</td><td><a href="Use%20the%20Inspector.html#read-only">Read-only</a>.</td></tr>
-        <tr><td>Trash button at the right end of a line</td><td>Sets the value to None.</td></tr>
+        <tr><td>Dropdown, trash or plus at the end of a name</td><td>The <a href="Objects.html#type-picker">type picker</a>: creates the value, changes its type or clears it.</td></tr>
+        <tr><td>Two types in a type picker, <em>held</em> &rarr; <em>picked</em></td><td>A type picked but not applied: its <strong>Create</strong> or <strong>Replace</strong> button applies it.</td></tr>
+        <tr><td>Cross in place of a fold arrow</td><td>The value is None: it has nothing to open.</td></tr>
+        <tr><td>Dimmed fold arrow</td><td>The value already shows higher up, such as an object that refers back to the one holding it.</td></tr>
+        <tr><td>Inspector icon before a name</td><td>Opens the object the field refers to in a Properties window.</td></tr>
+        <tr><td><strong>Create</strong> button on an empty field</td><td>Creates an asset of the field's <code>ScriptableObject</code> type and assigns it.</td></tr>
+        <tr><td>Number at the end of a collection's line</td><td>The number of elements. An array of several dimensions has one per dimension.</td></tr>
+        <tr><td><strong>Rows</strong> and <strong>Columns</strong> menus</td><td>The indices a <a href="Collections.html#slices">grid of an array of three dimensions or more</a> shows as rows and as columns.</td></tr>
+        <tr><td>Warning icon on a dictionary's entry</td><td>Its key is null, or another entry has the same key. The entry is left out of the dictionary at runtime.</td></tr>
+        <tr><td>Dimmed text between tall brackets after a name</td><td>A recap of what the line folds: <em>[ ]</em> a collection, with <em>key: value</em> for a dictionary, <em>{ }</em> an object's fields, <em>( )</em> a tuple, or what a method or an event takes, <em>&lt; &gt;</em> a type, <em>&laquo; &raquo;</em> the object's own <em>ToString()</em>. Anything else stands between the four corners of a box. The text dims further when nothing on the line can be changed or run.</td></tr>
+        <tr><td>Highlighted letters in a name</td><td>What the search matched.</td></tr>
         <tr><td>Spinner after a name</td><td>The member's code changed, and Scry is still analyzing it.</td></tr>
         <tr><td>Pause icon after a name</td><td>A live value paused because one read takes too long for every refresh.</td></tr>
       </table></div>
@@ -82,12 +93,18 @@
         <tr><th>Mark</th><th>Description</th></tr>
         <tr><td>Name on a faint fill</td><td>Code that runs when you select it: a method, an event to raise, a getter Scry reads only on request, or a property that has only a setter.</td></tr>
         <tr><td>Name ending with <strong>()</strong></td><td>A method. One that takes or returns more than one value folds open to its parameters, its button and its results.</td></tr>
-        <tr><td>Eye icon</td><td>The code changes nothing, so it runs freely.</td></tr>
+        <tr><td>Eye icon</td><td>The code has no side effects, so it runs freely.</td></tr>
         <tr><td>Circular arrows</td><td>The code changes only its object, so a run is one undo step.</td></tr>
         <tr><td>Clock</td><td>A coroutine or an asynchronous method.</td></tr>
         <tr><td>Ellipsis after the name</td><td>The code does more than Scry can undo, so it asks before it runs.</td></tr>
-        <tr><td>Light box, an outline with no fill</td><td>A value computed by code, such as a get-only property or a method's result.</td></tr>
-        <tr><td>Parameter types, <em>+=</em> and method names, for example <em>(int) += Take Damage</em></td><td>An event: the types it passes, then the methods listening to it.</td></tr>
+        <tr><td><a href="Properties%20Methods%20and%20Events.html#results">Result box</a></td><td>A value computed by code, such as a get-only property or a method's result.</td></tr>
+        <tr><td>Parameter types, <em>+=</em> and method names, for example <em>( Enemy, int ) += [ OnHit, OnDeath ]</em></td><td>An event: the types it passes, then the methods listening to it, then how many. An event that returns a value has its type after an arrow, before <em>+=</em>.</td></tr>
+        <tr><td>Name <strong>this []</strong></td><td>An indexer. It folds open to its index, then the value at that index.</td></tr>
+        <tr><td>Band moving across a method's button</td><td>The method is running. Select the button to stop a coroutine, or an asynchronous method that takes a <code>CancellationToken</code>.</td></tr>
+        <tr><td>Tinted value, while the pointer is on a name</td><td>The code reads the value.</td></tr>
+        <tr><td>Tinted value with a thick left edge, while the pointer is on a name</td><td>The code writes the value. The edge without the tint is a value that changes as a result.</td></tr>
+        <tr><td>Colored text in a value, while the pointer is on a name</td><td>What the value would be after a run.</td></tr>
+        <tr><td><strong>?</strong> in a value, while the pointer is on a name</td><td>A run changes the value, and Scry can't preview it.</td></tr>
       </table></div>
     </section>
 
@@ -122,26 +139,29 @@
       </div>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Item</th><th>Description</th></tr>
-        <tr><td>Declaration</td><td>The member's declaration, with a link to its line in your code editor.</td></tr>
+        <tr><td>Declaration</td><td>The member's declaration, with a link to its line in your code editor. A row that <a href="How%20Scry%20Works.html#one-row">shows other members</a> has their declarations too.</td></tr>
         <tr><td>Remarks</td><td>The <code>&lt;remarks&gt;</code> of its doc comment, its links in place.</td></tr>
-        <tr><td>Facts</td><td>What Scry knows, each with its line, and a fix where Scry has one, such as <strong>Add Tag "Enemy"</strong>. A slider, dropdown, mask, element label or unit Scry adds names the code it comes from.</td></tr>
-        <tr><td>Style</td><td><strong>Scry</strong> or <strong>Unity</strong>, for a serialized field.</td></tr>
+        <tr><td>Facts</td><td>What Scry knows, each with its line, and a fix where Scry has one, such as <strong>Add Tag "Enemy"</strong>. The icon tells an error, a warning, information and a note apart. With several objects selected, a fact true of only some of them names them, and selecting a name selects the object. A bound, dropdown, mask, element label or unit Scry adds names the code it comes from.</td></tr>
+        <tr><td>Applies To</td><td>For a member that a base class, an interface or an extension method's type declares: that type. Your answers apply wherever it shows.</td></tr>
+        <tr><td>Style</td><td><strong>Scry</strong> or <strong>Unity</strong>, for a serialized field the two draw differently.</td></tr>
         <tr><td>Visibility</td><td><strong>Shown</strong>, <a href="Use%20the%20Inspector.html#read-only"><strong>Read-Only</strong></a> or <strong>Hidden</strong>.</td></tr>
-        <tr><td>Getter, Result</td><td><strong>Live</strong> reads the value again at every refresh; <strong>On Request</strong> reads it only when you select its name.</td></tr>
-        <tr><td>Before It Runs, Before the Setter Applies</td><td><strong>Ask</strong> or <strong>Don't Ask Again</strong>, for code that asks first.</td></tr>
+        <tr><td>Getter, Result</td><td><strong>Live</strong> reads the value again at every refresh; <strong>On Request</strong> reads it only when you select its name. Only a getter or a method that is safe to run at every refresh has this item.</td></tr>
+        <tr><td>Before It Runs, Before the Setter Applies</td><td><strong>Ask</strong> or <strong>Don't Ask Again</strong>, for code that asks first. <strong>Don't Ask Again</strong> holds until what the code does changes.</td></tr>
         <tr><td>Layout, Show</td><td>For a field holding a class or struct, which folds open to its members: their order and which kinds show.</td></tr>
+        <tr><td>Type Picker</td><td>For a field or property that can hold None or folds open: when its type picker, and those of the values it opens to, show. <strong>Off</strong>, <strong>On Hover</strong> or <strong>Always</strong>.</td></tr>
         <tr><td>Links</td><td>The other links of its doc comment, each with the line or the site it opens.</td></tr>
       </table></div>
+      <p>An answer you gave has its name in bold. An answer fixed by an attribute with <code>Force = true</code> shows a lock.</p>
     </section>
 
     <section id="component">
       <h2>Component header</h2>
       <div class="img-block">
-        <img src="../img/component-header.png" alt="A component header with the magnifying glass, and the crystal ball counting the component's problems."
+        <img src="../img/component-header.png" alt="A component header with the magnifying glass, and the Scry button counting the component's problems."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
         <div class="img-placeholder" style="display:none">
           <span class="icon">&#128247;</span>
-          <span><strong>img/component-header</strong><br/>A component header with the magnifying glass, and the crystal ball counting the component's problems.</span>
+          <span><strong>img/component-header</strong><br/>A component header with the magnifying glass, and the Scry button counting the component's problems.</span>
         </div>
       </div>
       <div class="img-block">
@@ -154,17 +174,30 @@
       </div>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Item</th><th>Description</th></tr>
-        <tr><td>Magnifying glass</td><td>Searches the component's members by name, including hidden members and members of the values its fields hold.</td></tr>
-        <tr><td>Crystal ball</td><td>Opens the component's Scry panel. The number counts its warnings and errors.</td></tr>
+        <tr><td>Magnifying glass</td><td>Searches the component's members by name, including members that are hidden or left out by <strong>Show</strong>, and members of the values its fields and properties hold.</td></tr>
+        <tr><td>Scry button</td><td>Opens the component's Scry panel. The number counts its warnings and errors.</td></tr>
+        <tr><td>Declaration</td><td>The type's declaration, with a link to its line in your code editor.</td></tr>
         <tr><td>Remarks, Links</td><td>The <code>&lt;remarks&gt;</code> of the type's doc comment, and its other links.</td></tr>
-        <tr><td>Problems</td><td>Every warning and error, with a button that adds any component the code needs on the GameObject. With several objects selected, a problem only some of them have names the objects it is on.</td></tr>
+        <tr><td>Problems</td><td>Every warning and error. <strong>Show</strong> scrolls to the row and opens its Scry panel, and a component missing on the GameObject has a button that adds it. With several objects selected, a problem only some of them have names the objects it is on.</td></tr>
         <tr><td>Requirements met</td><td>Each component the code needs that the GameObject has, as a note.</td></tr>
-        <tr><td>Hidden</td><td>Every hidden member, with <strong>Unhide</strong>: the ones you hid, and the ones Scry hides to start with, such as members <a href="Compatibility.html#one-row">another row shows</a> and methods Unity calls itself, like <code>OnPointerClick</code>.</td></tr>
-        <tr><td>Style</td><td><strong>Scry</strong>, or <strong>Unity</strong> for Unity's default Inspector, for every component of the type.</td></tr>
-        <tr><td>Layout</td><td><strong>As Written</strong>, in the order and structure the code declares, or <strong>Sorted</strong>, in bands by kind: serialized fields, other fields and properties, events and methods, then static members. Within a band, members every build uses come first, then editor-only, then development-only ones; fields come before properties, events before methods. Sorted drops regions, headers, separators and spacing. A value folded open with its <strong>Layout</strong> set to <strong>Sorted</strong> is ordered the same way, without bands.</td></tr>
-        <tr><td>Show</td><td>Which kinds of member show: fields not serialized, properties, methods, events, and static members, which are off by default. Serialized fields always show.</td></tr>
-        <tr><td>Clear My Answers</td><td>Clears your answers for the type and its members.</td></tr>
+        <tr><td>Hidden</td><td>Every hidden member and its kind, with <strong>Unhide</strong>, or a lock where an attribute fixes it: the ones you hid, and the ones Scry hides to start with, which are members <a href="How%20Scry%20Works.html#one-row">another row shows</a>, obsolete members (a serialized one shows while it holds a value), members with <code>[HideInInspector]</code>, and methods Unity calls through an interface, like <code>OnPointerClick</code>.</td></tr>
+        <tr><td>Style</td><td><strong>Scry</strong>, or <strong>Unity</strong> for the type's own editor, or Unity's default Inspector when it has none, for every component of the type. With <strong>Unity</strong>, the panel leaves out the hidden members, <strong>Layout</strong>, <strong>Type Picker</strong> and <strong>Show</strong>.</td></tr>
+        <tr><td>Layout</td><td><strong>As Written</strong>, in the order and structure the code declares, or <strong>Sorted</strong>, in bands by kind: serialized fields, other fields and properties, events and methods, then static members. Within a band, members every build uses come first, then editor-only, then development-only ones; fields come before properties, events before methods. Sorted drops regions, class sections, headers, separators and spacing. A value folded open with its <strong>Layout</strong> set to <strong>Sorted</strong> is ordered the same way, without bands.</td></tr>
+        <tr><td>Type Picker</td><td>When the type pickers of the component's members show: <strong>Off</strong>, <strong>On Hover</strong> or <strong>Always</strong>.</td></tr>
+        <tr><td>Show</td><td>Which kinds of member show: fields not serialized, properties, methods, events, and static members, which are off by default. Serialized fields always show. A kind turned off has the number of members it leaves out, and a kind the type has no member of isn't listed.</td></tr>
+        <tr><td>Clear My Answers</td><td>Clears your answers for the type and the members it declares. The button shows once you gave one, with their count.</td></tr>
       </table></div>
+      <p>The members a component inherits show after its own, in a section per base class, nearest first, with the regions of that class inside; in a value folded open, they follow its own members.</p>
+      <p>The section's header has <em>base</em> after the class name. It folds the section and has a Scry button of its own, shown as a row's is, which opens the class's Scry panel: its declaration, its problems, its hidden members and <strong>Clear My Answers</strong> for the members it declares. While the section is folded, the number counts the problems inside.</p>
+      <div class="img-block">
+        <img src="../img/class-section.png" alt="A Truck component: its own field Cargo, then the section Vehicle, its header with a fold arrow and a Scry button, holding Max Speed and Honk()."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/class-section</strong><br/>A Truck component: its own field Cargo, then the section Vehicle, its header with a fold arrow and a Scry button, holding Max Speed and Honk().</span>
+        </div>
+      </div>
+      <p>With objects of different types selected, the <a href="Use%20the%20Inspector.html#several">Shared section</a> shows the same way: a section for each base class and interface from your project that the components share, with <em>shared</em> after its name. It leaves out a type when an object has two components of it, since Scry can't tell which one an edit is for.</p>
     </section>
 
     <section id="comments">
@@ -180,16 +213,83 @@
       <div class="table-scroll"><table class="cmp">
         <tr><th>In the script</th><th>In the Inspector</th></tr>
         <tr><td><code>/// &lt;summary&gt;</code></td><td>The row's tooltip.</td></tr>
-        <tr><td><code>/// &lt;param&gt;</code>, <code>&lt;returns&gt;</code>, <code>&lt;typeparam&gt;</code></td><td>Tooltips on a method's parameters, result and type arguments.</td></tr>
-        <tr><td><code>/// &lt;remarks&gt;</code>, <code>&lt;exception&gt;</code>, <code>&lt;see&gt;</code>, <code>&lt;seealso&gt;</code></td><td>The Scry panel.</td></tr>
-        <tr><td><code>///</code> <em>text</em> on its own line, above a member</td><td>A header.</td></tr>
-        <tr><td><code>///</code> <em>text</em> at the end of a member's line</td><td>A hint under the row.</td></tr>
-        <tr><td><code>///</code> and three or more of one symbol, for example <code>/// -----</code></td><td>A line.</td></tr>
-        <tr><td><code>///</code> and <em>text</em> between runs of one symbol, for example <code>/// ===== Combat =====</code></td><td>A line titled with the text.</td></tr>
+        <tr><td><code>/// &lt;param&gt;</code>, <code>&lt;returns&gt;</code>, <code>&lt;typeparam&gt;</code></td><td>Tooltips on a method's parameters, result and type arguments, and on an indexer's index and value.</td></tr>
+        <tr><td><code>/// &lt;remarks&gt;</code>, <code>&lt;see&gt;</code>, <code>&lt;seealso&gt;</code>, and a method's <code>&lt;exception&gt;</code></td><td>The Scry panel.</td></tr>
+        <tr><td><code>///</code> <em>text</em> on its own line, above a member and its XML tags</td><td>A header. Consecutive lines make one header.</td></tr>
+        <tr><td><code>///</code> <em>text</em> at the end of a field's or a property's line</td><td>A hint under the row.</td></tr>
+        <tr><td><code>///</code> and three or more of one symbol other than <code>&lt;</code>, for example <code>/// -----</code></td><td>A line.</td></tr>
+        <tr><td><code>///</code> and <em>text</em> between two such runs, for example <code>/// ===== Combat =====</code></td><td>A line titled with the text.</td></tr>
         <tr><td><code>#region</code></td><td>A group that folds.</td></tr>
-        <tr><td>Extra blank lines between members</td><td>Space between rows.</td></tr>
+        <tr><td>More blank lines between two members than the script usually has</td><td>Space between their rows.</td></tr>
       </table></div>
-      <p>Fields Scry draws ignore Unity's layout attributes, <code>[Header]</code> and <code>[Space]</code>; fields whose <strong>Style</strong> is <strong>Unity</strong> keep them. A <code>[Tooltip]</code> is the row's tooltip, over the <code>///</code> summary. To read <code>//</code> comments instead of <code>///</code>, refer to the <a href="Settings%20Reference.html#code-formatting">project settings</a>.</p>
+      <div class="note"><strong>Note:</strong> <code>[Header]</code> and <code>[Space]</code> have no effect on the fields Scry draws. A <code>///</code> comment and extra blank lines take their place, and a field whose <strong>Style</strong> is <strong>Unity</strong> keeps them.</div>
+      <p>A <code>[Tooltip]</code> is the row's tooltip, in place of the <code>///</code> summary.</p>
+      <p>To read <code>//</code> comments instead of <code>///</code>, refer to the <a href="Settings%20Reference.html#code-formatting">project settings</a>.</p>
+    </section>
+
+    <section id="gestures">
+      <h2>Gestures and keys</h2>
+      <p>On macOS, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>.</p>
+      <h3 id="keys-folds">Folds</h3>
+      <div class="table-scroll"><table class="cmp keys">
+        <tr><th>Shortcut</th><th>Result</th><th>In Unity</th></tr>
+        <tr><td>Click a line that folds</td><td>Opens or closes it.</td><td>Same</td></tr>
+        <tr><td><kbd>Alt</kbd> + click a line that folds</td><td>Opens or closes it and everything below it.</td><td>Same</td></tr>
+        <tr><td><kbd>Alt</kbd> + click the header of a region or a class</td><td>Opens or closes every region and class section of the component.</td><td>Scry only</td></tr>
+      </table></div>
+      <h3 id="keys-collections">Collections</h3>
+      <div class="table-scroll"><table class="cmp keys">
+        <tr><th>Shortcut</th><th>Result</th><th>In Unity's lists</th></tr>
+        <tr><td>Click a line of a collection: a list's element, a dictionary's entry, a grid's row or column, a slice</td><td>Selects it. <kbd>Ctrl</kbd> + click adds or removes a line, and <kbd>Shift</kbd> + click selects every line from the last one clicked.</td><td>Same</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Deletes every selected line.</td><td>Scry only</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Duplicates every selected line, in an array, a list, a linked list or a dictionary.</td><td>Scry only</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Selects every line.</td><td>Same</td></tr>
+        <tr><td><kbd>Up</kbd> <kbd>Down</kbd></td><td>Moves the selection. In a grid with a column selected, <kbd>Left</kbd> and <kbd>Right</kbd> move it.</td><td>Same</td></tr>
+        <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>Moves the selection to the first or the last line.</td><td>Same</td></tr>
+        <tr><td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>Moves the selection by a page.</td><td>Same</td></tr>
+        <tr><td><kbd>Shift</kbd> with any key that moves the selection</td><td>Extends the selection.</td><td>Same</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Clears the selection.</td><td>Same</td></tr>
+        <tr><td>Drag an element</td><td>Reorders an array, a list, a linked list, a queue or a stack.</td><td>Same</td></tr>
+        <tr><td>Drop objects on the line of a collection of Unity objects</td><td>Adds each one that fits.</td><td>Same</td></tr>
+        <tr><td>Click <strong>+</strong> under a collection</td><td>Adds a line. In an array, a list or a linked list, a selection puts it right after the selected lines, with default values.</td><td>Adds the line at the end.</td></tr>
+        <tr><td>Click <strong>-</strong> under a collection</td><td>Removes every selected line, or the last one with nothing selected.</td><td>Same</td></tr>
+        <tr><td>Right-click an element of a collection</td><td>Deletes it, or duplicates it in an array, a list, a linked list or a dictionary.</td><td>Same</td></tr>
+        <tr><td>Click the title of a dictionary's column</td><td>Sorts the entries shown. The dictionary itself doesn't change.</td><td>Same, from Unity 6.6. The keys only.</td></tr>
+      </table></div>
+      <h3 id="keys-grids">Grids</h3>
+      <div class="table-scroll"><table class="cmp keys">
+        <tr><th>Shortcut</th><th>Result</th><th>In Unity</th></tr>
+        <tr><td>Click the corner of the grid of a two-dimensional array</td><td>Swaps its rows and columns.</td><td>Scry only</td></tr>
+        <tr><td>Drag the edge of a grid's column header</td><td>Resizes the column.</td><td>Scry only</td></tr>
+        <tr><td><kbd>Alt</kbd> + drag the edge of a grid's column header</td><td>Gives every column that width.</td><td>Scry only</td></tr>
+        <tr><td>Drag the edge of a grid's corner</td><td>Resizes the row indices.</td><td>Scry only</td></tr>
+        <tr><td><kbd>Shift</kbd> + mouse wheel over a grid</td><td>Scrolls the grid sideways.</td><td>Scry only</td></tr>
+        <tr><td>Right-click a grid's row index, a column header or a slice's line</td><td>Inserts a line on either side of it, duplicates it or deletes it.</td><td>Scry only</td></tr>
+      </table></div>
+      <h3 id="keys-values">Values</h3>
+      <div class="table-scroll"><table class="cmp keys">
+        <tr><th>Shortcut</th><th>Result</th><th>In Unity</th></tr>
+        <tr><td><kbd>Enter</kbd> in a field, or leaving it</td><td>Applies what you typed.</td><td>Applies at each key.</td></tr>
+        <tr><td>Drag a number's label</td><td>Changes the value as you drag. On a setter that asks first or isn't live, and on a set's element or a dictionary's key, the value changes on release.</td><td>Same, always as you drag.</td></tr>
+        <tr><td>Click a result box that holds a Unity object</td><td>Highlights the object in the Hierarchy or Project window.</td><td>Scry only</td></tr>
+        <tr><td>Rest the pointer on an asset, a curve or a gradient</td><td>Shows it larger.</td><td>Scry only</td></tr>
+        <tr><td>Rest the pointer on the name of a member that runs code</td><td>Marks the values it reads and writes, and previews what a run would leave.</td><td>Scry only</td></tr>
+        <tr><td><kbd>Enter</kbd> on a focused method button</td><td>Runs the method.</td><td>Scry only</td></tr>
+        <tr><td>Right-click a value that can hold None or several types</td><td>Sets it to None, creates it or changes its type, whatever its Type Picker answer.</td><td>Scry only</td></tr>
+        <tr><td>Right-click a type in a type menu, or a plus</td><td>Picks the type with a constructor of your choice.</td><td>Scry only</td></tr>
+        <tr><td>Click a type picker while a pick waits for its <strong>Create</strong> or <strong>Replace</strong> button</td><td>Cancels the pick.</td><td>Scry only</td></tr>
+        <tr><td>Right-click a field, then <strong>Reset</strong></td><td>Returns it to the value your code gives it. The entry shows when that value is a constant, an empty <code>new()</code> or the type's default.</td><td>Scry only</td></tr>
+        <tr><td>Right-click a prefab override on a value serialized through callbacks, then <strong>Apply to Prefab</strong> or <strong>Revert</strong></td><td>Applies or reverts the fields that hold its copy, together.</td><td>Same, one field at a time.</td></tr>
+      </table></div>
+      <h3 id="keys-panels">Search, panels and preferences</h3>
+      <div class="table-scroll"><table class="cmp keys">
+        <tr><th>Shortcut</th><th>Result</th><th>In Unity</th></tr>
+        <tr><td><kbd>Enter</kbd> in the search</td><td>Jumps to the first match.</td><td>Scry only</td></tr>
+        <tr><td><kbd>Esc</kbd> in the search</td><td>Clears and closes the search.</td><td>Scry only</td></tr>
+        <tr><td><kbd>Esc</kbd> in a Scry panel</td><td>Closes the panel.</td><td>Scry only</td></tr>
+        <tr><td>Right-click an answer in a Scry panel or the preferences</td><td><strong>Clear Answer</strong> returns it to its default. In a Scry panel, <strong>Copy as Attribute</strong> copies it as an attribute for your script, for an answer that has one.</td><td>Scry only</td></tr>
+        <tr><td>Right-click a color in the preferences</td><td><strong>Reset</strong> returns it to its default.</td><td>Scry only</td></tr>
+      </table></div>
     </section>
 
     <div class="resources">
@@ -211,7 +311,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.1.0</div>
+    <div class="doc-footer">Scry v1.2.0</div>
   </main>
 </div>
 </body>

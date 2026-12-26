@@ -39,7 +39,7 @@ Scry replaces Unity's Inspector with one that reads your C# code, down to the bo
 • It shows everything your scripts contain, not only serialized fields, and keeps it live.
 • It picks the right control for each value from what your code does with it, so you no longer need attributes such as [Range] or [Min], or a custom editor.
 • It turns your methods into buttons you can safely click.
-• It points out mistakes before they cost you a Play session or a build.
+• It points out mistakes before you play or build.
 • It lets you use scripts you didn't write, from a teammate, an asset or an AI, without reading their code first.
 
 And it still looks and works like Unity's Inspector, so there is little to learn.
@@ -51,12 +51,11 @@ Unity's Inspector shows only serialized fields. Scry also shows your non-seriali
 All of it stays live, in Edit mode and in Play mode: values and getters update as your game runs, and warnings follow them. Change any value, private ones included, in the middle of Play mode and see what happens, without adding [SerializeField] or a debug menu.
 
 Every value is editable, including types Unity's Inspector can't draw:
-• Dictionaries, HashSets, queues and stacks edit like lists.
-• A field holding a plain C# class or an interface expands as a foldout. When it's null, pick a concrete type and create the instance right there.
-• An empty ScriptableObject field gets a Create button.
-• 2D arrays edit as a grid.
+• Dictionaries, sets, queues, stacks and your own collections edit like lists. Select several elements to duplicate or delete them together.
+• Arrays of two dimensions or more edit as grids, with rows and columns you can insert, resize and name with an enum.
+• A field holding a plain C# class expands as a foldout.
+• An interface or base class field gets a searchable type picker: pick a type, and Scry creates the object.
 • A dictionary or grid you serialize through your own fields shows as one value, marked serialized, with prefab overrides.
-• Hover an asset for a larger preview: a sprite, a prefab, an AudioClip's waveform.
 
 The search box in each component's header finds any member, including members of nested objects.
 
@@ -65,15 +64,13 @@ The search box in each component's header finds any member, including members of
 Scry picks each control from what your code does with the value:
 • min and max limits on numbers your code clamps or wraps
 • dropdowns for values your code compares against a fixed set
-• units on numbers: seconds, meters, m/s, kg, newtons
-• layer, layer mask, scene and Animator state dropdowns on values your code uses as one
+• units on numbers: seconds, meters, m/s, km/h, rpm, kg, kN
+• layer, layer mask and scene dropdowns on values your code uses as one
 • read-only for fields OnValidate always overwrites
 • enum names as labels on arrays indexed by an enum
 • strikethrough on fields that have no effect in the current state
 
 Headers, tooltips and separators come from your /// comments, and each #region becomes a foldout.
-
-Where Unity and other packages ask you to add [Range], [ShowInInspector], [Button] or a dropdown attribute, or to write a custom editor, Scry reads the same facts from the code you already wrote.
 
 🛡️ Methods as Buttons
 
@@ -84,12 +81,12 @@ Every method gets a button, so you can call it from the Inspector without a [Con
 
 Hover a method to highlight the fields it reads and writes, and preview the values it would set. With several objects selected, one click runs it on each, as one undo step.
 
-Coroutines and async methods run from their button too, and an async method's result fills in when it finishes. Click again to stop one. An async method that takes a CancellationToken gets one from Scry, cancelled by that second click or by the MonoBehaviour's destroyCancellationToken.
+Coroutines and async methods run from their button too. Click again to stop one.
 
 ⚠️ Mistakes Shown in the Inspector
 
 Scry flags values your code will fail on:
-• a tag that doesn't exist in the project
+• a tag that doesn't exist in the project, or a state that isn't in the Animator
 • a divisor set to 0
 • a component your code needs that the GameObject doesn't have
 • a reference that doesn't implement the interface your code casts it to
@@ -101,10 +98,14 @@ It also flags code that compiles in the Editor but breaks a player build, such a
 
 Each problem shows on its member, with the line of code that causes it and a one-click fix when Scry has one.
 
-🧭 Code You Didn't Write
+✨ Built-In Quality of Life
 
-Use a script from a teammate, an asset or an AI assistant without reading its code first.
-Scry shows which values it accepts, flags the ones it would fail on, and tells you what each method changes before you click.
+• Hover a sprite, a prefab or an AudioClip to see it larger.
+• Create a ScriptableObject right from its empty field.
+• Read a list or an object on one line, without opening it.
+• Reset a field to the value your code gives it.
+• Pick a layer by name, on int fields too.
+• Open a referenced object in its own window.
 
 🎛️ Adjust It Visually
 
@@ -120,7 +121,9 @@ Project Settings disable any inference or check project-wide, and are committed 
 
 Scry uses Unity's own controls and colors, with a few small icons added, and replaces only the default Inspector.
 • Types with their own editor, yours ([CustomEditor]), Odin's or another package's, keep it, and so do Unity's own components, such as Transform.
-• Property drawers keep working, and so do prefab overrides, multi-object editing and undo.
+• Property drawers keep working, and so do prefab overrides and undo.
+• Multi-object editing covers properties and methods too. Objects of different types can be edited together when they share a base class or an interface.
+• For a plugin shipped as a DLL, describe its methods in a small text file and Scry uses them like your own code.
 • Your scripts need no base class, and attributes are optional.
 • The code analysis runs in a separate process in the background, so it never blocks the Editor.
 • Scry runs only in the Editor: none of it runs in your builds.
@@ -132,7 +135,7 @@ Scry uses Unity's own controls and colors, with a few small icons added, and rep
 
 🔧 Requirements
 
-• Unity 6.0 to 6.6.
+• Unity 6.0+
 
 Asset uses Roslyn under MIT License; see Third-Party Notices.txt file in package for details.
 

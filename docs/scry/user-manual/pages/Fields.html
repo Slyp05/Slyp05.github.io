@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How numbers, units and dropdowns follow your code." />
+  <title>Scry - Fields</title>
+  <link rel="stylesheet" href="/assets/css/scry.css" />
+  <link rel="stylesheet" href="/assets/css/doc-dark.css" />
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/doc-nav.js" defer></script>
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon-96x96.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="shortcut icon" href="/assets/images/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+  <script data-goatcounter="https://justetools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="layout">
+
+  <script src="../shared/nav.js"></script>
+  <noscript><nav><div class="nav-title">Scry</div><a href="../index.html">User Manual</a></nav></noscript>
+
+  <main id="content">
+    <div class="page-header">
+      <h1>Fields</h1>
+      <div class="sub">How numbers, units and dropdowns follow your code.</div>
+      <div class="guide-index">
+        <a href="#why">Why Scry has its own controls</a>
+        <a href="#numbers">Numbers</a>
+        <a href="#units">Units</a>
+        <a href="#dropdowns">Dropdowns and masks</a>
+        <a href="#reset">Reset a field</a>
+      </div>
+    </div>
+
+    <section id="why">
+      <h2>Why Scry has its own controls</h2>
+      <p>Scry shows more than Unity's Inspector does: properties, methods, events, dictionaries, grids, and values nested inside one another. Unity has no control for most of these, so Scry adds its own, made to stay readable when a component holds a lot: a value takes one line, and opens in place when you need its details.</p>
+      <p>They still look and work like Unity's. Where Unity already has a control for a value, Scry uses it, and adds what your code says about the value, such as its limits or its unit.</p>
+      <p>One difference applies to every field you type in. Editing a value in Scry can run your code, such as a property's setter, so the value applies when you press <kbd>Enter</kbd> or leave the field, and not at each key. This way, your code runs once, with the final value.</p>
+      <p>For every shortcut, refer to <a href="Inspector%20Reference.html#gestures">Gestures and keys</a>.</p>
+    </section>
+
+    <section id="numbers">
+      <h2>Numbers</h2>
+      <p>Boxes at the ends of a number field show which values your code accepts:</p>
+      <div class="img-block">
+        <img src="../img/number-boxes.png" alt="Four number fields: Speed at 8 with 0 ≤ and ≤ 20 at its ends, Heading at 90 with ↻ 0 and 360 ↻, Push at 3 with ∉ -1, 1 at its start, and Shots at 0, outlined in yellow, with ≠ 0."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/number-boxes</strong><br/>Four number fields: Speed at 8 with 0 ≤ and ≤ 20 at its ends, Heading at 90 with ↻ 0 and 360 ↻, Push at 3 with ∉ -1, 1 at its start, and Shots at 0, outlined in yellow, with ≠ 0.</span>
+        </div>
+      </div>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Box</th><th>What it tells you</th><th>If you go past it</th></tr>
+        <tr><td><em>min</em> ≤, or ≤ <em>max</em></td><td>The lowest or the highest value. With &lt; in place of ≤, the value stays short of the limit.</td><td>The field goes back to the limit.</td></tr>
+        <tr><td>↻ <em>min</em>, or <em>max</em> ↻</td><td>The value loops, as an angle does.</td><td>The value goes on from the other end.</td></tr>
+        <tr><td>∉ <em>low</em>, <em>high</em></td><td>No value in between is used.</td><td>The field goes to the nearer end.</td></tr>
+        <tr><td>≠ <em>value</em></td><td>The one value to avoid.</td><td>The field keeps it, outlined in yellow or red.</td></tr>
+      </table></div>
+      <p>When your code checks a limit without correcting the value, the field keeps what you type and is outlined too.</p>
+      <div class="note"><strong>Note:</strong> The boxes hide when the Inspector is too narrow to show them beside the value.</div>
+    </section>
+
+    <section id="units">
+      <h2>Units</h2>
+      <p>The end of a number field shows the unit your code expects:</p>
+      <div class="img-block">
+        <img src="../img/units.png" alt="Five number fields with their units at the end: Spawn Delay in s, Weight in kg, Pickup Range in m, Move Speed in m/s and Cruise Speed in km/h."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/units</strong><br/>Five number fields with their units at the end: Spawn Delay in s, Weight in kg, Pickup Range in m, Move Speed in m/s and Cruise Speed in km/h.</span>
+        </div>
+      </div>
+      <p>If a unit surprises you, open the field's Scry panel: it links to the line of code that uses the number that way.</p>
+      <div class="img-block">
+        <img src="../img/unit-panel.png" alt="The Scry panel of Move Speed, the pointer on the fact that starts with In meters per second and links to a line of the script."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/unit-panel</strong><br/>The Scry panel of Move Speed, the pointer on the fact that starts with In meters per second and links to a line of the script.</span>
+        </div>
+      </div>
+      <p>A warning that the units disagree usually points to a bug: your code uses one number as two different things, such as a delay and an angle. The panel names both.</p>
+      <div class="img-block">
+        <img src="../img/unit-conflict.png" alt="The field Wobble with no unit and a yellow Scry button, its panel open on the warning that ends with the units disagree."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/unit-conflict</strong><br/>The field Wobble with no unit and a yellow Scry button, its panel open on the warning that ends with the units disagree.</span>
+        </div>
+      </div>
+      <p>A <em>?</em> before the unit, as in <em>?·m</em>, means that your code converts the number in several ways, so Scry can't tell the exact unit.</p>
+      <p>To hide units, turn off <strong>Units</strong> in <a href="Settings%20Reference.html#project"><strong>Edit</strong> &gt; <strong>Project Settings</strong> &gt; <strong>Scry</strong></a>.</p>
+    </section>
+
+    <section id="dropdowns">
+      <h2>Dropdowns and masks</h2>
+      <p>When your code expects one of a few values, as in a <code>switch</code>, you pick it from a dropdown. If your code accepts other values too, pick <strong>Other</strong> and type yours in the field beside it.</p>
+      <div class="img-block">
+        <img src="../img/dropdown-other.png" alt="Two fields a switch reads: Tier, its dropdown on 2, and Weapon, its dropdown on Other with a text field beside it holding Bow."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/dropdown-other</strong><br/>Two fields a switch reads: Tier, its dropdown on 2, and Weapon, its dropdown on Other with a text field beside it holding Bow.</span>
+        </div>
+      </div>
+      <p>When your code combines the values of an enum, you can pick several, even without <code>[Flags]</code>.</p>
+      <p>You pick a layer, a layer mask or a scene by name, even when the field is an <code>int</code>.</p>
+      <div class="img-block">
+        <img src="../img/mask-layer.png" alt="Three fields: Target Layer, a dropdown on Water, Next Scene, a dropdown on a scene of the build, and Abilities, its mask open with Jump and Dash ticked."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/mask-layer</strong><br/>Three fields: Target Layer, a dropdown on Water, Next Scene, a dropdown on a scene of the build, and Abilities, its mask open with Jump and Dash ticked.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="reset">
+      <h2>Reset a field</h2>
+      <p>To return a field to the value your code gives it, right-click it and select <strong>Reset</strong>. The entry shows when that value is a constant, an empty <code>new()</code> or the type's default.</p>
+      <div class="img-block">
+        <img src="../img/reset-menu.png" alt="The right-click menu of the field Speed, the pointer on Reset."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/reset-menu</strong><br/>The right-click menu of the field Speed, the pointer on Reset.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="resources">
+      <h2>Additional resources</h2>
+      <ul>
+        <li><a href="Inspector%20Reference.html#gestures">Gestures and keys</a></li>
+        <li><a href="Scry%20Panels%20and%20Answers.html">Scry panels and answers</a></li>
+      </ul>
+    </div>
+
+    <div class="pager">
+      <a class="prev" href="../pages/Troubleshooting.html">
+        <div class="dir">Back</div>
+        <div class="pg-title">Troubleshooting</div>
+      </a>
+      <a class="next" href="../pages/Objects.html">
+        <div class="dir">Next</div>
+        <div class="pg-title">Objects</div>
+      </a>
+    </div>
+
+    <div class="doc-footer">Scry v1.2.0</div>
+  </main>
+</div>
+</body>
+</html>

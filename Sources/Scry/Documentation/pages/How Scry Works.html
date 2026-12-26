@@ -20,7 +20,10 @@
       <div class="sub">How Scry reads your code, and how it runs it.</div>
       <div class="guide-index">
         <a href="#values">Values</a>
-        <a href="#code">Properties, methods and events</a>
+        <a href="#scry-panel">The Scry panel</a>
+        <a href="#code">How Scry runs your code</a>
+        <a href="#serialized-values">Serialized values</a>
+        <a href="#one-row">One row for several members</a>
         <a href="#limits">What Scry reads</a>
         <a href="#first-analysis">The first analysis</a>
       </div>
@@ -59,32 +62,146 @@
           <span><strong>img/inferred-controls</strong><br/>Fields with bound boxes from a clamp, a dropdown from a switch, and a warning outline on a rejected value.</span>
         </div>
       </div>
+      <p>When a value doesn't matter in the current state, such as a field your code uses only while a toggle is on, its name is struck through.</p>
     </section>
 
-    <section id="code">
-      <h2>Properties, methods and events</h2>
-      <p>Besides fields, Scry's Inspector shows your properties, methods and events. A method runs from a button named after it, and a property shows its value by running its getter. A getter Scry proves changes nothing is live: Scry reads it again several times a second, so it always shows the current value.</p>
-      <p>Before any of this code runs, the analysis proves what it can change. Code that changes nothing runs freely. Code that changes only its own object runs as one undo step, and the undo restores exactly that object: the GameObject and its components, or the ScriptableObject, with every plain C# object they hold. Anything else asks first, and lists what Scry knows it does.</p>
+    <section id="scry-panel">
+      <h2>The Scry panel</h2>
+      <p>The Scry button, the crystal ball at the right of a row, opens the member's Scry panel. It shows what Scry knows about the member, the line of code each fact comes from, and a button to fix a problem when Scry has a fix. Its options change how Scry handles the member.</p>
       <div class="img-block">
-        <img src="../img/confirmation" alt="The confirmation of a method that writes a file, listing the effect and its line, with Run, Cancel and Run, Don't Ask Again."
+        <img src="../img/scry-panel" alt="A row's Scry panel open: the declaration, a fact with its line and a fix button, and the Style and Visibility answers."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
         <div class="img-placeholder" style="display:none">
           <span class="icon">&#128247;</span>
-          <span><strong>img/confirmation</strong><br/>The confirmation of a method that writes a file, listing the effect and its line, with Run, Cancel and Run, Don't Ask Again.</span>
+          <span><strong>img/scry-panel</strong><br/>A row's Scry panel open: the declaration, a fact with its line and a fix button, and the Style and Visibility answers.</span>
         </div>
       </div>
-      <p>A coroutine runs in Play mode, on the component that holds it. Its button shows it running; select the button again to stop it.</p>
-      <p>An asynchronous method, one returning a <code>Task</code>, an <code>Awaitable</code> or anything else you can <code>await</code>, runs in Edit mode and in Play mode. Its button shows it running, and its result fills in when it completes. When the method takes a <code>CancellationToken</code>, Scry passes one in, cancelled when you select the button again or when the component is destroyed. Without one, the method runs until it completes.</p>
+      <p>The Scry button shows while the pointer is over the row, and stays when the member has a problem.</p>
+      <p>The one in the component's header opens a panel for the whole component, with its problems, its hidden members, and options such as which members show and in what order. For more information, refer to <a href="Scry%20Panels%20and%20Answers.html">Scry panels and answers</a>.</p>
+    </section>
+
+    <section id="code">
+      <h2>How Scry runs your code</h2>
+      <p>Besides fields, Scry's Inspector shows your properties, methods and events. A method runs from a button named after it, and a property shows its value by running its getter. When Scry proves that a getter has no side effects, the getter is live: Scry reads it again several times a second, so it always shows the current value.</p>
+      <div class="img-block">
+        <img src="../img/member-rows" alt="Four rows of one component: the field Health at 80, the property Health Percent in a result box at 0.8, the method Heal() as a button, and the event Died with its listeners."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/member-rows</strong><br/>Four rows of one component: the field Health at 80, the property Health Percent in a result box at 0.8, the method Heal() as a button, and the event Died with its listeners.</span>
+        </div>
+      </div>
+      <p>Before any of this code runs, the analysis proves what it can change:</p>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>The code changes</th><th>When you run it</th></tr>
+        <tr><td>Nothing: it has no side effects</td><td>It runs freely.</td></tr>
+        <tr><td>Only its own object</td><td>It runs as one undo step. The undo restores exactly that object: the GameObject and its components, or the ScriptableObject, with every plain C# object they hold.</td></tr>
+        <tr><td>Anything else</td><td>Scry asks first, and lists what it knows the code does.</td></tr>
+      </table></div>
+      <div class="img-block">
+        <img src="../img/confirmation" alt="The confirmation of a method that writes a file, listing the effect and its line, with Run, Always Run and Cancel."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/confirmation</strong><br/>The confirmation of a method that writes a file, listing the effect and its line, with Run, Always Run and Cancel.</span>
+        </div>
+      </div>
+      <p>For parameters, results, coroutines, asynchronous methods and indexers, refer to <a href="Properties%20Methods%20and%20Events.html">Properties, methods and events</a>.</p>
+    </section>
+
+    <section id="serialized-values">
+      <h2>Serialized values</h2>
+      <p>Scry shows values whether Unity serializes them or not. A row whose value is serialized has a <strong>serialized bar</strong>: a grey line at its left edge, blue for a prefab override.</p>
+      <div class="img-block">
+        <img src="../img/serialized-bar" alt="Close-up of the left end of two fields, one above the other: Serialized, an arrow pointing at the grey bar at its left edge, and Not Serialized, with no bar."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/serialized-bar</strong><br/>Close-up of the left end of two fields, one above the other: Serialized, an arrow pointing at the grey bar at its left edge, and Not Serialized, with no bar.</span>
+        </div>
+      </div>
+      <div class="note warning"><strong>Warning:</strong> Edits to a field with no serialized bar are temporary. They're lost at the next domain reload, for example when Unity recompiles your scripts.</div>
+      <p>Unity can't serialize some types, such as a 2D array, or a <code>Dictionary</code> before Unity 6.6. Scripts commonly work around this with Unity's <code>ISerializationCallbackReceiver</code>: <code>OnBeforeSerialize</code> copies the value into fields Unity serializes, and <code>OnAfterDeserialize</code> rebuilds it from them. When your code does this, Scry follows the copy and shows the value itself as serialized:</p>
+      <pre><code><span class="kw">public class</span> <span class="ty">HeightMap</span> : <span class="ty">MonoBehaviour</span>, <span class="ty">ISerializationCallbackReceiver</span>
+{
+    <span class="kw">public int</span>[,] heights = <span class="kw">new int</span>[3, 4];
+    [<span class="ty">SerializeField</span>] <span class="kw">int</span> rows, columns;
+    [<span class="ty">SerializeField</span>] <span class="kw">int</span>[] cells;
+
+    <span class="kw">public void</span> OnBeforeSerialize()
+    {
+        rows = heights.GetLength(0);
+        columns = heights.GetLength(1);
+        cells = <span class="kw">new int</span>[rows * columns];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; cells.Length; i++)
+            cells[i] = heights[i / columns, i % columns];
+    }
+
+    <span class="kw">public void</span> OnAfterDeserialize()
+    {
+        heights = <span class="kw">new int</span>[rows, columns];
+        <span class="kw">for</span> (<span class="kw">int</span> i = 0; i &lt; cells.Length; i++)
+            heights[i / columns, i % columns] = cells[i];
+    }
+}</code></pre>
+      <div class="img-block">
+        <img src="../img/saved-through" alt="Heights with its grid open, an arrow pointing at the serialized bar along its left edge, and no rows for rows, columns or cells."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/saved-through</strong><br/>Heights with its grid open, an arrow pointing at the serialized bar along its left edge, and no rows for rows, columns or cells.</span>
+        </div>
+      </div>
+      <p>You edit Heights in place, as if Unity serialized it, prefab overrides included. <code>rows</code>, <code>columns</code> and <code>cells</code> are hidden, since they only hold its copy.</p>
+    </section>
+
+    <section id="one-row">
+      <h2>One row for several members</h2>
+      <p>Several members often stand for one value. Scry then shows a single row, so you have one place to edit it:</p>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Your code has</th><th>You see</th></tr>
+        <tr><td>A field, and the property that returns it</td><td>The one you can edit. Both show when the setter does more than assign the field, since editing one or the other then differs.</td></tr>
+        <tr><td>A value, and the fields its serialization callbacks <a href="#serialized-values">copy it into</a></td><td>The value.</td></tr>
+        <tr><td>A collection, and an indexer that only reads and writes its elements</td><td>The collection.</td></tr>
+        <tr><td>A public member, and the explicit interface member that only calls it</td><td>The public member.</td></tr>
+      </table></div>
+      <div class="img-block">
+        <img src="../img/one-row" alt="Side by side: a script declaring [SerializeField] int maxHealth and public int MaxHealth =&gt; maxHealth, and the Inspector with a single Max Health row."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/one-row</strong><br/>Side by side: a script declaring [SerializeField] int maxHealth and public int MaxHealth =&gt; maxHealth, and the Inspector with a single Max Health row.</span>
+        </div>
+      </div>
+      <p>The Scry panel of the row shown names the members it hides:</p>
+      <div class="img-block">
+        <img src="../img/covering-row" alt="The Scry panel of Heights, the pointer on the note that starts with This row also shows rows, columns, cells, hidden."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/covering-row</strong><br/>The Scry panel of Heights, the pointer on the note that starts with This row also shows rows, columns, cells, hidden.</span>
+        </div>
+      </div>
+      <p>To show one, select <strong>Unhide</strong> in the <strong>Hidden</strong> list of the component's Scry panel.</p>
+      <div class="img-block">
+        <img src="../img/hidden-list" alt="The component's Scry panel, cropped to Hidden: 5 members, then one line each, with an Unhide button: the serialized fields Rows, Columns and Cells, and the methods On Before Serialize and On After Deserialize."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/hidden-list</strong><br/>The component's Scry panel, cropped to Hidden: 5 members, then one line each, with an Unhide button: the serialized fields Rows, Columns and Cells, and the methods On Before Serialize and On After Deserialize.</span>
+        </div>
+      </div>
     </section>
 
     <section id="limits">
       <h2>What Scry reads</h2>
-      <p>Scry reads your scripts, every package shipped as source, and the common Unity and .NET APIs. Anything it does not understand counts as unrestricted: Scry can miss a fact, but it never claims a restriction your code does not make. To describe code Scry cannot read, such as a precompiled plugin, write a <a href="Declaration%20Files.html">declaration file</a>. To turn off an inference that does not fit your project, refer to <a href="Adapt%20Scry%20to%20Your%20Project.html">Adapt Scry to your project</a>.</p>
+      <p>Scry reads your scripts, every package shipped as source, and the common Unity and .NET APIs. Anything it doesn't understand counts as unrestricted: Scry can miss a fact, but it never claims a restriction your code doesn't make.</p>
+      <p>To describe code Scry can't read, such as a precompiled plugin, write a <a href="Declaration%20Files.html">declaration file</a>. To turn off an inference that doesn't fit your project, refer to <a href="Adapt%20Scry%20to%20Your%20Project.html">Adapt Scry to your project</a>.</p>
     </section>
 
     <section id="first-analysis">
       <h2>The first analysis</h2>
-      <p>The first analysis runs right after you install Scry, shown as <strong>Scry Analysis</strong> in Unity's status bar. Until it finishes, fields show Unity's plain controls and every method asks before it runs.</p>
+      <p>The first analysis runs right after you install Scry. While it runs, Unity's status bar shows <strong>Scry Analysis</strong>, fields show Unity's plain controls, and every method asks before it runs.</p>
       <div class="img-block">
         <img src="../img/analysis-status" alt="Unity's status bar showing Scry Analysis while the first analysis runs."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -98,7 +215,7 @@
     <div class="resources">
       <h2>Additional resources</h2>
       <ul>
-        <li><a href="Use%20the%20Inspector.html">Use the Inspector</a></li>
+        <li><a href="Fields.html">Fields</a></li>
         <li><a href="Scry%20Panels%20and%20Answers.html">Scry panels and answers</a></li>
         <li><a href="Declaration%20Files.html">Declaration files</a></li>
       </ul>
@@ -115,7 +232,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.1.0</div>
+    <div class="doc-footer">Scry v1.2.0</div>
   </main>
 </div>
 </body>

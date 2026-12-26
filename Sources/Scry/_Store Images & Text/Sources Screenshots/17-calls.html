@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Call methods, coroutines, async and events</h1>
+</div>
+<div class="stage vision"><div class="code"><pre class="cs">public void Flash(«int times»)</pre></div><div class="beam"></div><img class="shot" src="Captures/call-parameters.png" style="width:740px" alt="Flash with its Times field beside the button"><div class="code"><pre class="cs">public IEnumerator «Sweep()»</pre></div><div class="beam"></div><img class="shot" src="Captures/call-coroutine.png" style="width:740px" alt="Sweep running: click again to stop"><div class="code"><pre class="cs">public async Task Dim(«CancellationToken token»)</pre></div><div class="beam"></div><img class="shot" src="Captures/call-async.png" style="width:740px" alt="Dim running, its token passed in by Scry"><div class="code"><pre class="cs">public event Action&lt;string&gt; «ShipSpotted»;</pre></div><div class="beam"></div><img class="shot" src="Captures/call-event.png" style="width:740px" alt="Ship Spotted ( string ) += [ Greet, Honk ], then 2, the count of its listeners"><div class="ball"><div class="halo"></div><div class="orb"></div></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

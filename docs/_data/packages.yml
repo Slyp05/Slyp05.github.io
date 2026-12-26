@@ -3,6 +3,9 @@
 # Drives the home page grid (index.markdown) and the "Assets" nav dropdown
 # (_includes/header.html). Adding a package means adding one entry here.
 #
+# Order: every list of packages (home, nav, contact form) follows the order of this file,
+# best seller first, paid packages before free ones. Move an entry to move the package.
+#
 # Fields:
 #   title     Display name. Must match the `title:` in the package's own .md page.
 #   url       Must match the `permalink:` in the package's own .md page.
@@ -15,40 +18,11 @@
 #   icon      160x160 square icon, shown when cards stack on narrow screens.
 #   released     false lists the package under "In Review" on the home page and in the
 #                nav, after the released ones, in the order of this file.
-#   released_on  Date of the first store release (YYYY-MM-DD). Every list of packages
-#                (home, nav, contact form) sorts by it, newest first, so the order in
-#                this file does not matter. Set it when flipping `released` to true.
 #
-# Releasing a package: flip `released` to true, set `released_on` and `meta`, and set
+# Releasing a package: flip `released` to true, set `meta`, and set
 # `software.store_url` in the package's .md page (its store button switches to the link).
 
-- title: Understudy
-  released_on: 2026-12-02
-  url: /understudy/
-  released: true
-  free: false
-  meta: Released December 2026
-  card: /assets/images/understudy-card.jpg
-  icon: /assets/images/US.png
-  blurb: >-
-    Stop rearchitecting your game to test it. Stub Time.deltaTime, Random, physics, singletons
-    and constructors in your unit tests, with no interfaces or wrappers, and catch tests that
-    leak real state.
-
-- title: Concordance
-  released_on: 2026-11-30
-  url: /concordance/
-  released: true
-  free: false
-  meta: Updated December 2026
-  card: /assets/images/concordance-card.jpg
-  icon: /assets/images/CO.png
-  blurb: >-
-    Coordinate every script that writes the same value: changes combine instead of
-    overwriting, any field or property becomes a change event, and every write is tracked.
-
 - title: Scry
-  released_on: 2026-11-30
   url: /scry/
   released: true
   free: false
@@ -60,7 +34,6 @@
     right control, buttons you can undo, and no attributes or custom editors to write.
 
 - title: CloneBuster
-  released_on: 2026-11-16
   url: /clonebuster/
   released: true
   free: false
@@ -73,7 +46,6 @@
     your game.
 
 - title: Selvage
-  released_on: 2026-11-16
   url: /selvage/
   released: true
   free: false
@@ -84,21 +56,41 @@
     Dependency injection designed around how Unity works. Selvage gives your scripts what
     they need from your scenes, assets and code, and checks every dependency before Play.
 
-- title: Settings Kit
-  released_on: 2026-10-14
-  url: /settings-kit/
+- title: Infinite Value
+  url: /infinite-value/
   released: true
-  free: true
-  meta: Released October 2026
-  card: /assets/images/settings-kit-card.jpg
-  icon: /assets/images/SK.png
+  free: false
+  meta: Updated October 2026
+  card: /assets/images/infinite-value-card.jpg
+  icon: /assets/images/IV.png
   blurb: >-
-    Add your own pages to Project Settings and Preferences from a small class, and read
-    their values anywhere, in the editor or in a build. No editor code, nothing under
-    Resources/.
+    Numbers of any size and precision in Unity. Behaves like a primitive type, works in
+    real-time, and is fully configurable. Perfect for incremental games, RPGs, and monetary systems.
+
+- title: Understudy
+  url: /understudy/
+  released: true
+  free: false
+  meta: Released December 2026
+  card: /assets/images/understudy-card.jpg
+  icon: /assets/images/US.png
+  blurb: >-
+    Stop rearchitecting your game to test it. Stub Time.deltaTime, Random, physics, singletons
+    and constructors in your unit tests, with no interfaces or wrappers, and catch tests that
+    leak real state.
+
+- title: Concordance
+  url: /concordance/
+  released: true
+  free: false
+  meta: Updated December 2026
+  card: /assets/images/concordance-card.jpg
+  icon: /assets/images/CO.png
+  blurb: >-
+    Coordinate every script that writes the same value: changes combine instead of
+    overwriting, any field or property becomes a change event, and every write is tracked.
 
 - title: Persistent Asset
-  released_on: 2026-08-12
   url: /persistent-asset/
   released: true
   free: false
@@ -110,8 +102,19 @@
     objects, save slots, cloud and Steam sync, AES-256 encryption and crash-safe writes,
     all from the inspector.
 
+- title: Settings Kit
+  url: /settings-kit/
+  released: true
+  free: true
+  meta: Released October 2026
+  card: /assets/images/settings-kit-card.jpg
+  icon: /assets/images/SK.png
+  blurb: >-
+    Add your own pages to Project Settings and Preferences from a small class, and read
+    their values anywhere, in the editor or in a build. No editor code, nothing under
+    Resources/.
+
 - title: Generic Arithmetic
-  released_on: 2023-10-23
   url: /generic-arithmetic/
   released: true
   free: true
@@ -123,7 +126,6 @@
     no setup required; supports source generation for AOT-safe custom types.
 
 - title: Auto Singleton
-  released_on: 2023-10-19
   url: /auto-singleton/
   released: true
   free: true
@@ -133,15 +135,3 @@
   blurb: >-
     Add <code>[Singleton]</code> to any class and the asset handles everything: asset
     generation, cleanup, polymorphic access, and inspector integration.
-
-- title: Infinite Value
-  released_on: 2021-05-06
-  url: /infinite-value/
-  released: true
-  free: false
-  meta: Updated October 2026
-  card: /assets/images/infinite-value-card.jpg
-  icon: /assets/images/IV.png
-  blurb: >-
-    Numbers of any size and precision in Unity. Behaves like a primitive type, works in
-    real-time, and is fully configurable. Perfect for incremental games, RPGs, and monetary systems.

@@ -54,7 +54,10 @@
     ] },
     { file: "pages/How Scry Works.html", title: "How Scry works", sections: [
       ["values", "Values"],
-      ["code", "Properties, methods and events"],
+      ["scry-panel", "The Scry panel"],
+      ["code", "How Scry runs your code"],
+      ["serialized-values", "Serialized values"],
+      ["one-row", "One row for several members"],
       ["limits", "What Scry reads"],
       ["first-analysis", "The first analysis"]
     ] },
@@ -62,10 +65,7 @@
       ["read-only", "Read-only members"],
       ["search", "Search members"],
       ["sort", "Sort members by kind"],
-      ["build", "Build, clear and reset values"],
-      ["fold", "Fold and open values"],
-      ["preview", "Preview code before it runs"],
-      ["several", "Select several objects"]
+      ["several", "Multi-object editing"]
     ] },
     { file: "pages/Scry Panels and Answers.html", title: "Scry panels and answers", sections: [
       ["scry-button", "The Scry button"],
@@ -77,9 +77,42 @@
       ["attributes", "Inspector attributes"],
       ["unity-components", "Unity's components"],
       ["data", "Your data"],
-      ["one-row", "One row for several members"],
       ["builds", "Builds"],
       ["performance", "Performance"]
+    ] },
+    { file: "pages/Troubleshooting.html", title: "Troubleshooting", sections: [
+      ["asks", "Every method asks before it runs"],
+      ["unity-inspector", "A component does not show Scry's Inspector"],
+      ["missing", "A member is missing or read-only"],
+      ["resets", "A value resets when scripts recompile"],
+      ["wrong", "A limit, a dropdown or a warning is wrong"]
+    ] },
+    { group: "Controls", file: "pages/Fields.html", title: "Fields", sections: [
+      ["why", "Why Scry has its own controls"],
+      ["numbers", "Numbers"],
+      ["units", "Units"],
+      ["dropdowns", "Dropdowns and masks"],
+      ["reset", "Reset a field"]
+    ] },
+    { file: "pages/Objects.html", title: "Objects", sections: [
+      ["type-picker", "Create, change or clear a value"],
+      ["folds", "Folds and recaps"],
+      ["unity-objects", "Unity objects"]
+    ] },
+    { file: "pages/Collections.html", title: "Collections", sections: [
+      ["edit", "Edit a collection"],
+      ["dictionaries", "Dictionaries and sets"],
+      ["grids", "Grids"],
+      ["slices", "Arrays of three dimensions or more"]
+    ] },
+    { file: "pages/Properties Methods and Events.html", title: "Properties, methods and events", sections: [
+      ["properties", "Properties"],
+      ["methods", "Methods"],
+      ["results", "Results"],
+      ["coroutines", "Coroutines and asynchronous methods"],
+      ["events", "Events"],
+      ["indexers", "Indexers"],
+      ["preview", "Preview code before it runs"]
     ] },
     { group: "Advanced", file: "pages/Adapt Scry to Your Project.html", title: "Adapt Scry to your project", sections: [
       ["when", "When to adapt Scry"],
@@ -97,7 +130,8 @@
       ["scry-button", "Scry button"],
       ["scry-panel", "Scry panel"],
       ["component", "Component header"],
-      ["comments", "Doc comments"]
+      ["comments", "Doc comments"],
+      ["gestures", "Gestures and keys"]
     ] },
     { file: "pages/Settings Reference.html", title: "Settings reference", sections: [
       ["preferences", "Preferences"],

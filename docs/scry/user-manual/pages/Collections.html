@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Edit lists, dictionaries, sets and arrays of any number of dimensions." />
+  <title>Scry - Collections</title>
+  <link rel="stylesheet" href="/assets/css/scry.css" />
+  <link rel="stylesheet" href="/assets/css/doc-dark.css" />
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/doc-nav.js" defer></script>
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon-96x96.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="shortcut icon" href="/assets/images/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+  <script data-goatcounter="https://justetools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="layout">
+
+  <script src="../shared/nav.js"></script>
+  <noscript><nav><div class="nav-title">Scry</div><a href="../index.html">User Manual</a></nav></noscript>
+
+  <main id="content">
+    <div class="page-header">
+      <h1>Collections</h1>
+      <div class="sub">Edit lists, dictionaries, sets and arrays of any number of dimensions.</div>
+      <div class="guide-index">
+        <a href="#edit">Edit a collection</a>
+        <a href="#dictionaries">Dictionaries and sets</a>
+        <a href="#grids">Grids</a>
+        <a href="#slices">Arrays of three dimensions or more</a>
+      </div>
+    </div>
+
+    <section id="edit">
+      <h2>Edit a collection</h2>
+      <p>Besides lists and arrays of one dimension, Scry edits arrays of several dimensions, dictionaries, sets, queues, stacks and linked lists, and your own types that implement <code>IList&lt;T&gt;</code>, <code>ICollection&lt;T&gt;</code> or <code>IDictionary</code>. The front of a queue and the top of a stack come first.</p>
+      <div class="img-block">
+        <img src="../img/collections.png" alt="Two open collections: Orders, a queue whose lines have a drag handle, and Unlocked, a set whose lines have none."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/collections</strong><br/>Two open collections: Orders, a queue whose lines have a drag handle, and Unlocked, a set whose lines have none.</span>
+        </div>
+      </div>
+      <p>In every collection you can edit, you can select several lines and act on all of them. A line is an element of a list, an entry of a dictionary, or a row or a column of a 2D array.</p>
+      <div class="img-block">
+        <img src="../img/collection-selection.png" alt="A list of four strings, Forest, Desert, Cave and Harbor, with Desert and Cave selected: outlined in blue together, and the + and - buttons under the list in the same blue."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/collection-selection</strong><br/>A list of four strings, Forest, Desert, Cave and Harbor, with Desert and Cave selected: outlined in blue together, and the + and - buttons under the list in the same blue.</span>
+        </div>
+      </div>
+      <p>In a list, an array or a linked list, <strong>+</strong> adds a line right after the selection.</p>
+      <p>On macOS, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>.</p>
+      <div class="table-scroll"><table class="cmp keys">
+        <tr><th>Shortcut</th><th>Result</th></tr>
+        <tr><td><kbd>Ctrl</kbd> + click a line</td><td>Adds the line to the selection, or removes it.</td></tr>
+        <tr><td><kbd>Shift</kbd> + click a line</td><td>Selects every line from the last one clicked.</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Deletes the selected lines.</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Duplicates the selected lines, in an array, a list, a linked list or a dictionary.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="dictionaries">
+      <h2>Dictionaries and sets</h2>
+      <p>For an enum or a <code>bool</code> key, <strong>+</strong> lists the keys that are left. When your code names the keys it reads, each key is a dropdown of them. Sets work the same way.</p>
+      <div class="img-block">
+        <img src="../img/unused-keys.png" alt="A dictionary whose keys are an enum, holding Fire and Water, with the menu of its + button open on the two keys left, Ice and Poison."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/unused-keys</strong><br/>A dictionary whose keys are an enum, holding Fire and Water, with the menu of its + button open on the two keys left, Ice and Poison.</span>
+        </div>
+      </div>
+      <div class="note warning"><strong>Warning:</strong> If you give an entry a key that's already taken, the entry stays in the Inspector with a warning, but it isn't in the dictionary. It goes back in when no other entry has its key.</div>
+      <div class="img-block">
+        <img src="../img/dictionary.png" alt="A dictionary with Key and Value columns and three entries: Sword, its value folded open under it to Damage and Weight, Bow, and a second Sword with a warning icon beside its key. Under them, a warning counts one duplicate key."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/dictionary</strong><br/>A dictionary with Key and Value columns and three entries: Sword, its value folded open under it to Damage and Weight, Bow, and a second Sword with a warning icon beside its key. Under them, a warning counts one duplicate key.</span>
+        </div>
+      </div>
+      <p>A set refuses a value it already holds: your edit isn't applied, and the Console shows a warning.</p>
+      <p>A duplicated entry gets a key the dictionary doesn't hold yet.</p>
+      <p>Select a column's title to sort the entries shown. The dictionary itself doesn't change.</p>
+    </section>
+
+    <section id="grids">
+      <h2>Grids</h2>
+      <p>A 2D array shows as a grid.</p>
+      <div class="img-block">
+        <img src="../img/grid.png" alt="A 3 by 4 grid of numbers: [↓,→] in its corner, column 1 selected and outlined in blue from its header down, and column 2 twice as wide as the others."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/grid</strong><br/>A 3 by 4 grid of numbers: [↓,→] in its corner, column 1 selected and outlined in blue from its header down, and column 2 twice as wide as the others.</span>
+        </div>
+      </div>
+      <p>Click a row's index or a column's header to select it.</p>
+      <p><strong>+</strong> adds a row, or a column while one is selected.</p>
+      <p>To resize the array, edit the length of each dimension at the end of its line.</p>
+      <p>The corner shows the direction of each index: <code>[↓,→]</code>. To swap the rows and columns of every grid, use <strong>Swap Grid Axes</strong> in the <a href="Settings%20Reference.html#preferences">preferences</a>.</p>
+      <p>When your code names the indices, such as <code>x</code> and <code>y</code>, the grid's corner shows the names. When an index is an enum in your code, the rows or columns show its members.</p>
+      <div class="img-block">
+        <img src="../img/grid-names.png" alt="A grid with [Bed↓,Season→] in its corner and the members of an enum, Spring, Summer and Autumn, as its column headers."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/grid-names</strong><br/>A grid with [Bed↓,Season→] in its corner and the members of an enum, Spring, Summer and Autumn, as its column headers.</span>
+        </div>
+      </div>
+      <div class="table-scroll"><table class="cmp keys">
+        <tr><th>Shortcut</th><th>Result</th></tr>
+        <tr><td>Click the grid's corner</td><td>Swaps the rows and columns.</td></tr>
+        <tr><td><kbd>Alt</kbd> + drag the edge of a column's header</td><td>Gives every column that width.</td></tr>
+        <tr><td><kbd>Shift</kbd> + mouse wheel</td><td>Scrolls sideways.</td></tr>
+        <tr><td>Right-click a row's index or a column's header</td><td>Inserts, duplicates or deletes a line.</td></tr>
+      </table></div>
+      <div class="img-block">
+        <img src="../img/grid-menu.png" alt="The right-click menu of a grid's column header: Insert Column Left, Insert Column Right, Duplicate Column and Delete Column."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/grid-menu</strong><br/>The right-click menu of a grid's column header: Insert Column Left, Insert Column Right, Duplicate Column and Delete Column.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="slices">
+      <h2>Arrays of three dimensions or more</h2>
+      <p>A 3D array shows as a list of slices, one for each value of its first index. Each slice opens to a grid of the other two. With more dimensions, slices hold slices, down to a grid.</p>
+      <div class="img-block">
+        <img src="../img/slices.png" alt="An array of 2 by 3 by 4: the Rows and Columns dropdowns on Dimension 2 and Dimension 3, then slice 0 open to its grid and slice 1 closed."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/slices</strong><br/>An array of 2 by 3 by 4: the Rows and Columns dropdowns on Dimension 2 and Dimension 3, then slice 0 open to its grid and slice 1 closed.</span>
+        </div>
+      </div>
+      <p>To choose the two indices the grids show, use <strong>Rows</strong> and <strong>Columns</strong> above the slices. For an array your code reads as <code>map[x, y, layer]</code>, set them to <strong>X</strong> and <strong>Y</strong> to get one slice per layer.</p>
+      <p>Click a slice to select it, or right-click it to insert, duplicate or delete one.</p>
+      <div class="note warning"><strong>Warning:</strong> Adding or deleting a line in one slice adds or deletes it in every slice.</div>
+    </section>
+
+    <div class="resources">
+      <h2>Additional resources</h2>
+      <ul>
+        <li><a href="Inspector%20Reference.html#gestures">Gestures and keys</a></li>
+        <li><a href="How%20Scry%20Works.html#serialized-values">Serialized values</a></li>
+      </ul>
+    </div>
+
+    <div class="pager">
+      <a class="prev" href="../pages/Objects.html">
+        <div class="dir">Back</div>
+        <div class="pg-title">Objects</div>
+      </a>
+      <a class="next" href="../pages/Properties%20Methods%20and%20Events.html">
+        <div class="dir">Next</div>
+        <div class="pg-title">Properties, methods and events</div>
+      </a>
+    </div>
+
+    <div class="doc-footer">Scry v1.2.0</div>
+  </main>
+</div>
+</body>
+</html>

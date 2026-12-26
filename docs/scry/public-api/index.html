@@ -31,6 +31,10 @@
     <a href="#Scry.Style"><span class="badge badge-class">abstract</span>Style</a>
     <a class="indent" href="#Scry.Style.Scry"><span class="badge badge-class">attr</span>Scry</a>
     <a class="indent" href="#Scry.Style.Unity"><span class="badge badge-class">attr</span>Unity</a>
+    <a href="#Scry.TypePicker"><span class="badge badge-class">abstract</span>TypePicker</a>
+    <a class="indent" href="#Scry.TypePicker.Off"><span class="badge badge-class">attr</span>Off</a>
+    <a class="indent" href="#Scry.TypePicker.OnHover"><span class="badge badge-class">attr</span>OnHover</a>
+    <a class="indent" href="#Scry.TypePicker.Always"><span class="badge badge-class">attr</span>Always</a>
     <a href="#Scry.Visibility"><span class="badge badge-class">abstract</span>Visibility</a>
     <a class="indent" href="#Scry.Visibility.Shown"><span class="badge badge-class">attr</span>Shown</a>
     <a class="indent" href="#Scry.Visibility.ReadOnly"><span class="badge badge-class">attr</span>ReadOnly</a>
@@ -69,7 +73,7 @@
         <span class="badge badge-class">abstract attr</span>
         <span class="ns">Scry : AnswerAttribute</span>
       </div>
-      <p class="type-desc">Sets how a type's members are laid out in Scry's Inspector, wherever they show: a component's or an asset's Inspector, or a value of the type folded open. On: classes and structs. Write one of its values. Two values on one member or type are an error on its row, and <code>[Scry.Layout.AsWritten]</code> holds.</p>
+      <p class="type-desc">Sets how a type's members are laid out in Scry's Inspector, wherever they show: a component's or an asset's Inspector, or a value of the type folded open. On: classes and structs. Write one of its values. Two values on one member or type are a warning on its row, and <code>[Scry.Layout.AsWritten]</code> holds.</p>
       <div class="subtype" id="Scry.Layout.AsWritten">
         <div class="type-header">
           <h4>Layout.AsWrittenAttribute</h4>
@@ -93,7 +97,7 @@
         <span class="badge badge-class">abstract attr</span>
         <span class="ns">Scry : AnswerAttribute</span>
       </div>
-      <p class="type-desc">Sets the style of a serialized field. On a MonoBehaviour or ScriptableObject type, sets the style of its whole Inspector: Unity style shows Unity's own default inspector. On any other type, sets the style of every serialized field it declares, short of a field's own attribute or answer unless the type's is forced. On: fields, classes and structs. Write one of its values. Two values on one member or type are an error on its row, and <code>[Scry.Style.Unity]</code> holds.</p>
+      <p class="type-desc">Sets the style of a serialized field. On a MonoBehaviour or ScriptableObject type, sets the style of its whole Inspector: Unity style shows the type's own editor, or Unity's default Inspector when it has none. On any other type, sets the style of every serialized field it declares, short of a field's own attribute or answer unless the type's is forced. On: fields, classes and structs. Write one of its values. Two values on one member or type are a warning on its row, and <code>[Scry.Style.Unity]</code> holds.</p>
       <div class="subtype" id="Scry.Style.Scry">
         <div class="type-header">
           <h4>Style.ScryAttribute</h4>
@@ -111,13 +115,45 @@
         <p class="type-desc">Unity's own drawing, with the user's drawers and attributes. Written <code>[Scry.Style.Unity]</code>.</p>
       </div>
     </div>
+    <div class="type-section" id="Scry.TypePicker">
+      <div class="type-header">
+        <h3>TypePicker</h3>
+        <span class="badge badge-class">abstract attr</span>
+        <span class="ns">Scry : AnswerAttribute</span>
+      </div>
+      <p class="type-desc">Sets when a value shows its type picker at the end of its name, the control that creates the value, changes its type or clears it. On a member, for its own value and for every value its fold opens; on a class or struct, for every member it declares, short of a member's own attribute or answer unless the type's is forced. On: fields, properties, classes and structs. Write one of its values. Two values on one member or type are a warning on its row, and <code>[Scry.TypePicker.Off]</code> holds.</p>
+      <div class="subtype" id="Scry.TypePicker.Off">
+        <div class="type-header">
+          <h4>TypePicker.OffAttribute</h4>
+          <span class="badge badge-class">sealed attr</span>
+          <span class="ns">: TypePicker</span>
+        </div>
+        <p class="type-desc">Hidden. A right-click on the value still sets it to None, creates it or changes its type. Written <code>[Scry.TypePicker.Off]</code>.</p>
+      </div>
+      <div class="subtype" id="Scry.TypePicker.OnHover">
+        <div class="type-header">
+          <h4>TypePicker.OnHoverAttribute</h4>
+          <span class="badge badge-class">sealed attr</span>
+          <span class="ns">: TypePicker</span>
+        </div>
+        <p class="type-desc">Shown while the pointer is on the value's line, at once or after the tooltip delay as each user's preferences say. Written <code>[Scry.TypePicker.OnHover]</code>.</p>
+      </div>
+      <div class="subtype" id="Scry.TypePicker.Always">
+        <div class="type-header">
+          <h4>TypePicker.AlwaysAttribute</h4>
+          <span class="badge badge-class">sealed attr</span>
+          <span class="ns">: TypePicker</span>
+        </div>
+        <p class="type-desc">Shown at all times. Written <code>[Scry.TypePicker.Always]</code>.</p>
+      </div>
+    </div>
     <div class="type-section" id="Scry.Visibility">
       <div class="type-header">
         <h3>Visibility</h3>
         <span class="badge badge-class">abstract attr</span>
         <span class="ns">Scry : AnswerAttribute</span>
       </div>
-      <p class="type-desc">Sets whether a member shows in Scry's Inspector, and whether Scry may change anything through it. Without it, what code outside the type cannot use is read-only: a non-public field Unity does not serialize, a property whose getter or setter is not public, a non-public method or event. A serialized field is editable whatever its access. On: fields, properties, methods and events. Write one of its values. Two values on one member are an error on its row, and the first of Hidden, ReadOnly, Shown holds.</p>
+      <p class="type-desc">Sets whether a member shows in Scry's Inspector, and whether Scry may change anything through it. Without it, what code outside the type cannot use is read-only: a non-public field Unity does not serialize, a property whose getter or setter is not public, a non-public method or event. A serialized field is editable whatever its access. On: fields, properties, methods and events. Write one of its values. Two values on one member are a warning on its row, and the first of Hidden, ReadOnly, Shown holds.</p>
       <div class="subtype" id="Scry.Visibility.Shown">
         <div class="type-header">
           <h4>Visibility.ShownAttribute</h4>
@@ -132,7 +168,7 @@
           <span class="badge badge-class">sealed attr</span>
           <span class="ns">: Visibility</span>
         </div>
-        <p class="type-desc">Shown, not editable: its setter is never called, and a method runs or an event is raised only when Scry proves it changes nothing. Written <code>[Scry.Visibility.ReadOnly]</code>.</p>
+        <p class="type-desc">Shown, not editable: its setter is never called, and a method runs or an event is raised only when Scry proves it has no side effects. Written <code>[Scry.Visibility.ReadOnly]</code>.</p>
       </div>
       <div class="subtype" id="Scry.Visibility.Hidden">
         <div class="type-header">
@@ -140,7 +176,7 @@
           <span class="badge badge-class">sealed attr</span>
           <span class="ns">: Visibility</span>
         </div>
-        <p class="type-desc">Left out of the inspector. The search still finds it, faded. Written <code>[Scry.Visibility.Hidden]</code>.</p>
+        <p class="type-desc">Left out of the Inspector. The search still finds it, striped. Written <code>[Scry.Visibility.Hidden]</code>.</p>
       </div>
     </div>
     <div class="type-section" id="EffectIntendedAttribute">
@@ -157,7 +193,7 @@
         <span class="badge badge-class">sealed attr</span>
         <span class="ns">Scry : AnswerAttribute</span>
       </div>
-      <p class="type-desc">Turns off live updates for a getter, setter or method: a getter or a method shows its value on request, a setter applies on release or Enter. On: properties and methods. Written <code>[Scry.NotLive]</code>.</p>
+      <p class="type-desc">Turns off live updates for a getter, setter or method: a getter or a method shows its value on request, a setter applies on release or <kbd>Enter</kbd>. On: properties and methods. Written <code>[Scry.NotLive]</code>.</p>
     </div>
 
     <h2 class="api-group">Choice providers</h2>
@@ -192,7 +228,7 @@
       </div>
     </div>
 
-    <div class="doc-footer">Scry v1.1.0</div>
+    <div class="doc-footer">Scry v1.2.0</div>
   </main>
 </div>
 </body>

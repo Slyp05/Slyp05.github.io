@@ -37,8 +37,8 @@
 
     <section id="files">
       <h2>Write a declaration file</h2>
-      <p>Code Scry cannot read, such as a precompiled DLL, adds nothing to what Scry knows: a method calling it asks before it runs, and the values passed to it get no minimum, maximum or dropdown. A declaration file states facts about such code. Each entry, a key line naming a method and the facts below it, is a declaration.</p>
-      <p>To create one, go to <strong>Assets</strong> &gt; <strong>Create</strong> &gt; <strong>Scry</strong> &gt; <strong>Declaration File</strong>, then edit it in your code editor. Select it to see its problems in the Inspector: a key that matches nothing, and a <code>$name</code> the method has no parameter of. A package can ship one; without Scry, it does nothing.</p>
+      <p>Code Scry can't read, such as a precompiled DLL, adds nothing to what Scry knows: a method calling it asks before it runs, and the values passed to it get no limits, units or checks. A declaration file states facts about such code. Each entry, a key line and the facts below it, is a declaration.</p>
+      <p>To create one, go to <strong>Assets</strong> &gt; <strong>Create</strong> &gt; <strong>Scry</strong> &gt; <strong>Declaration File</strong>, then edit it in your code editor. Select it to see its problems in the Inspector: a line Scry can't read, a key that matches nothing, and a name the method or its type doesn't have. A package can ship one; without Scry, it does nothing.</p>
       <div class="img-block">
         <img src="../img/declaration-problems.png" alt="A declaration file's Inspector, listing a key that matches nothing."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -60,8 +60,8 @@ method MyPlugin.Audio.Play(string, float)
       <h2>Keys</h2>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Key</th><th>Applies to</th></tr>
-        <tr><td><code>method Type.Name(params)</code></td><td>One overload, or every overload without the parameters.</td></tr>
-        <tr><td><code>get Type.Name</code>, <code>set Type.Name</code></td><td>A property's getter or setter.</td></tr>
+        <tr><td><code>method Type.Name(params)</code></td><td>One overload, or every overload without the parameters. <code>ctor</code> names a constructor: <code>method Type.ctor(int)</code>.</td></tr>
+        <tr><td><code>get Type.Name</code>, <code>set Type.Name</code></td><td>A property's getter or setter. <code>Item</code> names an indexer, every overload.</td></tr>
         <tr><td><code>type Type</code></td><td>Every member of the type without a declaration of its own.</td></tr>
         <tr><td><code>attribute Type</code></td><td>Fields marked with the attribute.</td></tr>
         <tr><td><code>override Type.Name</code></td><td>Every override of a method.</td></tr>
@@ -70,37 +70,86 @@ method MyPlugin.Audio.Play(string, float)
 
     <section id="facts">
       <h2>Facts</h2>
+      <p>A range is <code>[lo, hi]</code>, with <code>(</code> or <code>)</code> on an end the range excludes. Each end is a number, <code>inf</code> or <code>-inf</code>, a parameter <code>$p</code>, or a count: <code>$this.Count</code> for the object the method is called on, <code>$p.Count</code> for a parameter, the length of a string included.</p>
+      <h3>Effects</h3>
+      <p>What a call changes, and how Scry treats the member.</p>
+      <pre><code>method MyPlugin.Leaderboard.Submit(int)
+    effect irreversible "sends the score to the server"</code></pre>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Fact</th><th>Description</th></tr>
-        <tr><td><code>effect pure</code></td><td>The method changes nothing, so it runs freely.</td></tr>
-        <tr><td><code>effect undoable</code></td><td>The method changes only the object it is called on, so it runs as one undo step.</td></tr>
-        <tr><td><code>effect irreversible "message"</code></td><td>The method does something Scry cannot undo, so it asks before it runs, naming the effect with the message.</td></tr>
-        <tr><td><code>effect calledbyname</code></td><td>Something calls the method by name, as Unity calls <code>Update</code>, so Scry does not show it.</td></tr>
-        <tr><td><code>notlive</code></td><td>Scry does not read the method again at every refresh, because each call logs or returns something new.</td></tr>
+        <tr><td><code>effect pure</code></td><td>The method has no side effects, so it runs freely.</td></tr>
+        <tr><td><code>effect undoable</code></td><td>The method changes only the object it is called on, or, for a static method, what it is given, so it runs as one undo step.</td></tr>
+        <tr><td><code>effect irreversible "message"</code></td><td>The method does something Scry can't undo, so it asks before it runs, naming the effect with the message.</td></tr>
+        <tr><td><code>effect calledbyname</code></td><td>Something calls the method by name, as Unity calls <code>Update</code>, so Scry doesn't show it.</td></tr>
+        <tr><td><code>notlive</code></td><td>Scry doesn't read the method again at every refresh, because each call logs or returns something new.</td></tr>
         <tr><td><code>messages</code></td><td>The call can run <code>OnEnable</code> and <code>OnDisable</code>.</td></tr>
         <tr><td><code>lifecycle assigned-before-awake</code></td><td>Fields marked with this attribute are set before <code>Awake</code>, as an injection framework sets them, so Scry never flags them as missing.</td></tr>
+        <tr><td><code>coveredby name name</code></td><td>Under a <code>get</code> or <code>set</code> key: the rows of these fields or properties of the same type show what the member reads and writes, so its row is hidden by default and its Scry panel names them.</td></tr>
+      </table></div>
+      <h3>Results</h3>
+      <p>What a method, or a getter under a <code>get</code> key, returns.</p>
+      <pre><code>method MyPlugin.Curves.Ease(float)
+    returns clamp $0 [0, 1]
+    effect pure</code></pre>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Fact</th><th>Description</th></tr>
         <tr><td><code>returns range [lo, hi]</code>, <code>returns magnitude [lo, hi]</code></td><td>The result, or its length, is within the range.</td></tr>
         <tr><td><code>returns clamp $p [lo, hi]</code>, <code>returns wrap $p [lo, hi)</code></td><td>The result is the parameter, clamped or wrapped.</td></tr>
         <tr><td><code>returns min $a $b</code>, <code>max $a $b</code>, <code>oneof $a $b</code>, <code>copy $p</code></td><td>The result is one of the parameters.</td></tr>
         <tr><td><code>returns floor $p</code></td><td>The result is the parameter rounded down.</td></tr>
         <tr><td><code>returns excludes value</code></td><td>The result is never the value.</td></tr>
-        <tr><td><code>returns unit name</code>, <code>param $p unit name</code></td><td>The unit of the result or of the parameter, in plural words joined with <code>per</code> and <code>squared</code>, as <code>meters per second squared</code>, or <code>none</code> for a number with no unit. <code>seconds</code>, <code>degrees</code>, <code>radians</code>, <code>meters</code> and <code>kilograms</code> show as their symbols, <code>kilograms meters per second squared</code> as N, <code>kilograms meters per second</code> as N·s, <code>frames per second</code> as fps, and any other word as itself. Units the code combines compose from it.</td></tr>
-        <tr><td><code>param $p unit $q</code>, <code>$q per second</code>, <code>returns unit $q</code></td><td>The unit of another parameter, or that unit per second.</td></tr>
-        <tr><td><code>returns unit $this</code>, <code>$this squared</code></td><td>The unit of the object the method is called on, or its square, as a vector's <code>magnitude</code> and <code>sqrMagnitude</code>.</td></tr>
-        <tr><td><code>param $p unit name when $q Member</code></td><td>The unit applies only while the argument <code>$q</code> is that enum member, as <code>AddForce</code>'s unit depends on its <code>ForceMode</code>. An argument left out counts as its default value.</td></tr>
-        <tr><td><code>except Type</code></td><td>The declaration's units do not apply when the object the method is called on is that type, or derives from it.</td></tr>
+      </table></div>
+      <h3>Parameters</h3>
+      <p>What a call accepts. In a <code>set</code> key, <code>$0</code> is the value assigned.</p>
+      <pre><code>method MyPlugin.Audio.FadeIn(string, float)
+    param $0 nonempty
+    param $1 requires (0, inf]
+    param $1 fails</code></pre>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Fact</th><th>Description</th></tr>
         <tr><td><code>param $p rejects value</code>, <code>requires [lo, hi]</code>, <code>nonempty</code></td><td>Values the call rejects: Scry warns on them. <code>nonempty</code> asks a string for a character and a collection for an element.</td></tr>
         <tr><td><code>param $p clamped [lo, hi]</code>, <code>wrapped period</code></td><td>Values the call clamps or wraps around: Scry shows the limits at the ends of the field instead of warning.</td></tr>
         <tr><td><code>param $p fails</code></td><td>A rejected value makes the call throw or log an error, so Scry shows an error instead of a warning.</td></tr>
-        <tr><td><code>param $p choices provider</code></td><td>The parameter takes one of the values a choice provider lists, shown as a dropdown.</td></tr>
+        <tr><td><code>param $p choices provider</code></td><td>The parameter takes one of the values a <a href="#providers">choice provider</a> lists: Scry flags any other.</td></tr>
         <tr><td><code>param $p samples</code></td><td>The parameter is where the call samples the object it is called on, as <code>AnimationCurve.Evaluate</code>'s time: the values passed to it make up the curve's evaluated range.</td></tr>
       </table></div>
-      <p>A range is <code>[lo, hi]</code>, with <code>(</code> or <code>)</code> on an end the range excludes. Each end is a number, <code>inf</code> or <code>-inf</code>, a parameter <code>$p</code>, or a count: <code>$this.Count</code> for the object the method is called on, <code>$p.Count</code> for a parameter, the length of a string included.</p>
+      <h3>Units</h3>
+      <p>Write a unit in plural words, joined with <code>per</code> and <code>squared</code>, or <code>none</code> for a number with no unit. Scry combines them as your code does.</p>
+      <pre><code>method MyPlugin.Vehicle.SetSpeed(float)
+    param $0 unit meters per second
+method MyPlugin.Vehicle.Push(float, MyPlugin.PushMode)
+    param $0 unit newtons when $1 Force</code></pre>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>Fact</th><th>Description</th></tr>
+        <tr><td><code>returns unit name</code>, <code>param $p unit name</code></td><td>The unit of the result or of the parameter.</td></tr>
+        <tr><td><code>param $p unit $q</code>, <code>$q per second</code>, <code>returns unit $q</code></td><td>The unit of another parameter, or that unit per second.</td></tr>
+        <tr><td><code>returns unit $this</code>, <code>$this squared</code></td><td>The unit of the object the method is called on, or its square, as a vector's <code>magnitude</code> and <code>sqrMagnitude</code>.</td></tr>
+        <tr><td><code>param $p unit name when $q Member</code></td><td>The unit applies only while the argument <code>$q</code> is that enum member, as <code>AddForce</code>'s unit depends on its <code>ForceMode</code>. An argument left out counts as its default value.</td></tr>
+        <tr><td><code>except Type</code></td><td>The declaration's units don't apply when the object the method is called on is that type, or derives from it.</td></tr>
+      </table></div>
+      <p>Scry shows these words as symbols: <code>seconds</code>, <code>minutes</code>, <code>hours</code>, <code>days</code>, <code>meters</code>, <code>grams</code>, <code>kilograms</code>, <code>tonnes</code>, <code>newtons</code>, <code>degrees</code>, <code>radians</code> and <code>revolutions</code>. <code>seconds</code>, <code>meters</code>, <code>grams</code> and <code>newtons</code> also take a prefix from <code>nano</code> to <code>giga</code>, as <code>kilometers</code>. <code>revolutions per minute</code> shows as rpm and <code>frames per second</code> as fps.</p>
+      <p>Any other word shows as itself. A combination with a symbol of its own shows as that symbol: <code>kilograms meters per second squared</code> as N, <code>kilograms meters per second</code> as N·s.</p>
     </section>
 
     <section id="providers">
       <h2>Choice providers</h2>
-      <p>A choice provider lists the values a string parameter accepts, so the field shows a dropdown of them instead of a text field. The built-in providers for a string are <code>tags</code>, <code>layers</code>, <code>sorting-layers</code>, <code>scenes</code>, <code>animator-parameters</code>, <code>animator-states</code>, <code>shader-properties</code>, <code>input-axes</code>, <code>input-keys</code>, <code>mixer-parameters</code>, <code>resources</code> and <code>methods</code>; for an <code>int</code>, <code>layer-index</code>, <code>layer-mask</code> and <code>scene-index</code>. For your own, implement <code>IScryChoiceProvider</code> in an editor assembly, and name its full type in the fact:</p>
+      <p>A choice provider lists the values a string parameter accepts. Scry warns on a field holding any other.</p>
+      <div class="img-block">
+        <img src="../img/provider-warning.png" alt="The string field Clip holding Fanfare, outlined in yellow, its Scry panel open on the fact that says the value is not one the provider lists."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/provider-warning</strong><br/>The string field Clip holding Fanfare, outlined in yellow, its Scry panel open on the fact that says the value is not one the provider lists.</span>
+        </div>
+      </div>
+      <p>These providers are built in:</p>
+      <div class="table-scroll"><table class="cmp">
+        <tr><th>For</th><th>Provider</th><th>Description</th></tr>
+        <tr><td>A string</td><td><code>tags</code>, <code>layers</code>, <code>sorting-layers</code>, <code>scenes</code>, <code>animator-parameters</code>, <code>animator-states</code>, <code>shader-properties</code>, <code>input-axes</code>, <code>input-keys</code>, <code>mixer-parameters</code>, <code>child-paths</code>, <code>methods</code></td><td>The names of that kind.</td></tr>
+        <tr><td>A string</td><td><code>resources</code></td><td>The value is a path under a Resources folder. Scry doesn't check it.</td></tr>
+        <tr><td>An <code>int</code></td><td><code>layer-index</code>, <code>layer-mask</code>, <code>scene-index</code></td><td>The field gets the matching dropdown.</td></tr>
+      </table></div>
+      <p>For your own, implement <code>IScryChoiceProvider</code> in an editor assembly, and name its full type in the fact:</p>
       <pre><code><span class="kw">public class</span> <span class="ty">SoundChoices</span> : <span class="ty">IScryChoiceProvider</span>
 {
     <span class="kw">public</span> <span class="ty">IEnumerable</span>&lt;<span class="kw">string</span>&gt; GetChoices(<span class="ty">ScryChoiceContext</span> context)
@@ -108,7 +157,7 @@ method MyPlugin.Audio.Play(string, float)
         <span class="kw">return</span> <span class="ty">SoundLibrary</span>.Names;
     }
 }</code></pre>
-      <p>A package compiles its providers only when Scry is installed, through its assembly definition's <strong>Version Defines</strong>.</p>
+      <div class="note"><strong>Note:</strong> If you ship a provider in a package, projects without Scry can't compile it. Put it in an assembly definition of its own, with a symbol under <strong>Define Constraints</strong>, so that it compiles only in the projects that define the symbol.</div>
     </section>
 
     <div class="resources">
@@ -129,7 +178,7 @@ method MyPlugin.Audio.Play(string, float)
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.1.0</div>
+    <div class="doc-footer">Scry v1.2.0</div>
   </main>
 </div>
 </body>

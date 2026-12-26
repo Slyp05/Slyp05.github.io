@@ -4,9 +4,27 @@ document.querySelectorAll(".through .orb, .ball .orb").forEach((element, i) => e
 
 // Once the captures are laid out: the beam meets the capture marked data-beam, and callouts reach their rows.
 window.addEventListener("load", () => {
+  showPending();
   alignBeam();
   placeCallouts();
 });
+
+// A capture still to take, marked data-pending="WxH" with the size it will have: a box of that size naming the file and,
+// from its alt text, what it shows. Taking the capture removes the attribute.
+function showPending() {
+  document.querySelectorAll(".shot[data-pending]").forEach(image => {
+    const [width, height] = image.dataset.pending.split("x").map(Number);
+    const box = document.createElement("div");
+    box.className = "shot ph";
+    box.style.cssText = image.style.cssText;
+    box.style.aspectRatio = `${width} / ${height}`;
+    Object.assign(box.dataset, image.dataset, { height });
+    box.append(document.createElement("b"), document.createElement("span"));
+    box.children[0].textContent = decodeURI(image.src.split("/").pop());
+    box.children[1].textContent = (height > 60) ? image.alt : "";
+    image.replaceWith(box);
+  });
+}
 
 // Shifts a column so the beam, level with the ball, crosses the middle of its capture marked data-beam.
 function alignBeam() {
@@ -38,7 +56,7 @@ function placeCallouts() {
     const items = [...side.querySelectorAll(".callout")].map(callout => {
       const shot = shots[Number(callout.dataset.shot || 0)];
       const bounds = shot.getBoundingClientRect();
-      const y = bounds.top + Number(callout.dataset.y) * bounds.height / shot.naturalHeight - top;
+      const y = bounds.top + Number(callout.dataset.y) * bounds.height / (shot.naturalHeight || Number(shot.dataset.height)) - top;
       return { callout, y, x: (left ? bounds.left : bounds.right) - frame.left, height: callout.offsetHeight };
     }).sort((a, b) => a.y - b.y);
 

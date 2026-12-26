@@ -31,7 +31,7 @@
 
     <section id="preferences">
       <h2>Preferences</h2>
-      <p><strong>Edit</strong> &gt; <strong>Preferences</strong> &gt; <strong>Scry</strong>, saved in the project's <code>UserSettings</code> folder, for your own Editor only.</p>
+      <p><strong>Edit</strong> &gt; <strong>Preferences</strong> &gt; <strong>Scry</strong> (macOS: <strong>Unity</strong> &gt; <strong>Settings</strong> &gt; <strong>Scry</strong>), saved in the project's <code>UserSettings</code> folder, for your own Editor only. <strong>Reset</strong>, in the page's More menu (&#8942;), returns every preference to its default and keeps your answers.</p>
       <div class="img-block">
         <img src="../img/preferences.png" alt="Scry's page in Preferences."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -42,19 +42,22 @@
       </div>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Setting</th><th>Description</th></tr>
-        <tr><td><strong>Style</strong></td><td><strong>Unity</strong> keeps each type's own editor, or Unity's default Inspector, everywhere, until you switch a type to Scry in its Scry panel.</td></tr>
-        <tr><td><strong>Layout</strong>, <strong>Show</strong></td><td>The default <strong>Layout</strong> (order of members) and <strong>Show</strong> (kinds of member shown) of every Inspector. A component's Scry panel can set its own.</td></tr>
-        <tr><td><strong>Mark Reads and Writes</strong></td><td>Resting the pointer on a member that runs code marks the values it reads and writes.</td></tr>
-        <tr><td><strong>Preview Runs</strong></td><td>Resting the pointer on a member that runs code shows, in place, the values its run would leave, without keeping them.</td></tr>
-        <tr><td><strong>Accent</strong>, <strong>Read Mark</strong>, <strong>Write Mark</strong></td><td>The color of Scry panels, and of the read and write marks, for each Editor theme.</td></tr>
-        <tr><td><strong>Refresh Rate (Per Second)</strong></td><td>How often live values are read again. Lower it if the Inspector feels slow.</td></tr>
-        <tr><td><strong>Clear Them</strong></td><td>Clears your answers for code that no longer exists.</td></tr>
+        <tr><td><strong>Style</strong></td><td>Who draws every Inspector: <strong>Scry</strong> (the default) or <strong>Unity</strong>, for Unity's default Inspector. With either, a type that has its own editor keeps it until you switch the type to Scry in its Scry panel. A type's Scry panel can also set the style of that type alone.</td></tr>
+        <tr><td><strong>Layout</strong>, <strong>Type Picker</strong>, <strong>Show</strong></td><td>What every Inspector starts with, until a component's or a field's Scry panel sets its own. <strong>Layout</strong>, the order of members: <strong>As Written</strong> (the default) or <strong>Sorted</strong>. <strong>Type Picker</strong>, when the <a href="Objects.html#type-picker">type picker</a> shows at the end of a name: <strong>Off</strong>, <strong>On Hover</strong> (the default) or <strong>Always</strong>. <strong>Show</strong>, the kinds of member shown: every kind except <strong>Static Members</strong> by default.</td></tr>
+        <tr><td><strong>Show Recaps</strong></td><td>When a line that folds shows the recap of what it holds, between its brackets: <strong>Always</strong>, open or closed; <strong>Folded Only</strong> (the default), while it is closed; or <strong>Never</strong>. A recap in a grid or dictionary cell always shows.</td></tr>
+        <tr><td><strong>Swap Grid Axes</strong></td><td>Grids show their last index as rows and the one before it as columns. Off by default.</td></tr>
+        <tr><td><strong>Type Picker Delay</strong></td><td>How long the pointer stays on a line before a type picker shown on hover shows: <strong>None</strong> (the default), at once, or <strong>Tooltip Delay</strong>, as long as before a tooltip shows. In a grid or dictionary cell, a type picker shown on hover shows its arrow at all times, and the type once the pointer is on the arrow.</td></tr>
+        <tr><td><strong>Mark Reads and Writes</strong></td><td>Resting the pointer on a member that runs code marks the values it reads and writes. On by default.</td></tr>
+        <tr><td><strong>Preview Runs</strong></td><td>Resting the pointer on a member that runs code shows, in place, the values its run would leave, without keeping them. On by default.</td></tr>
+        <tr><td><strong>Accent</strong>, <strong>Read Mark</strong>, <strong>Write Mark</strong></td><td>The color of Scry panels and of the row or header they open for, of the values a member reads, and of the values it writes and the text a preview changes. Each Editor theme has its own.</td></tr>
+        <tr><td><strong>Refresh Rate (Per Second)</strong></td><td>How often live values are read again, from 1 to 60 times per second. The default is 10. A lower rate makes a slow Inspector faster.</td></tr>
+        <tr><td><strong>Clear Answers</strong></td><td>Clears your answers for code that no longer exists. The line shows only while there are some.</td></tr>
       </table></div>
     </section>
 
     <section id="project">
       <h2>Project settings</h2>
-      <p><strong>Edit</strong> &gt; <strong>Project Settings</strong> &gt; <strong>Scry</strong>, saved in <code>ProjectSettings/ScrySettings.asset</code>, which you commit with the project. Each switch turns off, for everyone, one kind of thing Scry draws from your code.</p>
+      <p><strong>Edit</strong> &gt; <strong>Project Settings</strong> &gt; <strong>Scry</strong>, saved in <code>ProjectSettings/ScrySettings.asset</code>, which you commit with the project. Each switch turns off, for everyone, one kind of thing Scry draws from your code. Every switch is on by default, and <strong>Reset</strong>, in the page's More menu (&#8942;), returns to that.</p>
       <div class="img-block">
         <img src="../img/project-settings.png" alt="Scry's page in Project Settings."
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -66,40 +69,43 @@
       <h3>Analysis</h3>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Setting</th><th>Description</th></tr>
-        <tr><td><strong>Reanalyze Project</strong></td><td>Runs the analysis again. Scry already analyzes your scripts each time they change.</td></tr>
-        <tr><td><strong>Declaration Problems</strong></td><td>Lists the keys of declaration files that match nothing, and the parameters they name that the method does not have.</td></tr>
+        <tr><td><strong>Reanalyze Project</strong></td><td>Runs the analysis again. Scry already analyzes your scripts each time they change. The line above the button has the state of the analysis: running, failed with its error, or how many types it analyzed and in how long.</td></tr>
       </table></div>
+      <h3>Declaration Problems</h3>
+      <p>Shown while a declaration file has keys that match nothing, or names parameters the method doesn't have, one line each, with <strong>Open</strong> going to the line.</p>
       <h3>Controls</h3>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Setting</th><th>Description</th></tr>
         <tr><td><strong>Bounds for Ranges</strong></td><td>Shows the minimum and maximum of a number the code clamps at the ends of its field.</td></tr>
-        <tr><td><strong>Windows for Wrapped Values</strong></td><td>Shows and takes a number the code wraps around in the window the code produces.</td></tr>
+        <tr><td><strong>Windows for Wrapped Values</strong></td><td>Shows the two ends of a number the code wraps around, such as an angle, and loops a value you type past one of them.</td></tr>
         <tr><td><strong>Dropdowns for Choices</strong></td><td>Gives a dropdown to a value the code compares against fixed values, and to a dictionary's keys the code names.</td></tr>
         <tr><td><strong>Masks for Enums Used as Flags</strong></td><td>Gives a mask to an enum the code combines bit by bit.</td></tr>
         <tr><td><strong>Layer and Scene Fields</strong></td><td>Gives Unity's layer, layer mask or scene field to an integer the code uses as one.</td></tr>
         <tr><td><strong>Read-Only Values Set by OnValidate</strong></td><td>Makes a field <code>OnValidate</code> always sets read-only.</td></tr>
-        <tr><td><strong>Enum Names on Array Elements</strong></td><td>Labels the elements of an array indexed with one enum.</td></tr>
+        <tr><td><strong>Enum Names on Array Elements</strong></td><td>Labels the values of an array index the code reads only through one enum with the enum's members, and a grid's rows and columns the same way.</td></tr>
+        <tr><td><strong>Index Names on Arrays</strong></td><td>Names each index of an array of several dimensions as the code reads it.</td></tr>
         <tr><td><strong>Units</strong></td><td>Shows a number's unit.</td></tr>
         <tr><td><strong>Evaluated Ranges of Curves</strong></td><td>Shows the range of times the code evaluates a curve over.</td></tr>
       </table></div>
       <h3>Value Checks</h3>
+      <p>A value that fails a check is an error when the code throws or Unity logs an error for it, and a warning when the code runs on.</p>
       <div class="table-scroll"><table class="cmp">
         <tr><th>Setting</th><th>Description</th></tr>
-        <tr><td><strong>Numbers the Code Rejects</strong></td><td>Errors on a number outside what the code accepts.</td></tr>
-        <tr><td><strong>Missing Values</strong></td><td>Errors on a reference or string used without a check while it is None or empty.</td></tr>
-        <tr><td><strong>Objects Missing a Component</strong></td><td>Errors on an object that lacks a component the code gets from it.</td></tr>
-        <tr><td><strong>Objects of the Wrong Type</strong></td><td>Errors on an object that is not the type the code casts it to.</td></tr>
-        <tr><td><strong>Tag, Scene and Other Names</strong></td><td>Errors on a tag, scene, animator state, input key or other name the project does not have.</td></tr>
-        <tr><td><strong>Collections Too Short</strong></td><td>Errors on a collection with fewer elements than the code indexes.</td></tr>
-        <tr><td><strong>Missing Dictionary Keys</strong></td><td>Errors on a dictionary missing a key the code reads, and warns on a key the code never reads.</td></tr>
+        <tr><td><strong>Numbers the Code Rejects</strong></td><td>Flags a number outside what the code accepts.</td></tr>
+        <tr><td><strong>Missing Values</strong></td><td>Flags a value your code uses without a check while it is None or an empty string.</td></tr>
+        <tr><td><strong>Objects Missing a Component</strong></td><td>Flags an object that lacks a component the code gets from it.</td></tr>
+        <tr><td><strong>Objects of the Wrong Type</strong></td><td>Flags an object that isn't the type the code casts it to.</td></tr>
+        <tr><td><strong>Tag, Scene and Other Names</strong></td><td>Flags a tag, scene, animator state, input key or other name the project doesn't have.</td></tr>
+        <tr><td><strong>Collections Too Short</strong></td><td>Flags a collection with fewer elements than the code indexes.</td></tr>
+        <tr><td><strong>Missing Dictionary Keys</strong></td><td>Flags a dictionary missing a key the code reads, and warns on a key the code never reads.</td></tr>
         <tr><td><strong>Parsed and Formatted Strings</strong></td><td>Flags a string the code parses or formats when the call rejects it.</td></tr>
         <tr><td><strong>Units That Disagree</strong></td><td>Warns on a number the code uses in two different units.</td></tr>
         <tr><td><strong>Curve Keys the Code Never Reads</strong></td><td>Warns on curve keys outside the range the code evaluates.</td></tr>
         <tr><td><strong>Enum Values No Member Declares</strong></td><td>Warns on an enum holding a value none of its members declares.</td></tr>
-        <tr><td><strong>Code That Breaks Builds</strong></td><td>Errors on code that compiles in the Editor and fails a player or release build.</td></tr>
-        <tr><td><strong>Components Missing on the GameObject</strong></td><td>Flags a component the code needs on its GameObject. Switch it off in a project that adds components at runtime.</td></tr>
-        <tr><td><strong>Children Found by Path</strong></td><td>Flags a child the code finds by path that is not there. Switch it off in a project that builds children at runtime.</td></tr>
-        <tr><td><strong>Colliders for Collision Messages</strong></td><td>Flags a component with collision or trigger messages and no collider.</td></tr>
+        <tr><td><strong>Code That Breaks Builds</strong></td><td>Flags code that compiles in the Editor and fails a player or release build.</td></tr>
+        <tr><td><strong>Components Missing on the GameObject</strong></td><td>Flags a component the code needs and its GameObject lacks, with a button that adds it. Doesn't suit a project that adds components at runtime.</td></tr>
+        <tr><td><strong>Children Found by Path</strong></td><td>Flags a child the code finds by path that isn't there. Doesn't suit a project that builds children at runtime.</td></tr>
+        <tr><td><strong>Colliders for Collision Messages</strong></td><td>Flags a component with collision or trigger messages and no collider, with a button that adds one.</td></tr>
       </table></div>
       <h3>Relevance</h3>
       <div class="table-scroll"><table class="cmp">
@@ -109,9 +115,9 @@
         <tr><td><strong>Overwritten at Runtime</strong></td><td>Marks a field <code>Awake</code>, <code>Start</code> or <code>OnEnable</code> overwrites.</td></tr>
         <tr><td><strong>Editor-Only and Development-Only</strong></td><td>Marks members that do nothing in player or release builds.</td></tr>
         <tr><td><strong>Platform-Only</strong></td><td>Marks members that do something only on some platforms.</td></tr>
-        <tr><td><strong>Unused</strong></td><td>Marks a field no code reads.</td></tr>
+        <tr><td><strong>Unused</strong></td><td>Marks a field no code uses.</td></tr>
         <tr><td><strong>Output</strong></td><td>Marks a field the code writes and never reads.</td></tr>
-        <tr><td><strong>Statics Kept Between Play Sessions</strong></td><td>Warns on a static field nothing resets while domain reload is off.</td></tr>
+        <tr><td><strong>Statics Kept Between Play Sessions</strong></td><td>Marks a static field nothing resets on entering Play mode. It is a warning while domain reload is off.</td></tr>
       </table></div>
       <h3>Runs</h3>
       <div class="table-scroll"><table class="cmp">
@@ -122,8 +128,8 @@
       <div class="table-scroll"><table class="cmp">
         <tr><th>Setting</th><th>Description</th></tr>
         <tr><td><strong>Regions as Bands</strong></td><td>Shows each <code>#region</code> as a group that folds.</td></tr>
-        <tr><td><strong>Headers</strong>, <strong>Separators</strong>, <strong>Hints</strong></td><td>Reads each from <strong>Doc Comments</strong> (<code>///</code>), <strong>Plain Comments</strong> (<code>//</code>), or not at all.</td></tr>
-        <tr><td><strong>Spacing from Blank Lines</strong></td><td>Adds space where the code leaves extra blank lines.</td></tr>
+        <tr><td><strong>Headers</strong>, <strong>Separators</strong>, <strong>Hints</strong></td><td>Reads each from <strong>Doc Comments</strong> (<code>///</code>, the default) or <strong>Plain Comments</strong> (<code>//</code>), or <strong>Disabled</strong>.</td></tr>
+        <tr><td><strong>Spacing from Blank Lines</strong></td><td>Adds space where the code leaves more blank lines than it usually does.</td></tr>
       </table></div>
     </section>
 
@@ -142,7 +148,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.1.0</div>
+    <div class="doc-footer">Scry v1.2.0</div>
   </main>
 </div>
 </body>

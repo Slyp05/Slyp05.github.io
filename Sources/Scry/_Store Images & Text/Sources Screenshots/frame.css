@@ -95,18 +95,17 @@ body {
 .code .bars i.k { background: rgba(198, 156, 255, 0.45); }
 .code .bars i.t { background: rgba(127, 212, 232, 0.35); }
 
-/* Placeholder for an Editor capture still to take: the Unity dark skin's grey, labelled with the capture's name. */
+/* Placeholder for a capture still to take, drawn by slide.js: the Unity dark skin's grey, at the capture's size. */
 .ph {
-  position: relative; box-sizing: border-box; border-radius: 14px; background: #282828; border: 3px dashed #6e6e6e;
-  box-shadow: var(--shadow), 0 0 50px rgba(132, 102, 222, 0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  color: #c4c4c4; text-align: center; padding: 30px;
+  box-sizing: border-box; background: #282828; border: 3px dashed #6e6e6e; color: #c4c4c4; text-align: center; padding: 4px 24px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
 }
-.ph b { font-size: 30px; font-weight: 600; color: #e4e4e4; font-family: "Cascadia Code", Consolas, monospace; }
-.ph span { font-size: 23px; line-height: 1.4; color: #a8a8a8; max-width: 92%; font-family: "Segoe UI", sans-serif; }
-.ph::before { content: "Screenshot pending"; font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #8a8a8a; }
+.ph b { font-size: 22px; font-weight: 600; color: #e4e4e4; font-family: "Cascadia Code", Consolas, monospace; }
+.ph span { font-size: 18px; line-height: 1.35; color: #a8a8a8; font-family: "Segoe UI", sans-serif; }
 
 /* An Editor or docs capture from Captures/, shown at its own aspect inside the box the slide gives it. */
-.shot { display: block; box-sizing: border-box; border-radius: 14px; box-shadow: var(--shadow), 0 0 50px rgba(132, 102, 222, 0.28); object-fit: contain; max-width: 100%; height: auto; }
+.shot:not(.ph) { display: block; }
+.shot { box-sizing: border-box; border-radius: 14px; box-shadow: var(--shadow), 0 0 50px rgba(132, 102, 222, 0.28); object-fit: contain; max-width: 100%; height: auto; }
 /* Two captures of one component, one above the other. */
 .stack { display: flex; flex-direction: column; align-items: center; gap: 24px; }
 
@@ -147,6 +146,9 @@ body {
 .side.left .callout { left: 0; right: 70px; }
 .side.right .callout { left: 70px; right: 0; }
 
+/* What holds for the whole package, no row of the capture: chips along the stage's bottom. */
+.stage.callouts > .chips { position: absolute; left: 0; right: 0; bottom: 0; justify-content: center; }
+
 /* Steps: frames left to right, each step's action between them. */
 .stage.steps { display: flex; flex-direction: column; justify-content: center; gap: 46px; }
 .steps .row { display: flex; align-items: center; justify-content: center; gap: 22px; }
@@ -165,14 +167,15 @@ body {
 .stage.vision { display: grid; grid-template-columns: 700px 280px 1fr; row-gap: 44px; align-content: center; align-items: center; }
 .vision .code pre { padding: 18px 24px; font-size: 24px; }
 .vision .beam { height: 4px; border-radius: 2px; background: linear-gradient(90deg, rgba(199, 180, 255, 0.15), #f3edff 50%, rgba(185, 163, 255, 0.7)); box-shadow: 0 0 16px 2px rgba(185, 163, 255, 0.55); margin: 0 -8px; }
-.vision .ph { padding: 14px 24px; gap: 6px; }
-.vision .ph b { font-size: 24px; }
-.vision .ph span { font-size: 20px; }
-.vision .ph::before { font-size: 14px; }
 .vision .ball { position: absolute; left: 840px; top: 50%; transform: translate(-50%, -50%); width: 240px; height: 264px; z-index: 2; pointer-events: none; }
 .vision .ball .halo { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(170, 140, 255, 0.5) 0%, rgba(132, 102, 222, 0.16) 40%, rgba(132, 102, 222, 0) 70%); }
 .vision .ball .orb { position: absolute; inset: 0; }
 .vision .ball .orb svg { width: 100%; height: 100%; overflow: visible; }
+/* Tiles: six small captures in two rows, each with its label and one short line. */
+.stage.tiles { grid-template-columns: repeat(3, 520px); gap: 44px 60px; justify-content: center; align-content: center; top: 220px; }
+.tiles .frame { display: flex; flex-direction: column; gap: 14px; }
+.tiles .frame .name { font-size: 32px; font-weight: 700; color: var(--title); }
+.tiles .frame .what { font-size: 25px; color: var(--violet-lite); margin-top: -10px; }
 /* A beam between two side by side captures that show one action. */
 .side-by-side .joint { width: 90px; height: 4px; margin: 60px -30px 0; border-radius: 2px; background: linear-gradient(90deg, rgba(185, 163, 255, 0.2), #f3edff); box-shadow: 0 0 14px rgba(185, 163, 255, 0.7); }
 

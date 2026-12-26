@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Find errors before you play or build</h1>
+</div>
+<div class="stage callouts"><div class="side left"><div class="callout error" data-y="460" data-shot="1"><b>Missing component</b>Your code needs a Rigidbody. Add it in one click.</div><div class="callout error" data-y="149"><b>Missing tag</b>"Gate" doesn't exist. Add it in one click.</div><div class="callout warn" data-y="109"><b>Divisor set to 0</b>Your code does distance / runs.</div></div><div class="stack"><img class="shot" src="Captures/errors.png" style="width:650px" alt="A component's rows with their problems: yellow and red Scry buttons, the header counting six"><img class="shot" src="Captures/errors-panel.png" style="width:650px" alt="The component's Scry panel listing its problems, with Add Tag and Add Rigidbody"></div><div class="side right"><div class="callout error" data-y="340"><b>Breaks the build</b>Uses Selection outside #if UNITY_EDITOR.</div><div class="callout warn" data-y="595" data-shot="1"><b>Static never reset</b>Keeps its value between plays with Domain Reload off.</div><div class="callout warn" data-y="189"><b>Obsolete field</b>It still has a value in your scene.</div></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

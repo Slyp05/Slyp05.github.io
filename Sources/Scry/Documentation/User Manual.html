@@ -36,14 +36,24 @@
 
     <section id="install">
       <h2>Install Scry</h2>
-      <p>Scry supports Unity 6.0 to 6.6, and runs in the Editor only.</p>
+      <p>Scry supports Unity 6.0+, and runs in the Editor only. To install it:</p>
       <ol>
         <li>Open the Package Manager (<strong>Window</strong> &gt; <strong>Package Manager</strong>).</li>
         <li>Select the <strong>My Assets</strong> tab, then select <strong>Scry</strong>.</li>
         <li>Select <strong>Download</strong>, then select <strong>Import</strong>.</li>
       </ol>
       <p>Select a GameObject that has one of your scripts on it: its component now shows Scry's Inspector.</p>
-      <p>To remove Scry, delete the Scry attributes from your scripts, then the <code>Assets/Scry</code> folder.</p>
+      <div class="note"><strong>Note:</strong> The Inspector might look unchanged at first. Scry analyzes your project right after the import, and until it finishes, fields look like Unity's and every method asks before it runs. Unity's status bar shows <strong>Scry Analysis</strong> while the analysis runs.</div>
+      <div class="img-block">
+        <img src="img/analysis-status" alt="Unity's status bar showing Scry Analysis while the first analysis runs."
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="img-placeholder" style="display:none">
+          <span class="icon">&#128247;</span>
+          <span><strong>img/analysis-status</strong><br/>Unity's status bar showing Scry Analysis while the first analysis runs.</span>
+        </div>
+      </div>
+      <p>To update Scry, delete the <code>Assets/Scry</code> folder, then import the new version. Your Scry settings are stored outside that folder and stay.</p>
+      <p>To remove Scry, delete the Scry attributes and choice providers from your scripts, then the <code>Assets/Scry</code> folder.</p>
     </section>
 
     <section id="contact">
@@ -55,6 +65,7 @@
       <h2>Additional resources</h2>
       <ul>
         <li><a href="pages/How%20Scry%20Works.html">How Scry works</a></li>
+        <li><a href="pages/Troubleshooting.html">Troubleshooting</a></li>
       </ul>
     </div>
 
@@ -65,7 +76,7 @@
       </a>
     </div>
 
-    <div class="doc-footer">Scry v1.1.0</div>
+    <div class="doc-footer">Scry v1.2.0</div>
   </main>
 </div>
 </body>

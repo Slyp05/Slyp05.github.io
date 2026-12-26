@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Edit objects of different types together</h1>
+</div>
+<div class="stage"><div class="col"><div class="code"><div class="file">IDamageable.cs</div><pre class="cs">public interface «IDamageable»
+{
+    int Health { get; set; }
+    void Hit(int damage);
+}
+
+public class Skeleton : MonoBehaviour,
+    «IDamageable» { … }
+
+public class Crate : MonoBehaviour,
+    «IDamageable» { … }</pre></div></div><div class="through"><div class="halo"></div><div class="orb"></div></div><div class="col"><div class="label">Unity</div><img class="shot" src="Captures/shared-unity.png" style="width:790px" alt="A Skeleton and a Crate selected: Unity's message, Components that are only on some of the selected objects cannot be multi-edited"><div class="label">Scry</div><img class="shot" data-beam src="Captures/shared-scry.png" style="width:790px" alt="Scry's section for the same selection: its header names Skeleton and Crate with their script icons, then the section IDamageable, shared, holding Health, mixed, and Hit () with its Damage field"></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="frame.css">
+<script src="../Sources Media/parts.js"></script>
+</head>
+<body>
+<div class="head">
+  <h1>Pick a type, and Scry creates the object</h1>
+  <p>Works with interfaces and base classes.</p>
+</div>
+<div class="stage"><div class="col"><div class="code"><div class="file">Robot.cs</div><pre class="cs">public interface ITool { }
+
+[Serializable]
+public class Welder : ITool
+{
+    public float temperature = 1400;
+    public Color flame = Color.cyan;
+}
+
+public class Robot : MonoBehaviour
+{
+    [SerializeReference]
+    public ITool «tool»;
+}</pre></div></div><div class="through in-only"><div class="halo"></div><div class="orb"></div></div><div class="col"><div class="stack"><img class="shot" src="Captures/type-picker-menu.png" style="width:790px" alt="Robot's Tool holding None, its type picker open: the search field, then None, Gripper, Paintbrush, Vacuum and Welder"><img class="shot" src="Captures/type-picker-welder.png" style="width:790px" alt="The same Tool once Welder is picked: the type picker reads Welder, the fold is open on Temperature 1400 and Flame cyan"></div></div></div>
+<script src="highlight.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

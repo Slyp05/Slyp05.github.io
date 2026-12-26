@@ -8,7 +8,7 @@ cd "$here"
 # "native" renders the User Manual's confirmation dialog from native.html, at 1x, into the documentation's images.
 if [ "$1" = "native" ]; then
   out="$(cygpath -m "$here/../../Assets/Scry/Documentation/img/confirmation" 2>/dev/null || echo "$here/../../Assets/Scry/Documentation/img/confirmation")"
-  "$chrome" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=380,143     --virtual-time-budget=1000 --screenshot="$out.png" "file:///$(cygpath -m "$here/native.html" 2>/dev/null || echo "$here/native.html")" 2>/dev/null
+  "$chrome" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=380,171 --virtual-time-budget=1000 --screenshot="$out.png" "file:///$(cygpath -m "$here/native.html" 2>/dev/null || echo "$here/native.html")" 2>/dev/null
   mv "$out.png" "$out"
   echo "Rendered img/confirmation"
   exit 0
