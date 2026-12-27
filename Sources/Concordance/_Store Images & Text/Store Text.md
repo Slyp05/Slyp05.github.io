@@ -126,7 +126,7 @@ Any value more than one system wants a say in, such as:
 • Packages and DLLs: their writes keep working, and your changes apply on top of them.
 • Code analysis: mistakes reported in your IDE as you type, each saying how to fix it.
 • Universal: Every Unity 6 build target, Mono and IL2CPP, with Enter Play Mode without Domain Reload.
-• Tested: on every Unity version from 6.0 to 6.6, with over 650 automated tests.
+• Tested: on every Unity version from 6.0 to 6.7, with over 650 automated tests.
 
 📦 Included
 

@@ -107,7 +107,7 @@ Any value more than one system wants a say in, such as:
 - **Packages and DLLs:** their writes keep working, and your changes apply on top of them.
 - **Code analysis:** mistakes reported in your IDE as you type, each saying how to fix it.
 - **Universal:** Every Unity 6 build target, Mono and IL2CPP, with Enter Play Mode without Domain Reload.
-- **Tested:** on every Unity version from 6.0 to 6.6, with over 650 automated tests.
+- **Tested:** on every Unity version from 6.0 to 6.7, with over 650 automated tests.
 
 ## Included
 
@@ -142,6 +142,23 @@ Asset uses Mono.Cecil under MIT License; see Third-Party Notices.txt file in pac
 ## Patch Notes
 
 <details class="patch-note" open>
+<summary><strong>v1.1.1</strong> <span class="patch-date">December 27, 2026</span></summary>
+<div class="patch-note-body" markdown="1">
+
+No breaking changes!
+
+Verified on Unity 6.7.
+
+Changes:
+- Members that Unity 6.7 makes animatable (text direction and advanced text in TextMesh Pro, the exposure value of a Reflection Probe) combine with your modifiers while an animation writes them, as every other animated member does.
+
+Bug Fixes:
+- Concordance's own files no longer show static field warnings (UAL0010 and UAL0013) in the Console on Unity 6.7.
+
+</div>
+</details>
+
+<details class="patch-note">
 <summary><strong>v1.1.0</strong> <span class="patch-date">December 3, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 
