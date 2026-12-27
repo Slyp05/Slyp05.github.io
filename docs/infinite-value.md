@@ -43,7 +43,7 @@ Perfect for incremental games, RPGs, or any system where standard numeric types 
 
 ## Requirements
 
-Unity 6.0 or later (tested up to 6.6).
+Unity 6.0+.
 
 Need an older version? [Contact me](mailto:justetools@gmail.com), it can be easily backported.
 
@@ -65,6 +65,15 @@ Need an older version? [Contact me](mailto:justetools@gmail.com), it can be easi
 ## Patch Notes
 
 <details class="patch-note" open>
+<summary><strong>v2.3.1</strong> <span class="patch-date">December 27, 2026</span></summary>
+<div class="patch-note-body" markdown="1">
+
+Verified on Unity v6.7, no code changes.
+
+</div>
+</details>
+
+<details class="patch-note">
 <summary><strong>v2.3.0</strong> <span class="patch-date">October 8, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 
