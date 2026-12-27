@@ -105,7 +105,7 @@ Get set up in no time and add features as you need them. It comes with everythin
 - **Timeouts and retries:** per operation, initial load retried automatically.
 - **Build validation:** a broken setup fails the build at start (shared storage, Test manager in release, unsupported platform, duplicate scene ids...).
 - **Play mode:** assets revert to authored values on exit, or after an Editor crash.
-- **Tests:** 3,000+ EditMode and PlayMode tests, most included, run on every Unity minor from 6.0 to 6.6.
+- **Tests:** 3,000+ EditMode and PlayMode tests, most included, run on every Unity minor from 6.0 to 6.7.
 - **IL2CPP:** supported with no setup, link.xml generated for you. Odin needs its own AOT step.
 
 </div>
@@ -259,7 +259,7 @@ I truly hope this package helps you make awesome games :D
 
 ## Requirements
 
-Unity 6.0 or later (tested up to 6.6)
+Unity 6.0 or later (tested up to 6.7)
 
 Desktop, mobile and WebGL are supported out of the box. Consoles gate saving behind their platform SDK, so there you write a short script calling it and Persistent Asset routes to it like any other storage.
 
@@ -283,6 +283,22 @@ Desktop, mobile and WebGL are supported out of the box. Consoles gate saving beh
 ## Patch Notes
 
 <details class="patch-note" open>
+<summary><strong>v2.1.1</strong> <span class="patch-date">December 28, 2026</span></summary>
+<div class="patch-note-body" markdown="1">
+
+No breaking changes!
+
+Verified on Unity 6.7.
+
+Changes:
+
+- Importing the package in Unity 6.7 logs no warnings. That version turns on a new code analyzer by default, now off for the package's assemblies.
+- The debug overlay no longer logs warnings when you make a release build.
+
+</div>
+</details>
+
+<details class="patch-note">
 <summary><strong>v2.1.0</strong> <span class="patch-date">October 9, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 

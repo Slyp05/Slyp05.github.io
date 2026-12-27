@@ -55,7 +55,7 @@ The order is for marketing: the problem and the fix first (most buyers see only 
 | 16 | `16-control.html` | The advanced API, `Concord`: stop by target, release a pooled object, clone without changes for a save | none |
 | 17 | `17-compiled.html` | Compile-time rewriting, as facts only: no wrapper type or boilerplate, direct calls, pay for what you use, no allocation, no stripping issues with IL2CPP, packages and DLLs | none |
 | 18 | `18-analyzer.html` | The CND0107 warning, a modifier function field without `[SerializeReference]`, with the analyzer's exact message and code fix title, then the fixed line | none |
-| 19 | `19-everywhere.html` | Unity 6.0 to 6.6, the build targets, Mono, IL2CPP, Enter Play Mode without Domain Reload, Test Runner | none |
+| 19 | `19-everywhere.html` | Unity 6.0 to 6.7, the build targets, Mono, IL2CPP, Enter Play Mode without Domain Reload, Test Runner | none |
 | 20 | `20-learn.html` | Quick Usage Guide, User Manual and the demo, fanned | `docs-qug`, `docs-manual`, `demo-start` |
 
 Captures sit in `captures/`, cropped from the Editor or the demo as `_DevTools/Captures/README.md` describes. A capture still to take shows as a dark, dashed "Screenshot pending" box (`.ph` in `frame.css`) with its name and what it must show.
