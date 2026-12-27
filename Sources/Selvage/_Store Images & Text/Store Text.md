@@ -104,7 +104,7 @@ Pass data to what you Instantiate, reuse objects from pools, and let what Selvag
 • Fast: about 2 µs to inject an object with one dependency, with no allocation per injection.
 • Every Unity 6 build target: Mono and IL2CPP.
 • Fast iteration: works with Enter Play Mode without Domain Reload.
-• Tested: on every Unity version from 6.0 to 6.6, with over 1,800 automated tests.
+• Tested: on every Unity version from 6.0 to 6.7, with over 1,800 automated tests.
 
 🤖 Ready for AI Agents
 

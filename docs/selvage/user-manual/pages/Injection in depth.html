@@ -30,6 +30,7 @@
       <div class="guide-index">
         <a href="#classes">Base and generic classes</a>
         <a href="#play">When you exit Play mode</a>
+        <a href="#statics">Static members and Unity's static cleanup</a>
         <a href="#reload">When scripts reload</a>
         <a href="#cycles">Dependency cycles</a>
         <a href="#dll">Types from precompiled DLLs</a>
@@ -59,10 +60,46 @@
 <ul>
   <li>The static members of a class: they're released, except the
     <a href="Options.html#editmode"><code>EditMode</code></a> ones, which keep their dependency. The others are
-    injected again the next time you enter Play mode.</li>
+    injected again the next time you enter Play mode, except the <a href="Options.html#manual"><code>Manual</code></a>
+    ones, which stay at their default until your code injects them again.</li>
   <li>A ScriptableObject saved in the project and first injected in Play mode: its members are released, as for a
     context created in Play mode.</li>
 </ul>
+<p>Unity replaces the scene when you enter and exit Play mode, which destroys its objects. A member that outlives the
+  scene and holds one of them is injected again once the new scene is loaded. A <code>Manual</code> member returns to its
+  default instead.</p>
+
+</section>
+
+<!-- ====================================== statics ==== -->
+<section id="statics">
+  <h2>Static members and Unity's static cleanup</h2>
+<p>With domain reload disabled, static members keep their values from one Play session to the next. Unity's
+  <code>[AutoStaticsCleanup]</code> attribute resets them, and its UAL0010 and UAL0013 warnings ask you to choose whether
+  to use it. For the static members Selvage injects:</p>
+<ul>
+  <li>You don't need to reset them. Selvage releases them when you exit Play mode, and hides Unity's warnings on them.</li>
+  <li>Never put <code>[AutoStaticsCleanup]</code> on them. Unity can reset a member after Selvage injects it, which leaves
+    it <code>null</code> during Play mode, and can dispose a dependency other members still use. Code analysis reports it
+    as <a href="Diagnostics.html#slv0110">SLV0110</a>.</li>
+</ul>
+<p>If Unity still displays the warning on one of them, your code puts an object in it, and that object stays from one Play
+  session to the next:</p>
+<ul>
+  <li><strong>The member has an initializer.</strong> Remove it. To keep it as the member's default, set
+    <a href="Options.html#overwrite"><code>Overwrite = true</code></a> and add <code>[NoAutoStaticsCleanup]</code>. Every
+    session then reuses that same object, along with any data it holds.</li>
+  <li><strong>Your code assigns the member.</strong> Remove the assignment. To keep it, set the member to
+    <code>null</code> when you exit Play mode, and add <code>[NoAutoStaticsCleanup]</code>.</li>
+</ul>
+<p>Selvage can't detect an assignment made in another assembly, and hides the warning there too.</p>
+<p>To use <code>[AutoStaticsCleanup]</code> on a class for its other static members, exclude the injected ones:</p>
+<pre><code>[<span class="ty">AutoStaticsCleanup</span>]
+<span class="kw">public static partial class</span> <span class="ty">Score</span>
+{
+    [<span class="ty">NoAutoStaticsCleanup</span>, <span class="ty">Inject</span>] <span class="kw">static</span> <span class="ty">IAudio</span> audio;   <span class="cm">// Reset by Selvage</span>
+    <span class="kw">static int</span> points;                                 <span class="cm">// Reset by Unity</span>
+}</code></pre>
 
 </section>
 
@@ -155,7 +192,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.1.0</div>
+    <div class="doc-footer">Selvage v1.1.1</div>
 
   </main>
 </div>

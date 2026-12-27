@@ -91,6 +91,12 @@
   readable without arguments, so the member uses its <code>[Channel]</code> instead. Write the name with
   <code>nameof</code>. To use a value from another class, read it through a property of this one.</p>
 
+  <h3 id="slv0110">SLV0110: [AutoStaticsCleanup] on an injected static member</h3>
+<p>Unity's <code>[AutoStaticsCleanup]</code> can reset the member after Selvage injects it, which leaves it
+  <code>null</code> and can dispose its dependency. Selvage already resets the member. Remove the attribute from the
+  member or, when it's on the class, add <code>[NoAutoStaticsCleanup]</code> to the member. For more information, refer
+  to <a href="Injection%20in%20depth.html#statics">Static members and Unity's static cleanup</a>.</p>
+
 </section>
 
 <!-- ====================================== suggestions ==== -->
@@ -102,6 +108,11 @@
 
   <h3 id="injected-fields">Unassigned field warnings</h3>
 <p>Unity and your IDE don't report CS0649, IDE0044 or, from Unity 6.5, UAC1001 on injected fields, because Selvage assigns them.</p>
+
+  <h3 id="injected-statics">Static member warnings</h3>
+<p>Unity doesn't report UAL0010 or UAL0013 on the static members Selvage injects, because Selvage resets them. For the
+  members that keep these warnings, refer to
+  <a href="Injection%20in%20depth.html#statics">Static members and Unity's static cleanup</a>.</p>
 
 </section>
 
@@ -126,7 +137,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.1.0</div>
+    <div class="doc-footer">Selvage v1.1.1</div>
 
   </main>
 </div>

@@ -189,6 +189,7 @@
     { file: "pages/Injection in depth.html", title: "Injection in depth", sections: [
       ["classes", "Base and generic classes"],
       ["play", "When you exit Play mode"],
+      ["statics", "Static members and Unity's static cleanup"],
       ["reload", "When scripts reload"],
       ["cycles", "Dependency cycles"],
       ["dll", "Types from precompiled DLLs"],

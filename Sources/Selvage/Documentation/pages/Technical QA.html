@@ -117,6 +117,10 @@
 <p>Yes. Selvage resets its state when you enter Play mode, and reinjects static members and the objects Unity doesn't
   recreate. Dependencies injected in Edit mode persist. Other dependencies are released when you exit Play mode.</p>
 
+  <h3 id="static-cleanup">Do I need Unity's static cleanup attributes on injected static members?</h3>
+<p>No. Selvage resets the static members it injects, and <code>[AutoStaticsCleanup]</code> conflicts with it. For more
+  information, refer to <a href="Injection%20in%20depth.html#statics">Static members and Unity's static cleanup</a>.</p>
+
 </section>
 
 <!-- ====================================== platforms ==== -->
@@ -166,7 +170,7 @@
   </a>
 </div>
 
-    <div class="doc-footer">Selvage v1.1.0</div>
+    <div class="doc-footer">Selvage v1.1.1</div>
 
   </main>
 </div>
