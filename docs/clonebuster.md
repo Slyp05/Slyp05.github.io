@@ -88,6 +88,15 @@ SHA-256 hashes and timestamps are recognised forms of digital evidence, for exam
 ## Patch Notes
 
 <details class="patch-note" open>
+<summary><strong>v1.0.2</strong> <span class="patch-date">December 27, 2026</span></summary>
+<div class="patch-note-body" markdown="1">
+
+Verified on Unity v6.7, no changes.
+
+</div>
+</details>
+
+<details class="patch-note">
 <summary><strong>v1.0.1</strong> <span class="patch-date">November 27, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 
