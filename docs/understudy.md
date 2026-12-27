@@ -126,6 +126,24 @@ Asset uses Mono.Cecil and NUnit under MIT License; see Third-Party Notices.txt f
 ## Patch Notes
 
 <details class="patch-note" open>
+<summary><strong>v1.0.1</strong> <span class="patch-date">December 27, 2026</span></summary>
+<div class="patch-note-body" markdown="1">
+
+No breaking changes!
+
+Verified on Unity 6.7.
+
+Changes:
+- Leak detection covers the screen, graphics device and Input System members added in Unity 6.7.
+
+Bug Fixes:
+- Play mode tests run in players again: v1.0.0 stopped their build with a compile error (CS0117, IsJoystickPreconfigured). Released games were never affected.
+- Unity 6.7 no longer shows static cleanup warnings (UAL0010, UAL0013) on Understudy's code.
+
+</div>
+</details>
+
+<details class="patch-note">
 <summary><strong>v1.0.0</strong> <span class="patch-date">December 2, 2026</span></summary>
 <div class="patch-note-body" markdown="1">
 
